@@ -24,7 +24,8 @@ func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
 			Variables map[string]any `json:"variables"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-			t.Fatal(err)
+			t.Error(err)
+			return
 		}
 		if !strings.Contains(body.Query, "status: PAST") {
 			t.Errorf("query did not ask for PAST events: %s", body.Query)
@@ -83,6 +84,37 @@ func TestEventsReportsGraphQLErrors(t *testing.T) {
 	_, err := testClient(srv.URL).Events(context.Background(), "golang-mel", "PAST")
 	if err == nil || !strings.Contains(err.Error(), "Field 'going' is undefined") {
 		t.Fatalf("err = %v, want the API's message", err)
+	}
+}
+
+func TestEventsReportsMissingGroup(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `{"data":{"groupByUrlname":null}}`)
+	}))
+	defer srv.Close()
+
+	_, err := testClient(srv.URL).Events(context.Background(), "no-such-group", "PAST")
+	if err == nil || !strings.Contains(err.Error(), "not found") {
+		t.Fatalf("err = %v, want a not found error", err)
+	}
+}
+
+// A server that says "there is more" but keeps giving the same cursor would
+// make Events loop forever. It must give up after the repeated cursor.
+func TestEventsStopsWhenCursorDoesNotAdvance(t *testing.T) {
+	hits := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits++
+		fmt.Fprint(w, `{"data":{"groupByUrlname":{"events":{"pageInfo":{"hasNextPage":true,"endCursor":"c1"},"edges":[]}}}}`)
+	}))
+	defer srv.Close()
+
+	_, err := testClient(srv.URL).Events(context.Background(), "golang-mel", "PAST")
+	if err == nil || !strings.Contains(err.Error(), "did not advance") {
+		t.Fatalf("err = %v, want a pagination error", err)
+	}
+	if hits > 2 {
+		t.Errorf("server hit %d times, want at most 2", hits)
 	}
 }
 

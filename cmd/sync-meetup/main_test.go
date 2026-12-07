@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -93,10 +94,53 @@ func TestRunLeavesFileAloneWhenMeetupShrinks(t *testing.T) {
 	if err := run(context.Background(), c, "golang-mel", path, 0); err == nil {
 		t.Fatal("want an error")
 	}
-	after, _ := meetup.Load(path)
+	after, err := meetup.Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
 	b1, _ := json.Marshal(before.Past)
 	b2, _ := json.Marshal(after.Past)
 	if string(b1) != string(b2) {
 		t.Errorf("file changed:\n%s\n%s", b1, b2)
+	}
+}
+
+// Event pages answer 500, so the run fails after the API calls succeeded.
+// The saved file must come through byte for byte.
+func TestRunLeavesFileAloneWhenAPageFails(t *testing.T) {
+	var srv *httptest.Server
+	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/gql" {
+			http.Error(w, "boom", http.StatusInternalServerError)
+			return
+		}
+		// Past events: the saved one (1) plus a new one (2) that needs a page read.
+		fmt.Fprintf(w, `{"data":{"groupByUrlname":{"events":{"pageInfo":{"hasNextPage":false,"endCursor":""},"edges":[
+			{"node":{"id":"1","title":"Event 1","description":"","dateTime":"2026-01-09T18:00:00+11:00","eventUrl":"%s/e/1/","eventType":"PHYSICAL","venue":null}},
+			{"node":{"id":"2","title":"Event 2","description":"","dateTime":"2026-02-09T18:00:00+11:00","eventUrl":"%s/e/2/","eventType":"PHYSICAL","venue":null}}]}}}}`,
+			srv.URL, srv.URL)
+	}))
+	t.Cleanup(srv.Close)
+
+	path := filepath.Join(t.TempDir(), "events.json")
+	if err := meetup.Save(path, meetup.File{Group: "golang-mel", Past: []meetup.Event{{ID: "1", RSVPs: 5}}}); err != nil {
+		t.Fatal(err)
+	}
+	before, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := meetup.NewClient()
+	c.Endpoint = srv.URL + "/gql"
+
+	if err := run(context.Background(), c, "golang-mel", path, 0); err == nil {
+		t.Fatal("want an error when an event page fails")
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(before) != string(after) {
+		t.Errorf("file changed:\n%s\n%s", before, after)
 	}
 }

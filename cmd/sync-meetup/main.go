@@ -11,6 +11,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/signal"
 	"time"
 
 	"github.com/leahgarrett/golang-melbourne/internal/meetup"
@@ -22,8 +23,13 @@ func main() {
 	delay := flag.Duration("delay", time.Second, "pause before each event page request")
 	flag.Parse()
 
-	if err := run(context.Background(), meetup.NewClient(), *group, *out, *delay); err != nil {
+	// Ctrl-C cancels ctx, which stops the run between requests.
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+
+	if err := run(ctx, meetup.NewClient(), *group, *out, *delay); err != nil {
 		fmt.Fprintln(os.Stderr, "sync-meetup:", err)
+		stop() // os.Exit skips deferred calls
 		os.Exit(1)
 	}
 }
@@ -64,7 +70,11 @@ func run(ctx context.Context, c *meetup.Client, group, path string, delay time.D
 }
 
 func fillRSVPs(ctx context.Context, c *meetup.Client, e *meetup.Event, delay time.Duration) error {
-	time.Sleep(delay)
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-time.After(delay):
+	}
 	n, err := c.GoingCount(ctx, e.URL)
 	if err != nil {
 		return fmt.Errorf("event %s (%s): %w", e.ID, e.Title, err)
