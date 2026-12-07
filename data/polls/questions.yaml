@@ -16,7 +16,7 @@ questions:
     text: What type of content would you like to see at the meetup?
     options: [Introductory, Advanced, A mix]
     rules:
-      - { match: 'both|mix|all of the above|all levels|any|mind|intermediate', answer: A mix }
+      - { match: '\b(both|mix|all of the above|all levels|any|mind|intermediate)\b', answer: A mix }
       - { match: 'advanced.*intro|intro.*advanced', answer: A mix }
     other: Something else
 
