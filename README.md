@@ -1,0 +1,27 @@
+# Golang Melbourne
+
+Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and sometimes online) for talks, news and pizza. All levels welcome.
+
+**Next event and RSVPs:** [meetup.com/golang-mel](https://www.meetup.com/golang-mel/)
+
+## Get involved
+
+- **Give a talk:** [propose one](../../issues/new?template=talk-proposal.yml). First-timers welcome, and lightning talks count.
+- **Ask for a topic:** [request one](../../issues/new?template=topic-request.yml), or 👍 [existing requests](../../issues?q=is%3Aopen+label%3Atopic-request).
+- **Host us:** [offer a venue or food](../../issues/new?template=host-offer.yml).
+- **Help organise:** the message templates we use are in [`organisers/`](organisers/). Improvements welcome.
+- **Contribute here:** see [CONTRIBUTING.md](CONTRIBUTING.md). Adding a link to your talk is a great first open-source PR.
+
+## What's in this repo
+
+| Folder | What |
+|---|---|
+| [`data/meetups/`](data/meetups/) | Every meetup since 2013, updated weekly from Meetup |
+| [`talks/`](talks/) | Slides and links from talks, one file per year |
+| [`workshops/`](workshops/) | Code from workshops and quizzes |
+| [`organisers/`](organisers/) | How we run the meetup, and message templates |
+| [`cmd/`](cmd/) | The Go programs that keep the data and site up to date |
+
+## Code of Conduct
+
+Everyone at our events and in this repo follows our [Code of Conduct](CODE_OF_CONDUCT.md).
