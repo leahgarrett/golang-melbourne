@@ -106,14 +106,16 @@ questions:
       - I ration my usage (e.g., saving tokens for the most complex problems)
       - No impact (I just use it naturally when I need it)
 
-# Display names for companies that qualify: named by two or more people
-# across all surveys. summarise-polls stops if a qualifying company is missing.
+# Companies we publish, with their display names. A company is shown only if it
+# was named at least twice across all surveys AND is listed here. We only list
+# companies with 10 or more staff (checked December 2026), so a name can't point
+# to one person. summarise-polls prints any qualifying company left off this list
+# on the organiser's machine only.
 companies:
   - { name: ANZ, match: ['^anz$', '^anzx$', '^anz banking group'] }
   - { name: Culture Amp, match: ['^culture ?amp$'] }
   - { name: iflix, match: ['^iflix$'] }
   - { name: LIFX, match: ['^lifx$'] }
-  - { name: MSTS, match: ['^msts$', 'multi service pty'] }
   - { name: OpenSimSim, match: ['^opensimsim$'] }
   - { name: PaperCut, match: ['^papercut( software)?$'] }
   - { name: SEEK, match: ['^seek$'] }

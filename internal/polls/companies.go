@@ -1,7 +1,6 @@
 package polls
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 	"unicode"
@@ -14,7 +13,12 @@ const minMentions = 2
 // QualifyingCompanies returns the display names of companies named at least
 // minMentions times across every survey's "Go-friendly company" answers.
 // rowsBySurvey maps a survey id to its rows, as returned by ReadCSV.
-func (c *Config) QualifyingCompanies(rowsBySurvey map[string][]map[string]string) (map[string]bool, error) {
+//
+// Only companies listed in questions.yaml are published. That list is public,
+// so a company we choose not to show (for example, one too small to keep its
+// people anonymous) is simply left off it. Such companies are returned in
+// skipped, for the organiser to see on their own machine; never write them out.
+func (c *Config) QualifyingCompanies(rowsBySurvey map[string][]map[string]string) (qualifying map[string]bool, skipped []string) {
 	counts := map[string]int{}
 	for _, s := range c.Surveys {
 		for _, col := range s.Columns {
@@ -29,17 +33,19 @@ func (c *Config) QualifyingCompanies(rowsBySurvey map[string][]map[string]string
 		}
 	}
 
-	qualifying := map[string]bool{}
+	qualifying = map[string]bool{}
 	for name, n := range counts {
 		if n < minMentions {
 			continue
 		}
 		if !c.isCompany(name) {
-			return nil, fmt.Errorf("company %q was named %d times, so it will be published: add it to companies in questions.yaml with its proper name", name, n)
+			skipped = append(skipped, name)
+			continue
 		}
 		qualifying[name] = true
 	}
-	return qualifying, nil
+	slices.Sort(skipped)
+	return qualifying, skipped
 }
 
 // companies returns the qualifying companies named in this survey, sorted.

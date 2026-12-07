@@ -13,10 +13,7 @@ func summariseTest(t *testing.T, cfg *Config, csv string) (Result, error) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	qualifying, err := cfg.QualifyingCompanies(map[string][]map[string]string{s.ID: rows})
-	if err != nil {
-		return Result{}, err
-	}
+	qualifying, _ := cfg.QualifyingCompanies(map[string][]map[string]string{s.ID: rows})
 	return Summarise(cfg, s, rows, qualifying)
 }
 
@@ -102,10 +99,23 @@ func TestCompaniesNeedTwoMentionsAndADisplayName(t *testing.T) {
 		t.Errorf("companies = %v, want [ANZ]", res.Companies)
 	}
 
+	// Named twice but not listed in questions.yaml: skipped, never published.
+	cfg := loadTest(t, testConfig)
 	twice := testCSV + "1/1/2018,SECRET-NAME-4,No,,tiny startup :)\n"
-	_, err = summariseTest(t, loadTest(t, testConfig), twice)
-	if err == nil || !strings.Contains(err.Error(), "tiny startup") {
-		t.Fatalf("err = %v, want an error asking for a display name", err)
+	rows, err := ReadCSV(writeFile(t, t.TempDir(), "poll.csv", twice), cfg.Surveys[0].Headers())
+	if err != nil {
+		t.Fatal(err)
+	}
+	qualifying, skipped := cfg.QualifyingCompanies(map[string][]map[string]string{"2018-07": rows})
+	if qualifying["tiny startup"] || len(skipped) != 1 || skipped[0] != "tiny startup" {
+		t.Errorf("qualifying = %v, skipped = %v; want tiny startup skipped", qualifying, skipped)
+	}
+	res, err = Summarise(cfg, cfg.Surveys[0], rows, qualifying)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(strings.Join(res.Companies, ","), "tiny") {
+		t.Errorf("companies = %v, want tiny startup left out", res.Companies)
 	}
 }
 
@@ -130,9 +140,9 @@ surveys:
 		"2017-05": {{"Company": "Zendesk"}, {"Company": "Solo Shop"}},
 		"2018-07": {{"Company": "zendesk"}},
 	}
-	qualifying, err := cfg.QualifyingCompanies(rows)
-	if err != nil {
-		t.Fatal(err)
+	qualifying, skipped := cfg.QualifyingCompanies(rows)
+	if len(skipped) != 0 {
+		t.Errorf("skipped = %v, want none", skipped)
 	}
 	if !qualifying["Zendesk"] || len(qualifying) != 1 {
 		t.Fatalf("qualifying = %v, want only Zendesk", qualifying)
