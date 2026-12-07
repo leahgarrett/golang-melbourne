@@ -1,0 +1,30 @@
+{
+  "id": "2016-02",
+  "title": "February 2016 poll",
+  "style": "percent",
+  "questions": [
+    {
+      "id": "go-at-work",
+      "text": "Are you using Go at work?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Yes, currently",
+          "percent": 22
+        },
+        {
+          "answer": "Yes, previously",
+          "percent": 17
+        },
+        {
+          "answer": "No, but planning to",
+          "percent": 22
+        },
+        {
+          "answer": "No",
+          "percent": 39
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "2024-12",
+  "title": "December 2024 survey",
+  "style": "percent",
+  "questions": [
+    {
+      "id": "experience",
+      "text": "How would you describe your experience with Go?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Beginner",
+          "percent": 38
+        },
+        {
+          "answer": "Intermediate",
+          "percent": 38
+        },
+        {
+          "answer": "Advanced",
+          "percent": 24
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "text": "Which Go topics are you most interested in learning about?",
+      "multi": true,
+      "answers": [
+        {
+          "answer": "Go fundamentals and best practices",
+          "percent": 57
+        },
+        {
+          "answer": "Web development with Go",
+          "percent": 67
+        },
+        {
+          "answer": "Concurrency and goroutines",
+          "percent": 81
+        },
+        {
+          "answer": "Testing and debugging in Go",
+          "percent": 67
+        },
+        {
+          "answer": "Performance optimization",
+          "percent": 67
+        },
+        {
+          "answer": "Cloud-native development with Go (e.g., Docker, Kubernetes)",
+          "percent": 71
+        },
+        {
+          "answer": "Go in DevOps",
+          "percent": 52
+        },
+        {
+          "answer": "Data science and machine learning with Go",
+          "percent": 57
+        },
+        {
+          "answer": "Something else",
+          "percent": 14
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "text": "What kind of activities would you like to see?",
+      "multi": true,
+      "answers": [
+        {
+          "answer": "Technical talks and presentations",
+          "percent": 95
+        },
+        {
+          "answer": "Live coding sessions",
+          "percent": 62
+        },
+        {
+          "answer": "Hands-on workshops",
+          "percent": 62
+        },
+        {
+          "answer": "Open discussions and Q&A",
+          "percent": 67
+        },
+        {
+          "answer": "Code challenges or quizzes",
+          "percent": 52
+        },
+        {
+          "answer": "Lightning talks (short, 5-minute presentations)",
+          "percent": 57
+        },
+        {
+          "answer": "Socializing and networking",
+          "percent": 67
+        },
+        {
+          "answer": "Something else",
+          "percent": 5
+        }
+      ]
+    }
+  ]
+}

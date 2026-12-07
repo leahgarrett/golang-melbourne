@@ -1,0 +1,184 @@
+# Which survey questions we publish, and how answers are grouped.
+# Read by cmd/summarise-polls; see METHOD.md for what this means in plain words.
+#
+# Only questions listed here are ever read from a survey export. Names,
+# contact details and free-text answers are never listed, so never published.
+
+questions:
+  - id: go-at-work
+    text: Are you using Go at work?
+    options: ["Yes, currently", "Yes, previously", "No, but planning to", "No"]
+    rules:
+      - { match: '^yes, i have previously$', answer: "Yes, previously" }
+      - { match: '^no :\($', answer: "No" }
+
+  - id: content-level
+    text: What type of content would you like to see at the meetup?
+    options: [Introductory, Advanced, A mix]
+    rules:
+      - { match: 'both|mix|all of the above|all levels|any|mind|intermediate', answer: A mix }
+      - { match: 'advanced.*intro|intro.*advanced', answer: A mix }
+    other: Something else
+
+  - id: experience
+    text: How would you describe your experience with Go?
+    options: [Beginner, Intermediate, Advanced]
+    rules:
+      - { match: '^between intermediate and advanced$', answer: Intermediate }
+
+  - id: topics
+    text: Which Go topics are you most interested in learning about?
+    multi: true
+    options:
+      - Go fundamentals and best practices
+      - Web development with Go
+      - Concurrency and goroutines
+      - Testing and debugging in Go
+      - Performance optimization
+      - Cloud-native development with Go (e.g., Docker, Kubernetes)
+      - Go in DevOps
+      - Data science and machine learning with Go
+    other: Something else
+
+  - id: activities
+    text: What kind of activities would you like to see?
+    multi: true
+    options:
+      - Technical talks and presentations
+      - Live coding sessions
+      - Hands-on workshops
+      - Open discussions and Q&A
+      - Code challenges or quizzes
+      - Lightning talks (short, 5-minute presentations)
+      - Socializing and networking
+    other: Something else
+
+  # 2026: developer workflows and Go updates
+  - id: attends
+    text: Do you attend the Golang Melbourne meetup?
+    options: [Always, Sometimes, "Used to, a long time ago", "No (I just like the emails and content)"]
+
+  - id: latest-go
+    text: Are you using the latest release of Go (Go 1.27)?
+    options: ["Yes"]
+
+  - id: go-features
+    text: Which recent Go features or tooling updates matter most to you?
+    multi: true
+    options:
+      - Generic methods (Go 1.27)
+      - JSON v2 (encoding/json/v2) (Go 1.27)
+      - Portable vectorized operations / SIMD (Go 1.27)
+      - UUID v4 and v7 standard library support (Go 1.27)
+      - Green Tea garbage collector improvements (Go 1.26)
+      - go fix modernizers (atomictypes, slicesbackward, etc.) (Go 1.26 / Go 1.27)
+    other: Something else
+
+  - id: ai-writing
+    text: How much do you use AI for writing code?
+    options:
+      - Some (I use it as an assistant or for snippets)
+      - 100% (I do not look at code)
+
+  - id: ai-reviewing
+    text: How much do you use AI for reviewing pull requests?
+    options:
+      - None (I review manually)
+      - Some (I use it to summarize PRs or spot obvious bugs)
+      - 100% (I do not look at code)
+
+  - id: ai-testing
+    text: How do you approach writing and running tests?
+    options:
+      - AI-Assisted (AI generates tests/mocks, but I review and run them)
+      - 100% AI (AI writes and runs the tests, I barely look at them)
+
+  - id: ai-limits
+    text: Do you face any usage limits or targets for AI tools at work?
+    options:
+      - Yes, strict token, cost, or prompt limits (I have to watch my usage)
+      - Yes, but it's a target (my employer expects/encourages a certain amount of AI usage)
+      - No, I have unrestricted or unlimited access through my employer
+
+  - id: ai-limits-impact
+    text: How do these limits (or targets) affect your day-to-day work?
+    options:
+      - I ration my usage (e.g., saving tokens for the most complex problems)
+      - No impact (I just use it naturally when I need it)
+
+# Display names for companies that qualify: named by two or more people
+# across all surveys. summarise-polls stops if a qualifying company is missing.
+companies:
+  - { name: ANZ, match: ['^anz$', '^anzx$', '^anz banking group'] }
+  - { name: Culture Amp, match: ['^culture ?amp$'] }
+  - { name: iflix, match: ['^iflix$'] }
+  - { name: LIFX, match: ['^lifx$'] }
+  - { name: MSTS, match: ['^msts$', 'multi service pty'] }
+  - { name: OpenSimSim, match: ['^opensimsim$'] }
+  - { name: PaperCut, match: ['^papercut( software)?$'] }
+  - { name: SEEK, match: ['^seek$'] }
+  - { name: Zendesk, match: ['^zendesk$'] }
+
+surveys:
+  - id: 2016-02
+    title: February 2016 poll
+    file: "golang-poll-feb16 (Responses) - Form Responses 1.csv"
+    columns:
+      - { question: go-at-work, header: "Are you using Go at work?" }
+      - { question: companies, header: "Who is this Go-friendly company?" }
+
+  - id: 2017-05
+    title: May 2017 poll
+    file: "golang-poll-april17 (Responses) - Form responses 1.csv"
+    columns:
+      - { question: go-at-work, header: "Are you using Go at work?" }
+      - { question: content-level, header: "What type of content would you like to see at the meetup?" }
+      - { question: companies, header: "Who is this Go-friendly company?" }
+
+  - id: 2018-07
+    title: July 2018 poll
+    file: "golang-poll-july2018 (Responses) - Form responses 1.csv"
+    columns:
+      - { question: go-at-work, header: "Are you using Go at work?" }
+      - { question: content-level, header: "What type of content would you like to see at the meetup?" }
+      - { question: companies, header: "Who is this Go-friendly company?" }
+
+  - id: 2023-07
+    title: July 2023 poll
+    file: "golang-poll-may2023 (Responses) - Form responses 1.csv"
+    columns:
+      - { question: go-at-work, header: "Are you using Go at work?" }
+      - { question: content-level, header: "What type of content would you like to see at the meetup?" }
+      - { question: companies, header: "Who is this Go-friendly company?" }
+
+  - id: 2024-12
+    title: December 2024 survey
+    file: "2024 Golang Meetup Survey (Responses) - Form responses 1.csv"
+    columns:
+      - { question: experience, header: "How would you describe your experience with Go?" }
+      - { question: topics, header: "What Go-related topics are you most interested in learning about at a meetup? (Select all that apply)" }
+      - { question: activities, header: "What kind of activities would you like to see at a Go meetup? (Select all that apply)" }
+
+  - id: 2025-08
+    title: August 2025 survey
+    file: "2025 Golang Meetup Survey (Responses) - Form responses 1.csv"
+    columns:
+      - { question: go-at-work, header: "Are you using Go at work?" }
+      - { question: experience, header: "How would you describe your experience with Go?" }
+      - { question: topics, header: "What Go-related topics are you most interested in learning about at a meetup? (Select all that apply)" }
+      - { question: activities, header: "What kind of activities would you like to see at a Go meetup? (Select all that apply)" }
+      - { question: companies, header: "Who is this Go-friendly company?" }
+
+  - id: 2026-11
+    title: "November 2026 survey: developer workflows and Go updates"
+    file: "2026 Golang Meetup Survey Developer Workflows & Go Updates (Responses) - Form responses 1.csv"
+    style: words
+    columns:
+      - { question: attends, header: "Do you attend the Golang Melbourne meetup?" }
+      - { question: latest-go, header: "Are you currently using the latest release of Go (Go 1.27)?" }
+      - { question: go-features, header: "Which recent Go language features or tooling updates are the most important to you? (select all that apply)" }
+      - { question: ai-writing, header: "How much do you use AI / \"vibe coding\" for WRITING code?" }
+      - { question: ai-reviewing, header: "How much do you use AI / \"vibe coding\" for REVIEWING Pull Requests?" }
+      - { question: ai-testing, header: "How do you approach writing and running tests for your code?" }
+      - { question: ai-limits, header: "Do you face any usage limits or targets for AI tools at work?" }
+      - { question: ai-limits-impact, header: "How do these limits (or targets) actually impact your day-to-day work?" }

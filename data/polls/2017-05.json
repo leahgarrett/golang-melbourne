@@ -1,0 +1,58 @@
+{
+  "id": "2017-05",
+  "title": "May 2017 poll",
+  "style": "percent",
+  "questions": [
+    {
+      "id": "go-at-work",
+      "text": "Are you using Go at work?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Yes, currently",
+          "percent": 42
+        },
+        {
+          "answer": "Yes, previously",
+          "percent": 11
+        },
+        {
+          "answer": "No, but planning to",
+          "percent": 16
+        },
+        {
+          "answer": "No",
+          "percent": 32
+        }
+      ]
+    },
+    {
+      "id": "content-level",
+      "text": "What type of content would you like to see at the meetup?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Introductory",
+          "percent": 32
+        },
+        {
+          "answer": "Advanced",
+          "percent": 47
+        },
+        {
+          "answer": "A mix",
+          "percent": 11
+        },
+        {
+          "answer": "Something else",
+          "percent": 11
+        }
+      ]
+    }
+  ],
+  "companies": [
+    "LIFX",
+    "MSTS",
+    "Zendesk"
+  ]
+}
