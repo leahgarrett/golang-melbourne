@@ -97,7 +97,9 @@ func summariseQuestion(q *Question, style string, rows []map[string]string, head
 // "select all" answers with ", ", but some options contain ", " themselves
 // (e.g. "Cloud-native development with Go (e.g., Docker, Kubernetes)"), so
 // whole options are matched first, longest first, and only the leftovers are
-// split on commas.
+// split on commas. An option only counts when it is a whole item (between
+// ", " separators), so free text that merely contains an option's words
+// ("More Technical talks please") is not mistaken for that option.
 func (q *Question) classify(raw string) ([]string, error) {
 	if !q.Multi {
 		l, err := q.label(raw)
@@ -108,13 +110,15 @@ func (q *Question) classify(raw string) ([]string, error) {
 	}
 
 	var out []string
-	rest := raw
+	// Pad with separators so the first and last items look like the others.
+	rest := ", " + raw + ", "
 	byLength := slices.Clone(q.Options)
 	slices.SortFunc(byLength, func(a, b string) int { return len(b) - len(a) })
 	for _, opt := range byLength {
-		if strings.Contains(rest, opt) {
+		if i := strings.Index(rest, ", "+opt+", "); i >= 0 {
 			out = append(out, opt)
-			rest = strings.Replace(rest, opt, "", 1)
+			// Cut the option out but keep one separator between its neighbours.
+			rest = rest[:i] + ", " + rest[i+len(opt)+4:]
 		}
 	}
 	for _, part := range strings.Split(rest, ", ") {
@@ -152,6 +156,7 @@ func (q *Question) label(answer string) (string, error) {
 }
 
 // Share describes k out of n in words, for surveys too small for percentages.
+// n must be greater than 0; callers only ask about questions somebody answered.
 func Share(k, n int) string {
 	f := float64(k) / float64(n)
 	switch {

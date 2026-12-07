@@ -9,8 +9,10 @@ import (
 
 // ReadCSV reads a survey export, keeping only the columns named in headers:
 // one map per response, from header to trimmed answer. Every other column
-// (names, contact details, free text) is dropped as soon as it is read.
-// It is an error if a header is missing, which catches typos in questions.yaml.
+// (names, contact details, free text) is left out of what it returns.
+// It is an error if a header is missing, which catches typos in questions.yaml,
+// or if a requested header appears twice, because we could not tell which
+// column was meant.
 func ReadCSV(path string, headers []string) ([]map[string]string, error) {
 	f, err := os.Open(path)
 	if err != nil {
@@ -29,12 +31,17 @@ func ReadCSV(path string, headers []string) ([]map[string]string, error) {
 	}
 
 	index := map[string]int{}
+	seen := map[string]int{}
 	for i, h := range records[0] {
 		h = strings.TrimSpace(strings.TrimPrefix(h, "\ufeff")) // Excel-style byte order mark
 		index[h] = i
+		seen[h]++
 	}
 	cols := make(map[string]int, len(headers))
 	for _, h := range headers {
+		if seen[h] > 1 {
+			return nil, fmt.Errorf("%s: column %q appears more than once", path, h)
+		}
 		i, ok := index[h]
 		if !ok {
 			return nil, fmt.Errorf("%s: no column %q", path, h)

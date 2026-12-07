@@ -100,3 +100,25 @@ func TestReadCSVReportsMissingColumn(t *testing.T) {
 		t.Fatalf("err = %v, want a missing column error", err)
 	}
 }
+
+func TestReadCSVRefusesDuplicateRequestedHeader(t *testing.T) {
+	_, err := ReadCSV(writeFile(t, t.TempDir(), "poll.csv", "Q,Q\na,b\n"), []string{"Q"})
+	if err == nil || !strings.Contains(err.Error(), `column "Q" appears more than once`) {
+		t.Fatalf("err = %v, want a duplicate column error", err)
+	}
+}
+
+func TestReadCSVIgnoresDuplicateUnrequestedHeader(t *testing.T) {
+	rows, err := ReadCSV(writeFile(t, t.TempDir(), "poll.csv", "Q,X,X\na,b,c\n"), []string{"Q"})
+	if err != nil || rows[0]["Q"] != "a" {
+		t.Fatalf("rows = %v, err = %v", rows, err)
+	}
+}
+
+func TestReadCSVMatchesHeaderAfterByteOrderMark(t *testing.T) {
+	path := writeFile(t, t.TempDir(), "poll.csv", "\xef\xbb\xbfQ,R\na,b\n")
+	rows, err := ReadCSV(path, []string{"Q"})
+	if err != nil || rows[0]["Q"] != "a" {
+		t.Fatalf("rows = %v, err = %v", rows, err)
+	}
+}

@@ -1,6 +1,7 @@
 package polls
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -81,6 +82,8 @@ func TestShare(t *testing.T) {
 	}{
 		{0, 8, "none"}, {1, 8, "a few"}, {2, 8, "some"}, {3, 8, "some"},
 		{4, 8, "about half"}, {5, 8, "most"}, {7, 8, "most"}, {8, 8, "everyone"},
+		// Boundaries: 0.15, 0.4 and 0.6 belong to the higher word.
+		{3, 20, "some"}, {2, 5, "about half"}, {3, 5, "most"},
 	}
 	for _, c := range cases {
 		if got := Share(c.k, c.n); got != c.want {
@@ -141,6 +144,32 @@ surveys:
 		}
 		if len(res.Companies) != 1 || res.Companies[0] != "Zendesk" {
 			t.Errorf("%s companies = %v, want [Zendesk]", s.ID, res.Companies)
+		}
+	}
+}
+
+// Free text that merely contains an option's words must not count as that option.
+func TestClassifyMatchesWholeItemsOnly(t *testing.T) {
+	q := loadTest(t, testConfig).question("activities")
+	cases := []struct {
+		raw  string
+		want []string
+	}{
+		{"More Technical talks please", []string{"Something else"}},
+		{
+			"Technical talks, Lightning talks (short, 5-minute presentations)",
+			[]string{"Lightning talks (short, 5-minute presentations)", "Technical talks"},
+		},
+	}
+	for _, c := range cases {
+		got, err := q.classify(c.raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		slices.Sort(got)
+		slices.Sort(c.want)
+		if !slices.Equal(got, c.want) {
+			t.Errorf("classify(%q) = %q, want %q", c.raw, got, c.want)
 		}
 	}
 }
