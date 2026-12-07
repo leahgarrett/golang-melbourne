@@ -63,6 +63,13 @@ func TestLoadRejectsMistakes(t *testing.T) {
 		"rule to a missing option": strings.Replace(testConfig, `answer: "No" }`, `answer: "Nope" }`, 1),
 		"unknown question":         strings.Replace(testConfig, "question: activities", "question: hobbies", 1),
 		"bad style":                strings.Replace(testConfig, "file: poll.csv", "file: poll.csv\n    style: counts", 1),
+		"misspelt key":             strings.Replace(testConfig, "file: poll.csv", "file: poll.csv\n    stlye: words", 1),
+		"rule with no answer":      strings.Replace(testConfig, `answer: "No" }`, `answer: "" }`, 1),
+		"bad survey id":            strings.Replace(testConfig, "id: 2018-07", "id: ../x", 1),
+		"empty header":             strings.Replace(testConfig, `header: "Activities"`, `header: ""`, 1),
+		"empty survey file":        strings.Replace(testConfig, "file: poll.csv", `file: ""`, 1),
+		"question with no options": strings.Replace(testConfig, "options:\n      - Technical talks\n      - Lightning talks (short, 5-minute presentations)", "options: []", 1),
+		"other is an option":       strings.Replace(testConfig, "other: Something else", "other: Technical talks", 1),
 	}
 	for name, config := range cases {
 		path := writeFile(t, t.TempDir(), "questions.yaml", config)

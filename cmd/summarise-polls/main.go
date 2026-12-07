@@ -63,6 +63,10 @@ func run(configPath, csvDir, outDir string) error {
 		results = append(results, r)
 	}
 
+	// A fresh checkout or a custom -out folder may not exist yet.
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
+		return err
+	}
 	for _, r := range results {
 		if err := writeJSON(filepath.Join(outDir, r.ID+".json"), r); err != nil {
 			return err

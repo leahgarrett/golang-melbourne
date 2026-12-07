@@ -4,6 +4,7 @@
 package polls
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"regexp"
@@ -62,8 +63,11 @@ type Column struct {
 // Only companies named at least twice across all surveys are published, and
 // each of those must have an entry here.
 type Company struct {
-	Name  string   `yaml:"name"`
-	Match []string `yaml:"match"` // case-insensitive regular expressions
+	Name string `yaml:"name"`
+	// Case-insensitive regular expressions. They are matched against the
+	// normalised answer (lower-cased, spaces squashed, outer punctuation
+	// trimmed), not the raw text from the CSV.
+	Match []string `yaml:"match"`
 	res   []*regexp.Regexp
 }
 
@@ -74,7 +78,11 @@ func Load(path string) (*Config, error) {
 		return nil, err
 	}
 	var c Config
-	if err := yaml.Unmarshal(raw, &c); err != nil {
+	// KnownFields makes a misspelt key (say "stlye:") an error instead of
+	// being silently ignored.
+	dec := yaml.NewDecoder(bytes.NewReader(raw))
+	dec.KnownFields(true)
+	if err := dec.Decode(&c); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	if err := c.prepare(); err != nil {
@@ -82,6 +90,8 @@ func Load(path string) (*Config, error) {
 	}
 	return &c, nil
 }
+
+var surveyID = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
 
 // prepare compiles the regular expressions and catches mistakes early.
 func (c *Config) prepare() error {
@@ -92,6 +102,12 @@ func (c *Config) prepare() error {
 			return fmt.Errorf("question id %q is empty, reserved or repeated", q.ID)
 		}
 		known[q.ID] = true
+		if len(q.Options) == 0 {
+			return fmt.Errorf("question %s has no options", q.ID)
+		}
+		if q.Other != "" && slices.Contains(q.Options, q.Other) {
+			return fmt.Errorf("question %s: other %q is also an option", q.ID, q.Other)
+		}
 		for j := range q.Rules {
 			r := &q.Rules[j]
 			re, err := regexp.Compile("(?i)" + r.Match)
@@ -99,7 +115,8 @@ func (c *Config) prepare() error {
 				return fmt.Errorf("question %s: %w", q.ID, err)
 			}
 			r.re = re
-			if !slices.Contains(q.Options, r.Answer) && r.Answer != q.Other {
+			// An empty answer would equal an empty Other, so check it first.
+			if r.Answer == "" || (!slices.Contains(q.Options, r.Answer) && r.Answer != q.Other) {
 				return fmt.Errorf("question %s: rule %q maps to %q, which is not an option", q.ID, r.Match, r.Answer)
 			}
 		}
@@ -112,6 +129,14 @@ func (c *Config) prepare() error {
 			return fmt.Errorf("survey id %q is empty or repeated", s.ID)
 		}
 		ids[s.ID] = true
+		// The id becomes a file name (<id>.json), so keep it to plain characters:
+		// something like "../README" must not be able to escape the output folder.
+		if !surveyID.MatchString(s.ID) {
+			return fmt.Errorf("survey id %q must be lower-case letters, digits and dashes", s.ID)
+		}
+		if s.File == "" {
+			return fmt.Errorf("survey %s: file is empty", s.ID)
+		}
 		if s.Style == "" {
 			s.Style = "percent"
 		}
@@ -119,6 +144,9 @@ func (c *Config) prepare() error {
 			return fmt.Errorf("survey %s: style must be percent or words, not %q", s.ID, s.Style)
 		}
 		for _, col := range s.Columns {
+			if col.Header == "" {
+				return fmt.Errorf("survey %s: a column has an empty header", s.ID)
+			}
 			if col.Question != CompaniesQuestion && !known[col.Question] {
 				return fmt.Errorf("survey %s: unknown question %q", s.ID, col.Question)
 			}
