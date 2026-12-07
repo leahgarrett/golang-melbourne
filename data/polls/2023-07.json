@@ -1,0 +1,58 @@
+{
+  "id": "2023-07",
+  "title": "July 2023 poll",
+  "style": "percent",
+  "questions": [
+    {
+      "id": "go-at-work",
+      "text": "Are you using Go at work?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Yes, currently",
+          "percent": 72
+        },
+        {
+          "answer": "Yes, previously",
+          "percent": 3
+        },
+        {
+          "answer": "No, but planning to",
+          "percent": 21
+        },
+        {
+          "answer": "No",
+          "percent": 3
+        }
+      ]
+    },
+    {
+      "id": "content-level",
+      "text": "What type of content would you like to see at the meetup?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Introductory",
+          "percent": 10
+        },
+        {
+          "answer": "Advanced",
+          "percent": 59
+        },
+        {
+          "answer": "A mix",
+          "percent": 28
+        },
+        {
+          "answer": "Something else",
+          "percent": 3
+        }
+      ]
+    }
+  ],
+  "companies": [
+    "ANZ",
+    "Culture Amp",
+    "PaperCut"
+  ]
+}

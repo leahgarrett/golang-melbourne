@@ -1,0 +1,159 @@
+{
+  "id": "2026-11",
+  "title": "November 2026 survey: developer workflows and Go updates",
+  "style": "words",
+  "questions": [
+    {
+      "id": "attends",
+      "text": "Do you attend the Golang Melbourne meetup?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Always",
+          "share": "some"
+        },
+        {
+          "answer": "Sometimes",
+          "share": "some"
+        },
+        {
+          "answer": "Used to, a long time ago",
+          "share": "a few"
+        },
+        {
+          "answer": "No (I just like the emails and content)",
+          "share": "a few"
+        }
+      ]
+    },
+    {
+      "id": "latest-go",
+      "text": "Are you using the latest release of Go (Go 1.27)?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Yes",
+          "share": "everyone"
+        }
+      ]
+    },
+    {
+      "id": "go-features",
+      "text": "Which recent Go features or tooling updates matter most to you?",
+      "multi": true,
+      "answers": [
+        {
+          "answer": "Generic methods (Go 1.27)",
+          "share": "about half"
+        },
+        {
+          "answer": "JSON v2 (encoding/json/v2) (Go 1.27)",
+          "share": "about half"
+        },
+        {
+          "answer": "Portable vectorized operations / SIMD (Go 1.27)",
+          "share": "some"
+        },
+        {
+          "answer": "UUID v4 and v7 standard library support (Go 1.27)",
+          "share": "some"
+        },
+        {
+          "answer": "Green Tea garbage collector improvements (Go 1.26)",
+          "share": "a few"
+        },
+        {
+          "answer": "go fix modernizers (atomictypes, slicesbackward, etc.) (Go 1.26 / Go 1.27)",
+          "share": "some"
+        },
+        {
+          "answer": "Something else",
+          "share": "a few"
+        }
+      ]
+    },
+    {
+      "id": "ai-writing",
+      "text": "How much do you use AI for writing code?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Some (I use it as an assistant or for snippets)",
+          "share": "most"
+        },
+        {
+          "answer": "100% (I do not look at code)",
+          "share": "some"
+        }
+      ]
+    },
+    {
+      "id": "ai-reviewing",
+      "text": "How much do you use AI for reviewing pull requests?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "None (I review manually)",
+          "share": "a few"
+        },
+        {
+          "answer": "Some (I use it to summarize PRs or spot obvious bugs)",
+          "share": "about half"
+        },
+        {
+          "answer": "100% (I do not look at code)",
+          "share": "some"
+        }
+      ]
+    },
+    {
+      "id": "ai-testing",
+      "text": "How do you approach writing and running tests?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "AI-Assisted (AI generates tests/mocks, but I review and run them)",
+          "share": "most"
+        },
+        {
+          "answer": "100% AI (AI writes and runs the tests, I barely look at them)",
+          "share": "some"
+        }
+      ]
+    },
+    {
+      "id": "ai-limits",
+      "text": "Do you face any usage limits or targets for AI tools at work?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "Yes, strict token, cost, or prompt limits (I have to watch my usage)",
+          "share": "most"
+        },
+        {
+          "answer": "Yes, but it's a target (my employer expects/encourages a certain amount of AI usage)",
+          "share": "a few"
+        },
+        {
+          "answer": "No, I have unrestricted or unlimited access through my employer",
+          "share": "some"
+        }
+      ]
+    },
+    {
+      "id": "ai-limits-impact",
+      "text": "How do these limits (or targets) affect your day-to-day work?",
+      "multi": false,
+      "answers": [
+        {
+          "answer": "I ration my usage (e.g., saving tokens for the most complex problems)",
+          "share": "about half"
+        },
+        {
+          "answer": "No impact (I just use it naturally when I need it)",
+          "share": "about half"
+        }
+      ]
+    }
+  ]
+}

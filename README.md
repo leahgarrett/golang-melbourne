@@ -17,6 +17,7 @@ Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and
 | Folder | What |
 |---|---|
 | [`data/meetups/`](data/meetups/) | Every meetup since 2013, updated weekly from Meetup |
+| [`data/polls/`](data/polls/) | Results from our meetup polls since 2016, as percentages ([how](data/polls/METHOD.md)) |
 | [`talks/`](talks/) | Slides and links from talks, one file per year |
 | [`workshops/`](workshops/) | Quizzes, coding challenges and links to workshop repos |
 | [`organisers/`](organisers/) | How we run the meetup, and message templates |
