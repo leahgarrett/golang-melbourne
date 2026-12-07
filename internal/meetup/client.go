@@ -122,6 +122,11 @@ func (c *Client) Events(ctx context.Context, group, status string) ([]Event, err
 		if !page.HasNextPage {
 			return events, nil
 		}
+		// Guard against a server that always says "more" with the same cursor,
+		// which would otherwise loop forever.
+		if page.EndCursor == "" || page.EndCursor == after {
+			return nil, errors.New("meetup api: pagination did not advance")
+		}
 		after = page.EndCursor
 	}
 }
@@ -182,6 +187,9 @@ func (c *Client) do(req *http.Request) ([]byte, error) {
 	return body, nil
 }
 
+// goingCountRE reads the RSVP count out of the data Meetup embeds in each event
+// page. That is not a public, documented format and Meetup can change it at any
+// time. If GoingCount starts failing, this pattern needs updating.
 var goingCountRE = regexp.MustCompile(`"goingCount":\{"__typename":"RsvpConnection","totalCount":(\d+)`)
 
 // ParseGoingCount finds the "going" RSVP count embedded in a public event page.

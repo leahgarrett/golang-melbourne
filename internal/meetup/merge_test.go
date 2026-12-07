@@ -34,3 +34,13 @@ func TestMergeRefusesToShrink(t *testing.T) {
 		t.Fatalf("err = %v, want ErrShrunk", err)
 	}
 }
+
+// Same number of events, but one saved event is gone and a different one has
+// appeared. A count check would miss this; an ID check does not.
+func TestMergeRefusesWhenAnEventDisappears(t *testing.T) {
+	saved := []Event{{ID: "1"}, {ID: "2"}}
+	_, err := Merge(saved, []Event{{ID: "1"}, {ID: "3"}})
+	if !errors.Is(err, ErrShrunk) {
+		t.Fatalf("err = %v, want ErrShrunk", err)
+	}
+}

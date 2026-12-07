@@ -6,15 +6,23 @@ import (
 	"slices"
 )
 
-// ErrShrunk means Meetup returned fewer past events than are already saved.
-var ErrShrunk = errors.New("meetup returned fewer past events than are saved")
+// ErrShrunk means a saved past event is missing from what Meetup returned.
+var ErrShrunk = errors.New("a saved past event is missing from what Meetup returned")
 
 // Merge combines freshly fetched past events with the saved ones. Fetched
 // events win for every field except RSVPs: the public API does not report
 // counts, so saved counts are kept. New events get 0 until their page is read.
+// It refuses (ErrShrunk) if any saved event is absent from fetched, because
+// past events should never disappear and that usually means a partial response.
 func Merge(saved, fetched []Event) ([]Event, error) {
-	if len(fetched) < len(saved) {
-		return nil, fmt.Errorf("%w: have %d, got %d", ErrShrunk, len(saved), len(fetched))
+	have := make(map[string]bool, len(fetched))
+	for _, e := range fetched {
+		have[e.ID] = true
+	}
+	for _, e := range saved {
+		if !have[e.ID] {
+			return nil, fmt.Errorf("%w: saved event %s (%s) is missing from Meetup", ErrShrunk, e.ID, e.Title)
+		}
 	}
 	rsvps := make(map[string]int, len(saved))
 	for _, e := range saved {
