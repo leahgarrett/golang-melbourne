@@ -143,7 +143,7 @@ func (n gqlNode) toEvent() (Event, error) {
 		Venue:       n.venue(),
 		Online:      n.EventType == "ONLINE",
 		URL:         n.EventURL,
-		Description: n.Description,
+		Description: RedactEmails(n.Description),
 	}, nil
 }
 

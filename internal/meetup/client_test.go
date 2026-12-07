@@ -37,7 +37,7 @@ func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
 		if body.Variables["after"] == nil {
 			fmt.Fprint(w, `{"data":{"groupByUrlname":{"events":{
 				"pageInfo":{"hasNextPage":true,"endCursor":"c1"},
-				"edges":[{"node":{"id":"313942561","title":"Golang April @ Atlassian","description":"Talks",
+				"edges":[{"node":{"id":"313942561","title":"Golang April @ Atlassian","description":"Talks. Mail organiser@example.com",
 					"dateTime":"2026-04-09T18:00:00+10:00","eventUrl":"https://www.meetup.com/golang-mel/events/313942561/",
 					"eventType":"PHYSICAL","venue":{"name":"Atlassian Melbourne Office","address":"1 Collins St","city":"Melbourne"}}}]}}}}`)
 			return
@@ -63,6 +63,9 @@ func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
 	a := events[0]
 	if a.ID != "313942561" || a.Title != "Golang April @ Atlassian" || a.Online {
 		t.Errorf("unexpected first event: %+v", a)
+	}
+	if a.Description != "Talks. Mail [email removed]" {
+		t.Errorf("description = %q, want email redacted", a.Description)
 	}
 	if a.Venue != "Atlassian Melbourne Office, 1 Collins St · Melbourne" {
 		t.Errorf("venue = %q", a.Venue)
