@@ -1,0 +1,105 @@
+package meetup
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func testClient(url string) *Client {
+	c := NewClient()
+	c.Endpoint = url
+	return c
+}
+
+func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
+	var cursors []any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Query     string         `json:"query"`
+			Variables map[string]any `json:"variables"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(body.Query, "status: PAST") {
+			t.Errorf("query did not ask for PAST events: %s", body.Query)
+		}
+		if body.Variables["group"] != "golang-mel" {
+			t.Errorf("group = %v", body.Variables["group"])
+		}
+		cursors = append(cursors, body.Variables["after"])
+		if body.Variables["after"] == nil {
+			fmt.Fprint(w, `{"data":{"groupByUrlname":{"events":{
+				"pageInfo":{"hasNextPage":true,"endCursor":"c1"},
+				"edges":[{"node":{"id":"313942561","title":"Golang April @ Atlassian","description":"Talks",
+					"dateTime":"2026-04-09T18:00:00+10:00","eventUrl":"https://www.meetup.com/golang-mel/events/313942561/",
+					"eventType":"PHYSICAL","venue":{"name":"Atlassian Melbourne Office","address":"1 Collins St","city":"Melbourne"}}}]}}}}`)
+			return
+		}
+		fmt.Fprint(w, `{"data":{"groupByUrlname":{"events":{
+			"pageInfo":{"hasNextPage":false,"endCursor":"c2"},
+			"edges":[{"node":{"id":"313521231","title":"Golang March Online Meetup","description":"",
+				"dateTime":"2026-03-12T18:00:00+11:00","eventUrl":"https://www.meetup.com/golang-mel/events/313521231/",
+				"eventType":"ONLINE","venue":null}}]}}}}`)
+	}))
+	defer srv.Close()
+
+	events, err := testClient(srv.URL).Events(context.Background(), "golang-mel", "PAST")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(cursors) != 2 || cursors[0] != nil || cursors[1] != "c1" {
+		t.Fatalf("cursors sent = %v, want [nil c1]", cursors)
+	}
+	if len(events) != 2 {
+		t.Fatalf("got %d events, want 2", len(events))
+	}
+	a := events[0]
+	if a.ID != "313942561" || a.Title != "Golang April @ Atlassian" || a.Online {
+		t.Errorf("unexpected first event: %+v", a)
+	}
+	if a.Venue != "Atlassian Melbourne Office, 1 Collins St · Melbourne" {
+		t.Errorf("venue = %q", a.Venue)
+	}
+	if got := a.Start.Format("2006-01-02T15:04:05-07:00"); got != "2026-04-09T18:00:00+10:00" {
+		t.Errorf("start = %s", got)
+	}
+	if !events[1].Online || events[1].Venue != "" {
+		t.Errorf("online event mapped wrongly: %+v", events[1])
+	}
+}
+
+func TestEventsReportsGraphQLErrors(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `{"errors":[{"message":"Field 'going' is undefined"}]}`)
+	}))
+	defer srv.Close()
+
+	_, err := testClient(srv.URL).Events(context.Background(), "golang-mel", "PAST")
+	if err == nil || !strings.Contains(err.Error(), "Field 'going' is undefined") {
+		t.Fatalf("err = %v, want the API's message", err)
+	}
+}
+
+func TestEventsReportsHTTPStatus(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "nope", http.StatusForbidden)
+	}))
+	defer srv.Close()
+
+	_, err := testClient(srv.URL).Events(context.Background(), "golang-mel", "PAST")
+	if err == nil || !strings.Contains(err.Error(), "403") {
+		t.Fatalf("err = %v, want a 403 error", err)
+	}
+}
+
+func TestEventsRejectsUnknownStatus(t *testing.T) {
+	if _, err := NewClient().Events(context.Background(), "golang-mel", "DRAFT"); err == nil {
+		t.Fatal("want an error for status DRAFT")
+	}
+}
