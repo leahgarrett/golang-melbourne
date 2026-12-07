@@ -1,0 +1,24 @@
+name: Request a topic
+description: Tell us what you'd like to hear about. Others can 👍 to vote.
+title: "Topic request: "
+labels: [topic-request]
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: What would you like a talk or workshop on?
+      description: The more specific, the easier it is to find a speaker.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+        - Any
+  - type: markdown
+    attributes:
+      value: Know someone who could give this talk? Mention them in a comment.

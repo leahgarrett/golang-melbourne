@@ -1,0 +1,53 @@
+name: Propose a talk
+description: Offer a talk at Golang Melbourne. All levels and topics welcome.
+title: "Talk proposal: "
+labels: [talk-proposal, proposed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for offering a talk! First-time speakers are very welcome; we're happy to help you shape it.
+        An organiser will reply here to find a month that suits.
+  - type: textarea
+    id: description
+    attributes:
+      label: What's the talk about?
+      description: A short paragraph. We'll use it in the Meetup announcement, so write it for the audience.
+    validations:
+      required: true
+  - type: dropdown
+    id: length
+    attributes:
+      label: Length
+      options:
+        - Lightning (5–10 min)
+        - Standard (20–30 min)
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+    validations:
+      required: true
+  - type: input
+    id: months
+    attributes:
+      label: Preferred months
+      placeholder: e.g. March or April 2027
+  - type: textarea
+    id: about
+    attributes:
+      label: About you
+      description: Name as you'd like it shown, and any links or handles for your intro slide. Leave out anything you don't want public.
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I've read the [Code of Conduct](../blob/main/CODE_OF_CONDUCT.md) and my talk follows it.
+          required: true

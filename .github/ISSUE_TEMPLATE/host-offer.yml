@@ -1,0 +1,29 @@
+name: Offer to host or sponsor
+description: Offer a venue, food or drinks for a meetup.
+title: "Host offer: "
+labels: [host-offer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! We usually need a space for 30–70 people with a screen, and food from around 6pm.
+        Please don't post personal phone numbers or email addresses here; an organiser will reach out.
+  - type: input
+    id: company
+    attributes:
+      label: Company or organisation
+    validations:
+      required: true
+  - type: checkboxes
+    id: offer
+    attributes:
+      label: What can you offer?
+      options:
+        - label: Venue
+        - label: Food and drinks
+        - label: Something else (tell us below)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Location, capacity, AV, dates that suit.
