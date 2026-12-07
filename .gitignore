@@ -1,0 +1,11 @@
+# Survey exports must never be committed (see data/polls/METHOD.md)
+*.csv
+# Build output
+/public/
+# Throwaway check scripts (dot folders are skipped by ./...)
+/.scratch/
+# Compiled binaries
+/sync-meetup
+/summarise-polls
+/site
+.DS_Store
