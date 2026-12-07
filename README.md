@@ -18,9 +18,13 @@ Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and
 |---|---|
 | [`data/meetups/`](data/meetups/) | Every meetup since 2013, updated weekly from Meetup |
 | [`talks/`](talks/) | Slides and links from talks, one file per year |
-| [`workshops/`](workshops/) | Code from workshops and quizzes |
+| [`workshops/`](workshops/) | Quizzes, coding challenges and links to workshop repos |
 | [`organisers/`](organisers/) | How we run the meetup, and message templates |
 | [`cmd/`](cmd/) | The Go programs that keep the data up to date |
+
+## Thanks
+
+To everyone who has spoken, hosted, sponsored or turned up since 2013, and to contributors to this repo, including Max and Omri (December 2025 quiz).
 
 ## Code of Conduct
 
