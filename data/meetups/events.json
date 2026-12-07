@@ -1,0 +1,1157 @@
+{
+  "group": "golang-mel",
+  "past": [
+    {
+      "id": "317004227",
+      "title": "Golang November @ Atlassian",
+      "start": "2026-11-12T17:45:00+11:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/317004227/",
+      "rsvps": 28,
+      "description": "Hi Gophers! Join us at Atlassian this November to learn how to run zero garbage collector Zig packages directly inside your Go applications.\n\n*\n\n**Agenda**\n**5.45pm — Food & Networking**\n**6:30pm — Intro and News**\n**\\- new features in GO**\n**\\- Open discussion: How AI is changing our day\\-to\\-day developer workflows**\n**7:00pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n**🎤 PJ**\n**Using Zig packages inside Go for extra performance**\nWhen you need bare metal performance, C/C++/Rust/Zig are the go to languages.\nZig feels like Go — but with no garbage collector.\n\nToday, Zig will be used to build a package. We will then load it and run it from Go. The technique can be used for any C ABI compliant package so you can build packages using Rust too.\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "316636406",
+      "title": "Golang October @ Atlassian",
+      "start": "2026-10-08T17:45:00+11:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/316636406/",
+      "rsvps": 36,
+      "description": "Hi Gophers! We're at Atlassian this October! Join us to discover the strengths of the Fyne framework for desktop apps and learn how to save your on-call team's sleep by adding criticality-based instrumentation to your Golang services.\n\n*\n\n**Agenda**\n**5.45pm — Food & Networking**\n**6:30pm — Intro**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n**🎤 Ashwin**\n**Using the Fyne GUI framework for building desktop applications**\nIf you need to build desktop applications for multiplatforms, the Fyne GUI framework is a mature open source alternative that has a strong ecosystem. This will feature on the strengths and weaknesses of the platform. We have been using this framework for building out a few of our internal tools.\n\n**🎤 Shaun O'Keefe**\n**Your call is important to us**\nWe're going to instrument your app so that user flow criticality is a first class concept, reflected in code. By adding metadata to endpoints so that they can self report which user flows they support, and accordingly, their relative criticality, we can set better SLOs, rate limit and drop traffic based on how important it is to the app, and even get your oncallers out of bed less!\nSee how to add this instrumentation to your Golang app, and how to roll out these practices in your team.\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "316205789",
+      "title": "Golang September @ Atlassian",
+      "start": "2026-09-10T17:45:00+10:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/316205789/",
+      "rsvps": 34,
+      "description": "Hi Gophers! We're at Atlassian this September!\n\n*\n\n**Agenda**\n**5.45pm — Food & Networking**\n**6:30pm — Intro**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n**🎤 Jeffrey Aven**\n**Golang-native agentic platform engineering with embedded MCP**\nThis talk shows how to embed an in-process MCP server in a Go binary with no runtime dependencies to query and interact with cloud infrastructure using SQL. Talk includes live demos of SRE, audit and FinOps agents.\n\n**🎤 Abhiram Wuntakal**\n**Cybersecurity Learning & Automated Video Generation Platform powered by Golang**\n\"Cybersecurity threats are evolving rapidly, creating an urgent need to develop and distribute cybersecurity knowledge at scale. We are building a web-based Cybersecurity Learning Platform that uses Go (Golang) for the high-performance web and API layer and Python for AI-driven backend processing and automated video generation.\nOur platform enables cybersecurity learning content to be transformed into engaging video-based lessons quickly, helping reduce the time and effort required to create and deliver educational material. Go provides the scalable application architecture, API services, user management and orchestration, while Python performs content generation, AI processing, narration, visual generation and video production.\nOur implementation demonstrates how Go and Python can work together to create a scalable, automated learning ecosystem capable of rapidly building and distributing cybersecurity knowledge, ultimately contributing to greater cybersecurity awareness and preparedness.\"\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "315855884",
+      "title": "Golang August @ Atlassian",
+      "start": "2026-08-13T17:45:00+10:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/315855884/",
+      "rsvps": 40,
+      "description": "Hi Gophers! We're at Atlassian this August. Two talks on the protocol layer this month: TLS fingerprints and a brand-new HTTP method.\n\n*\n\n**Agenda**\n**5.45pm — Food & Networking**\n**6:30pm — Intro**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n**🎤 Omri Bornstein**\n**uTLS Mimicking A Browser’s ClientHello**\nCloudflare Turnstile kept blocking my Go scraper but not my browser. A walkthrough of using uTLS to mimic a browser's handshake, the HTTP/2 plumbing you have to write yourself, and how Go 1.27 should make it less painful.\n\n**🎤 Csongor Halmai**\n**Beyond GET, POST and Others: Embrace QUERY in 2026**\nThis talk provides an overview of the well-known HTTP methods—such as GET, POST, OPTIONS, and others—their semantics, and their use cases. A new method, QUERY, was added to the HTTP standard just a month ago. We’ll talk about what it is, what it is good for (and what it isn’t), and how you can use it.\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "315493642",
+      "title": "Golang July @ Stile Education",
+      "start": "2026-07-09T18:00:00+10:00",
+      "venue": "Stile, Level 10, 136 Exhibition St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/315493642/",
+      "rsvps": 31,
+      "description": "Hi Gophers! We're at Stile Education this July. Join us to explore the essential infrastructure of modern AI, featuring David Leadbeater on securing AI agents through advanced sandboxing techniques and Sahil Devkota on building accurate, real-world applications using Retrieval-Augmented Generation (RAG).\n\n*\n\n**Agenda**\n\n**5.45pm — Food & Networking**\n**6:30pm — Intro**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n🎤 **David Leadbeater**\n**Sandboxing in the age of AI**\nSandboxing is more important than ever, with AI agents running code everywhere. This talk will look at options from VMs to \"self isolation\" such as with Landlock (using go-landlock).\n\n🎤 **Sahil Devkota**\n**Why to use RAG?**\nIn this talk, I'll break down how RAG works, why is it really important in real-world and it's popular architectural pattern. We'll look at the core components of a RAG pipeline, discuss it's implementation approach, and cover some of the key things to think about when building an AI applications with RAG.\n\nWe'll also briefly explore the fundamentals of Agentic RAG, how it extends traditional RAG by allowing AI systems to reason, plan and make decisions about what information to retrieve and when. While this won't be a deep dive into Agentic RAG, you'll gain a practical understanding of the concepts and how they fit into the evolving AI landscape.\n\nWhether you're working with AI or building application that need accurate responses, you'll leave with a practical understanding of when RAG make sense - and when it doesn't.\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "314780890",
+      "title": "Golang June @ Atlassian",
+      "start": "2026-06-11T17:45:00+10:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/314780890/",
+      "rsvps": 64,
+      "description": "Hi Gophers! We're at Atlassian this June to talk carbon footprint calculations for Claude and building a custom Kubernetes PaaS in Go.\n\n*\n\n**Agenda**\n\n**5.45pm — Food & Networking**\n**6:30pm — Intro**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n**🎤 Mia de Búrca**\n**What I Learnt Writing a Carbon Awareness Skill for Claude**\n(short talk)\nHaving recently left my senior IC job in tech, I wanted to take some time to pursue green software principles, in **particular** how they apply to our use of AI. Since I'm an engineer, and engineers learn by doing; I decided to build an MCP server using sustainable software practices, and have it serve up a skill that would let an LLM ask what **its** carbon footprint had been for the conversation so far.\n\nThe talk describes what I built and why, and how the implementation **and** infrastructure were a breeze **compared** to finding some real numbers to back up the carbon equivalence calculation.\n\n**🎤 Ryan Djurovich**\n**How I built Podplane - an Open Source PaaS running Kubernetes on Object Storage**\n\nAbout Podplane:\nWant to deploy your app easily and securely on AWS, Google Cloud, or Proxmox? Podplane is an Open Source Platform-as-a-Service built on Kubernetes with all state stored in Object Storage. It consists of a CLI, etcd alternative ([netsy.dev](http://netsy.dev)), auth server ([easy-oidc.dev](http://easy-oidc.dev)), and next-gen auto-scaler ([nstance.dev](http://nstance.dev)) - all written in Go.\n\n\\*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "314395298",
+      "title": "Golang May @ Atlassian",
+      "start": "2026-05-14T17:45:00+10:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/314395298/",
+      "rsvps": 58,
+      "description": "Hi Gophers! We have started planning our May event at Atlassian.\n\n*\n\n**Agenda**\n\n**5.45pm — Food & Networking**\n**6:30pm — Intro + Go News**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n*\n\n**Talks**\n\n**🎤 Tristan Penman**\n**Robotics in Go**\nThis talk will show how Go can be used for small networked robots. Everything will run natively in Go, on a Raspberry Pi using a simple MQTT message bus. In this whirlwind tour, we'll also see how Gobot and Periph can be used to perform IO. We'll finish with a sneak peek at how TinyGo can be used offload timing-critical IO to a microcontroller.\n\n**🎤 Yann Vigara**\n**Developer Onboarding That Doesn't Suck**\nYou probably have a Makefile.\n\nIt probably has a step that installs golangci-lint. Maybe goreleaser. Maybe buf. Maybe something someone added in 2022 that nobody's touched since and everyone's too scared to remove.\nAnd when a new dev joins the team, they clone the repo, run the Makefile, hit an error on step 3, spend 45 minutes debugging something that has nothing to do with the actual product, and then quietly wonder if they made a mistake joining.\nThis month I'll show you how to fix that.\nMostly terminal. Mostly live. Probably a few things that will go wrong in interesting ways.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "313942561",
+      "title": "Golang April @ Atlassian",
+      "start": "2026-04-09T18:00:00+10:00",
+      "venue": "Atlassian Melbourne Office, Level 20, 100 Queen Street, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/313942561/",
+      "rsvps": 66,
+      "description": "Hi Gophers! Join us this April for an evening of Go talks exploring real-world systems, from building a BitTorrent client to running Go on legacy architectures. We are looking forward to connecting with you.\n\n*\n\n**Agenda**\n\n**6:00pm — Food & Networking**\n**6:30pm — Intro + Go News**\n**6:45pm — Talks**\n**8.00pm — Wrap up then head out for kick ons**\n\n**🎤 Tom Clancy**\n**Building a BitTorrent client in Go**\nBitTorrent, first released in 2001 is a peer-to-peer protocol for file sharing. Its decentralised approach, where pieces of files are exchanged with peers (rather than a central server), is a natural fit for Go's concurrency model. This talk looks at the inner workings of the protocol, how to build your own client, and concurrency patterns for performance.\n\nBio: Tom is a Software Engineer at Megaport, working on their edge networking functions platform (written in Go).\n\n**🎤 Sam Hobson**\n**Compiling Go for Ancient Architectures**\nSome customers approached Knocknoc asking if we can get our Go agent to run on their old HPUX PA-RISC and Solaris SPARC machines, both unsupported by Go, and we took on the challenge of finding a way to make it work\n\nBio: \"I'm Sam, I'm a software engineer of a couple of years working at a startup called Knocknoc on Just-in-time network layer access control software. Please come talk to me about cool stuff you're working on!\"\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please let us know [bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "313521231",
+      "title": "Golang March Online Meetup",
+      "start": "2026-03-12T18:00:00+11:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/313521231/",
+      "rsvps": 39,
+      "description": "H﻿i Gophers! Join us online this March for an event focused on leveraging AI coding assistants to enhance Golang development. We look forward to connecting with you.\n\n*\n\n**Workshop: building a coding agent in Go**\nCode along as we build a coding agent in Go.\nInspired by Geoff Huntley's post\n[https://ghuntley.com/agent](https://ghuntley.com/agent/), this session explores the core primitives behind modern AI agents, including tool calling, loops, and context handling through hands on coding.\nYou will leave with a working foundation and a clearer understanding of how coding agents actually work under the hood.\nFor this workshop you will need\nGo running locally [https://go.dev/](https://go.dev/)\nAnthropic API Key [https://platform.claude.com/login](https://platform.claude.com/login)\n\n*\n\n**Leveraging AI Coding Assistants for Golang Development**\nExplore how AI coding assistants can enhance your development workflow. We’ll demo real-world examples, showcase popular tools, look at using instructions files, and discuss practical ways to integrate them into your work. Share your experiences, ask questions, and learn how to make the most of these powerful tools in your Golang projects.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please reach out to Katie at [email removed]\n\n*"
+    },
+    {
+      "id": "312983141",
+      "title": "Our February Go Meetup @ Stile",
+      "start": "2026-02-12T18:00:00+11:00",
+      "venue": "Stile, Level 10, 136 Exhibition St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/312983141/",
+      "rsvps": 37,
+      "description": "Hi Gophers!\n\nWe’re kicking off the year with our first Go meetup in February, covering structured concurrency and anti-fragility with speakers Peter Delafosse, Max Collier, and Nick Spain.\n\n🎤 Speakers\n\n**Go News**\nPeter Delafosse\n\n**Better Structured Concurrency for Go**\nMax Collier\nAn introduction to [sourcegraph/conc](https://sourcegraph.com/blog/building-conc-better-structured-concurrency-for-go) a library improving concurrency handling in Go.\nMax will cover:\n\n* The problem `conc` is designed to solve\n* A walkthrough of its interface\n* Insights into its internals\n\nBased on the Sourcegraph blog “Building conc: Better Structured Concurrency for Go.”\n\n**Automating anti-fragility**\nNick Spain, Head of Platform, Stile Education\nAt Stile we have a bug zero policy. This encompasses actions items (for reducing toil and preventing future incidents) and test flake. This means we actively prioritise bugs all the time, they're not languishing in the backlog, action items are completed whilst people still have context, and we consistently work to reduce test flake. I will talk about: How this policy is implemented, what tooling we use to help us, and how we have automated this work using AI.\n\n🗓️ Call for Speakers\nInterested in speaking at an upcoming event?\nOur format includes:\n\n* lighting talks: \\~10 minutes\n* deep dives: 20–30 minutes\n\nIf you’d like to share a project, or idea, reach out to Katie at [email removed]\n\n🏢 Venue Partner\nA huge thank you to Stile for hosting this event!\n\nSee you soon!\n\nLeah & Katie"
+    },
+    {
+      "id": "312149771",
+      "title": "Our December Go Meetup @ Block",
+      "start": "2025-12-04T18:00:00+11:00",
+      "venue": "Block, Level 8, 100 Queens Street, Melbourne · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/312149771/",
+      "rsvps": 30,
+      "description": "**Hello Gophers! 🐹**\n\n**Ready to wrap up the year with some Go goodness?Join us for our December Melbourne Go Meetup**\n\n**Agenda**\n**6:00pm — Food & Networking**\n**6:30pm — Intro + Go News**\n**6:45pm — Talks**\n**8:00pm — Wrap up then stick around for kick ons**\n\n**🎤 Corin Lawson**\n**Taking Copilot From Intern to Trusted Teammate**\n**Summary:** GitHub Copilot generates code fast but lacks taste - it doesn't know your team's conventions and forgets the basics. Learn how Model Context Protocol (MCP) servers can teach AI agents your style guide, transforming generic code into idiomatic Go. Includes live demo and lessons from real-world use.\n**Bio:** Corin Lawson is a Software Engineer at MachShip with 20+ years experience, currently focused on Go observability and tooling. Based in Melbourne.\n\n**🎤 PJ**\n**Voodoo black magic**\n**Summary:**\nThis is a talk for intermediate Go developers. You've probably seen the unsafe package here and there. If it sends shivers down your spine, you're not alone. Even minor misunderstandings can crash your application. But the super powers it provides can make it worthwhile.\n[https://itnext.io/safety-and-numbers-ffef91c384a3](https://itnext.io/safety-and-numbers-ffef91c384a3)\n\n**📢 Got a Go thing up your sleeve?**\nWhether it’s a deep dive (20–30 mins) or a lightning talk (5–10 mins), we’d love to hear from you!\n\n**👉 Reach out to Katie at [email removed]**\n\n**🙏 Huge thanks to Block, for hosting and supporting the event with refreshments.**\n\n**Looking forward to seeing you there!**\n\n**Katie & Leah**"
+    },
+    {
+      "id": "311711823",
+      "title": "Our November Go Meetup @ Frankie One",
+      "start": "2025-11-06T18:00:00+11:00",
+      "venue": "Tank Stream Labs Melbourne, Collins Street, Level 5 & 6/440 Collins St, Melbourne VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/311711823/",
+      "rsvps": 46,
+      "description": "**Hello Gophers! 🐹**\n\nJoin us for our **November Melbourne Go Meetup**, proudly hosted and sponsored by **NTP Talent** and **FrankieOne**, where great talks, tech chats, and friendly networking come together for an inspiring evening!\n\n**Agenda**\n**6:00pm** — Food & Networking\n**6:30pm** — Intro + Go News\n**6:45pm** — Talks\n**8:00pm** — Wrap up\n**8:30pm** — Kick Ons\n\n🎤 **Ash Gordon** — *Lessons Learned and Reflections on AI in Go Development*\nThe presentation is about Frankie's use of Golang, how they use it, and how they've gone integrating AI into their development workflow, sharing what has worked well, and what hasn't.\n\nAshleigh has been with Frankie for a bit over 4 years, currently an engineering manager. Before that had experience with other languages such as Java and C#.\n\n🎤 **Max Collier** — *Building Resilience into Go Services: Insights and Reflections*\nDrawing from his experience in handling failures with background services, Max shares practical lessons on error handling, observability gaps, and recovery patterns.\n\nMax Collier is a passionate Go backend engineer with over 5 years building high-scale, cloud-native systems. He’s delivered award-winning solutions in maritime surveillance and loves diving deep into Golang, Kubernetes, and Terraform.\n\n📢 **Got a Go thing up your sleeve?**\nWhether it’s a deep dive (20–30 mins) or a lightning talk (5–10 mins), we’d love to hear from you!\n\n👉 Reach out to Katie at [email removed].\n\n🙏 Huge thanks to **NTP Talent** for providing the venue at **Tank Stream Labs**, and to **FrankieOne** for supporting the event with refreshments.\n\nLooking forward to seeing you there!\n\n**Katie & Leah**"
+    },
+    {
+      "id": "311163877",
+      "title": "Our October Go Meetup",
+      "start": "2025-10-02T18:00:00+10:00",
+      "venue": "Wesfarmers OneDigital, Level 4, 1 Southbank Boulevard, Southbank VIC 3006 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/311163877/",
+      "rsvps": 42,
+      "description": "Hi Gophers,\n\nExcited to see you all at our October Meetup!\n\nBig thanks to our friends at Wesfarmers One Digital for hosting and NewyTechPeople for keeping us fed and hydrated!\n\nOur first speaker is Max Collier:\n\n**Talk Title:** Max out your Json Go Library just in time!\n\n**Summary:** Max will introduce go-jitjson, a lazy JSON parsing library that lets you slice through heavy JSON without the overhead. He’ll cover core concepts, library methods, and real-world use cases, finishing with demos showing how it can save time and resources in your projects.\n\n**Bio:** Max Collier is a passionate Go backend engineer with over 5 years building high-scale, cloud-native systems. He’s delivered award-winning solutions in maritime surveillance and loves diving deep into Golang, Kubernetes, and Terraform.\n\nOur second speaker is **Miguel Elias Dos Santos**, flying in from Sydney especially!\n\n**Talk Title:** Go Singleflight Melts in Your Code, Not in Your DB\n\n**Summary:** We'll go through Victoria Metric's blog post ([https://victoriametrics.com/blog/go-singleflight/index.html](https://victoriametrics.com/blog/go-singleflight/index.html)) about Go's Singleflight package and how it can be used to funnel similar concurrent requests down to a single one and reduce load to an external endpoint (like a DB, cache or other APIs).\n\n**Bio:**\nMiguel has worked for almost a decade as a Platform Engineer but never left his Software Engineering side (+5y). Between working as a Staff Platform Engineer and muscling a 4yo hyperactive kid, you can find him presenting talks now and then about how Platform Engineering intersects with Software Engineering.\n\n\\* We have a speaker slot free - please reach out to Katie - [email removed] \\*\n\nMore details to be announced soon.\n\nSee you there,\n\nKatie & Leah"
+    },
+    {
+      "id": "310577313",
+      "title": "Golang September @ The Commons",
+      "start": "2025-09-04T18:00:00+10:00",
+      "venue": "The Commons - CBD, 3 Albert Coates Ln, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/310577313/",
+      "rsvps": 41,
+      "description": "Hello Gophers!\n\nJoin us for our September Meetup, proudly hosted and sponsored by NewyTechPeople, where tech enthusiasts, great talks, and networking come together for an inspiring evening!\n\n**Agenda**\n\n**6.00pm Food**\n\n**6.30pm Intro and Go News**\n\n**Talks**\n\n**LangChainGo Under Microscope**\nNanik Tolaram\nBuilding AI applications in Go is becoming increasingly accessible thanks to the growing number of open-source frameworks. In this talk, we’ll explore LangChainGo, one of the most popular frameworks for developing AI applications. We’ll demonstrate how to write an application that can call internal functions to retrieve information based on user questions. Additionally, we’ll dive into the framework itself to understand how it works and how it interacts with LLM providers like Google Gemini.\n\\-\\-\\-\nNanik is a prolific software engineer and active open-source contributor with deep expertise across multiple programming languages, including C, C++, Java, Go, and Python. He has extensive experience across the financial sector, spanning traditional banking to cryptocurrency. Nanik is also the author of two Golang books: “Becoming a Full Stack Go Developer” and “Software Development with Go: Cloud-Native Programming using Golang with Linux and Docker”.\n\n*\n\n**APIs Made Easy with Protobuf & ConnectRPC**\nYann Vigara\nhttps://www.linkedin.com/in/yvigara/\nTired of wrestling with OpenAPI or GraphQL to get your APIs working across backend and frontend? In this talk, I’ll show how Protobuf and ConnectRPC make it simple to define your API once and generate everything you need — typed clients for Go services, microservices, and even your React frontend. You’ll see a live demo where we build an end-to-end service in minutes, with the safety and flexibility of the best of all worlds.\n\n*\n\n**A few GOtchas**\nHugh Palmer\nA short summary of some interesting take aways from \"100 Go Mistakes And How To Avoid Them\" by Teiva Harsanyi\n\nHugh Palmer is a self-taught software developer with a background in audio engineering. After years of working with sound, he discovered a passion for Go and backend engineering.\n\n*\n\n**📢 Got a Go thing up your sleeve?**\n\nWhether it’s a deep dive (20–30 minutes) or a lightning talk (5–10 minutes), we would love to hear about it!\n\n\\*\\*👉 Reach out to Katie at [email removed]\n\n**🙏 Thank you to NewyTechPeople for providing the venue at The Commons QV and for supporting the event with refreshments.**\n\nLooking forward to seeing you there!\n\nKatie and Leah"
+    },
+    {
+      "id": "308770690",
+      "title": "Golang August @ The Commons",
+      "start": "2025-08-07T18:00:00+10:00",
+      "venue": "The Commons - CBD, 3 Albert Coates Ln, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/308770690/",
+      "rsvps": 44,
+      "description": "Hello Gophers!\n\n**6.00pm Food and drinks**\n\n**6.30pm Intro, survey results and main talk**\n\n**Speaker:** Ryan Djurovich\n**Talk:** *How I used Go to build a container platform that can launch in under 60 seconds*\n\n**About Nadrama:**\nDeploy your containers and apps in minutes on AWS, Google Cloud, or Azure - in your account, in any region. Nadrama is the fast, low risk, and low cost way to deploy containers without vendor lock-in. Built on Kubernetes and Open Source, with predictable pricing. Get started for free at [Nadrama.com](https://nadrama.com/)\n\n**About Ryan Djurovich:**\nFounder of [Nadrama.com](https://nadrama.com/), a container platform built on Kubernetes. Ryan previously worked as CTO at Flippa, Senior Engineering Manager at Xero, and EM & Engineer at Cloudflare. Ryan started using Go in 2015, previously co-organised the Melbourne Go meetup, ran Go Hack Nights at Cloudflare in San Francisco, has spoken at the Go meetups in Denver and San Francisco, and has contributed numerous Open Source Go projects.\n\nFind Ryan on [X](https://x.com/ryan0x44) and [LinkedIn](https://linkedin.com/in/ryandjurovich/).\n\n**📢 Got a Go thing up your sleeve?**\n\nWhether it’s a deep dive (20–30 minutes) or a lightning talk (5–10 minutes), we would love to hear about it!\n\n\\*\\*👉 Reach out to Katie at [email removed]\n\n**🙏 Thank you to NewyTechPeople for providing the venue at The Commons QV and for supporting the event with refreshments.**\n\nLooking forward to seeing you there!\n\nKatie and Leah"
+    },
+    {
+      "id": "308412081",
+      "title": "Golang July brought to you by NewyTechPeople @ The Commons at QV",
+      "start": "2025-07-03T18:00:00+10:00",
+      "venue": "The Commons - CBD, 3 Albert Coates Ln, Melbourne, VIC 3000 · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/308412081/",
+      "rsvps": 50,
+      "description": "Join us for our July Meetup, proudly hosted and sponsored by NewyTechPeople, where tech enthusiasts, great talks, and networking come together for an inspiring evening!\n\n**Agenda:**\n**6pm: Food and networking**\n**6.30pm: Talks**\n\n**Talk Title:** EDA’s reimagined - Choreography vs Orchestration\n**Speaker:** Gaurav Thadani\n**Talk Summary:** Getting your Event Design right is like Get Rich or Die Tryin.We’ve spoken about EDA’s; and emphasised on the importance of event design. The lack of discipline on the data published leads to a plethora of inconsistent structures and information out there in an organisation.\nAdditionally, driving tech processes with business events generally is characterised as a choreography-driven approach. Similar to a dance, it requires every actor in the system to coordinate effectively and skillfully. The cost of maintenance and observation tends to rise over time, potentially hindering the developer experience. Imagine testing a business flow across many components that are listening to events, and then trying to observe the system's behavior as a whole.\nJoin us as we explore and compare the approaches, including the challenges of choreography. In this talk, we’ll introduce Temporal, an open-source project (MIT license) that delivers durable execution. We'll demonstrate how orchestration can simplify your architecture, accelerate time to market, and boost developer productivity—all without 'boiling the ocean.'\n\n*\n\n**Talk Title:** How Many Colours Are There?\n**Talk Summary:** An exploration of digital precision, human perception, and color spaces for screen and lighting.\nRGB, HSV, XY color space conversions in Go, the difference between screen color and lighting color, building a color library from internet resources\nEsme will run some practical code examples to show the loss of precision in the conversion process\nAnd talk a bit about the mysterious RYB color wheel that she’s been reading about from the art/painting world of color theory, which predates all this.\n\n**Bio:** Esme is a Staff Software Engineer at Slack going on 7 years. She has been writing Go for a little over 8 years. She has worked on cloud infrastructure, platform tools, and reliability at scale for Slack’s largest codebases. Outside of work she's a classic house and disco DJ with a background in light and sound tech. Her cats are named Erasmus and Princess. She is passionate about simple and clean software that is easy and fun to use.\n\n*\n\nInterested in speaking at an upcoming event?\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\nhttps://bit.ly/GolangMelbourneSpeakersForm\n\n*\n\nA HUGE thanks to our friends at NewyTechPeople for hosting and sponsoring this month’s Meetup!"
+    },
+    {
+      "id": "307452979",
+      "title": "Golang June @ Mantel Group",
+      "start": "2025-06-03T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/307452979/",
+      "rsvps": 23,
+      "description": "Hi Gophers!\n\nJoin us at Mantel Group for Yann Vigara’s talk, *“Stop Guessing: OpenTelemetry for Go in 30 Minutes,”* and discover how to integrate OpenTelemetry into your Go service to unlock powerful observability insights with minimal effort.\n\nAgenda\n\n6.00pm Food\n\n6.30pm Intro and Go News\n\nTalk\n\nTitle: Stop Guessing: OpenTelemetry for Go in 30 Minutes\nSpeaker: Yann Vigara\nDescription: How quickly can you tell why a request drags or where your events went? In this short demo we will wire OpenTelemetry traces, metrics, and logs into a Go service, send the data an observability tool, and watch the full picture appear. You will leave knowing why a shared telemetry standard matters, how little code it takes to get started, and which common traps to dodge first.\n\n*\n\nInterested in presenting a talk?\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\nhttps://bit.ly/GolangMelbourneSpeakersForm\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "306842313",
+      "title": "Golang May @ Mantel Group",
+      "start": "2025-05-06T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/306842313/",
+      "rsvps": 43,
+      "description": "Hi Gophers!\n\nJoin us at Mantel Group as we learn how to simplify plugin development across platforms.\n\nUpdate: \"**EDA’s reimagined - Choreography vs Orchestration\"** \\- will no longer be presented at the May meetup\\.\n\n**Agenda**\n\n6.00pm Food\n\n6.30pm Intro and Go News\n\n**Talks**\n\n**Cross-platform plugins**\nPJ\nHow to build cross-platform plugins (Compiling Go projects without go build)\n\n*\n\nInterested in speaking at an upcoming event?\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\nhttps://bit.ly/GolangMelbourneSpeakersForm\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "306042329",
+      "title": "Golang March Online Meetup",
+      "start": "2025-03-25T18:00:00+11:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/306042329/",
+      "rsvps": 44,
+      "description": "H﻿i Gophers! Join us online this March for an event focused on networking, a Q&A session with Katie Fry, and a discussion about leveraging AI coding assistants to enhance Golang development. We look forward to connecting with you.\n\n*\n\n**Q&A with Katie Fry**\nMeet **Katie Fry**, a seasoned Go recruiter and a key figure in the Australian Go community! 🇦🇺\n\nShe’s been working in **Go recruitment** for years, runs the **Golang Sydney Meetup**, and now helps organize the **Melbourne Meetup (again!)**. On top of that, she plays a major role in putting together **Australian GopherCon**.\n\n💬 Got questions about **speaking at conferences or meetups**? Curious about **Go-related recruitment**? This is your chance to ask Katie!\n\nIntroduction to this session on LinkedIn\n[https://bit.ly/41HbpK1](https://bit.ly/41HbpK1)\n\n*\n\n**Leveraging AI Coding Assistants for Golang Development**\nExplore how AI coding assistants can enhance your development workflow. We’ll demo real-world examples, showcase popular tools, and discuss practical ways to integrate them into your work. Share your experiences, ask questions, and learn how to make the most of these powerful tools in your Golang projects.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*"
+    },
+    {
+      "id": "305042625",
+      "title": "Golang February @ Mantel Group",
+      "start": "2025-02-25T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/305042625/",
+      "rsvps": 35,
+      "description": "Hi Gophers! This month, we're looking at language models with Go.\n\nJoin us at Mantel Group as we dive into Crafting Language Models in Golang.\n\n**Agenda**\n**6.00pm Food**\n\n**6.30pm Intro and Go News**\n\n**Crafting Language Models in Golang**\nSupreet Sethi\nStep by step process of writing self-hosted Language Model\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "305042620",
+      "title": "Golang January @ Mantel Group",
+      "start": "2025-01-28T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/305042620/",
+      "rsvps": 31,
+      "description": "Hi Gophers! This month, we're revving up our testing skills with a workshop on Unit Testing with Go! 🚀\n\nJoin us at Mantel Group as we dive into the world of effective testing with Go.\n\n**Agenda**\n\n**6.00pm Food**\n**6.30pm Workshop**\n\n**What's in store?**\n\nHands-on practice with Ginkgo, Gomega, and TDD.\n\n**What to bring?**\n\nBring your laptop and your coding spirit. 🧠 💻\nNo prior experience needed! This workshop is for Go developers of all levels.\n\n**Our Presenter**\n[Cristian Naranjo](https://www.linkedin.com/in/cristian-naranjo-674235a9/), an experienced Go developer with a passion for clean, reliable code.\n\n**The workshop**\n\nUnit Testing in Go with Ginkgo, Gomega and TDD\nPractical introduction to effective testing\nCristian Naranjo\n\nGinko is a Behavior-Driven Development (BDD) testing framework for Go\nhttps://onsi.github.io/ginkgo/\nGomega is a matcher library often used with Ginkgo\nhttps://onsi.github.io/gomega/\n\nTest Driven Development (TDD) is a *software development practice* where developers write automated tests before writing the actual code that needs to be tested.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "303955997",
+      "title": "Golang December @ Mantel Group",
+      "start": "2024-12-03T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/303955997/",
+      "rsvps": 28,
+      "description": "H﻿i Gophers! Join us this month at Mantel Group as we discuss this year's Gophercon and hear about tools for productive and enjoyable web development with go.\n\n*\n\n**6.00pm Food**\n\n**6.30pm Intro, survey results and GopherCon 2024 chat**\n[https://gophercon.com.au/](https://gophercon.com.au/)\n\nShape the future of Golang Melbourne! Share your thoughts in our quick meetup survey:\nhttps://forms.gle/2VcvvByTw1Yf6Mju6\n\n*\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "302981710",
+      "title": "Golang October @ Mantel Group",
+      "start": "2024-10-01T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/302981710/",
+      "rsvps": 19,
+      "description": "H﻿i Gophers! Join us this month at Mantel Group as we look at performance engineering with Supreet Sethi.\n\n**Agenda**\n**6.00pm Food**\n**6.30pm Intro**\n\n**A Golang Engineer’s Guide to What Matters and What Doesn’t**\n**Supreet Sethi**\n\nIn the world of performance engineering, it’s easy to fall into the trap of premature optimization. This talk will explore the common areas where Golang developers spend significant time and effort optimizing, yet see minimal returns. From micro-optimizations like loop unrolling and manual inlining, to excessive memory management and the overuse of goroutines, we’ll highlight why some of these practices do little to improve performance and often make code harder to maintain.\n\nAttendees will learn why focusing on real bottlenecks—discovered through profiling and benchmarking—is far more productive than obsessing over minor code tweaks. We’ll dive into why Go’s garbage collector, built-in concurrency, and efficient memory handling mean that developers can often avoid over-optimization in areas like memory allocation, low-level syscalls, and custom object pools.\n\nThis session will challenge the notion that every piece of code needs to be highly optimized, advocating instead for simplicity, readability, and focusing optimization efforts where they truly matter. It’s time to stop sweating the small stuff and start trusting Go’s built-in strengths.\n\n*\n\nInterested in speaking at an upcoming event?\n\nWe’re excited to hear you speak on a Go related topic you love.\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "301991465",
+      "title": "Golang September @ Mantel Group",
+      "start": "2024-09-03T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/301991465/",
+      "rsvps": 27,
+      "description": "H﻿i Gophers! Join us this month at Mantel Group as we look at Git Hook scripts with Lefthook and work together on a coding challenge.\n\n**Agenda**\n**6.00pm Food**\n**6.30pm Intro**\n\n**Managing Git Hook scripts with Lefthook.**\nAlec Clews\nGit Hook scripts are a great idea, but the default setup is hard to manage and needs some effort to setup and use\nThere are a number of solutions, of which Lefthook is one.\n\nLefthook is written in Go, so it's easy to deploy. However it has a number of other advantages as well.\n\nWe’ll explore Git Hook scripts and Lefthook in the context of a trivial Go project. For example\n\n* How to setup and use LeftHook\n* How to automate the go test and golangci-lint BEFORE pushing to the server\n* Running gofmt\n* Making use of Lefthook’s support for parallel execution\n\nFinally we’ll discover how to run everything in a container. No need to install anything.\n\nSome experience with Go tools and Git is assumed.\n\n*\n\n**Coding Challenge**\nContinue to improve the execution of this word count implementation:\n[https://github.com/leahgarrett/go-coding-challenge](https://github.com/leahgarrett/go-coding-challenge)\nWe will look at improving the code and ways to monitor performance.\n\n*\n\nInterested in speaking at an upcoming event?\n\nWe’re excited to hear you speak on a Go related topic you love.\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "299861478",
+      "title": "Golang August @ Mantel Group",
+      "start": "2024-08-06T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/299861478/",
+      "rsvps": 41,
+      "description": "H﻿i Gophers! Join us this month at Mantel Group as we delve into the world of IoT smart lights and work together on a coding challenge.\n\n**Agenda**\n**6.00pm Food**\n\n**6.30pm Intro**\n\n**Turn Your Home into a Discotheque, with Go!**\nEsme Lamb (she/her)\nA demo and deep dive into DISCO, a text command protocol for IoT smart lights. Topics include command line tooling, http servers, wrapping http APIs, UDP packet crafting, color space conversions and color scheme generation.\n\n**Coding Challenge**\nImprove the execution of the word count implementation:\n[https://github.com/leahgarrett/go-coding-challenge](https://github.com/leahgarrett/go-coding-challenge)\n\nWe will look at improving the code and ways to monitor performance.\n\n*\n\nInterested in speaking at an upcoming event?\n\nWe’re excited to hear you speak on a Go related topic you love.\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "299861482",
+      "title": "Golang July @ Mantel Group",
+      "start": "2024-07-02T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/299861482/",
+      "rsvps": 65,
+      "description": "Hi Gophers! Join us this month at Mantel Group as we delve into the world of cgo and Go Maps. Expand your knowledge and connect with fellow Gophers!\n\n**Agenda**\n**6.00pm Food**\n**6.30pm Intro and talks**\n\n**CGO what is good for?**\nJim Hejtmanek\nTalk through some cgo implementations I did at work. Answer the why and how.\n\n*\n\n**Going Infinite With Go Maps: Optimising For Large Dataset**\nThara Supasiti\nThis talk dives deep into Go's maps, exploring its implementation and the possibility of writing your own map for even more control. We'll use the One Billion Row Challenge as a real-world context to discover how to squeeze even more performance out of what's already considered efficient.\n\n*\n\nInterested in speaking at an upcoming event?\n\nWe’re excited to hear you speak on a Go related topic you love.\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "299846442",
+      "title": "Golang June @ ANZ",
+      "start": "2024-06-04T18:00:00+10:00",
+      "venue": "ANZ Centre Melbourne, 833 Collins St · Docklands",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/299846442/",
+      "rsvps": 82,
+      "description": "H﻿i Gophers!\n\nA﻿ HUGE thanks to our friends at ANZ for hosting and sponsoring this month's Meetup!\n\n*\n\n**Agenda**\n6.00pm Food and drinks\n**6.45pm Welcome and Announcements**\n\n**Talks**\n\n**protoc plugins in go**\n**Liam**\nWriting protoc plugins in go. can fill more time by extending to include info about Polymorphism & generics\n\n**Exploring the limits of Proto reflection in Go**\n**James Lewis**\nAt ANZ Plus we built a service capable of turning any valid proto definition into a BigQuery table. My talk is about the journey to making this a reality and the many lessons I learnt both about reflection in Go and protobufs\n\n*\n\nInterested in speaking at an upcoming event?\n\nWe’re excited to hear you speak on a Go related topic you love.\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at ANZ for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "298876327",
+      "title": "Golang February @ Mantel Group",
+      "start": "2024-02-27T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/298876327/",
+      "rsvps": 30,
+      "description": "H﻿i Gophers!\n\nThis month we will be at Mantel Group where we will start off with a quiz then have a talk comparing Go concurrency with Erlang/Elixir.\n\n*\n\n**Agenda**\n**6.00pm Food**\n\n**6.30pm**\nIntro and our main talk\n\n**Go concurrency vs Erlang/Elixir concurrency**\nJulian Doherty\nWe'll look at the similarities and differences between concurrency models as implemented in Go and Erlang/Elixir - two approaches that both offer high scalability, but each with their separate goals, and different resulting strengths and tradeoffs. By contrasting Go with other approaches, we can learn a lot about it.\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "298007774",
+      "title": "Golang January @ Mantel Group",
+      "start": "2024-01-30T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/298007774/",
+      "rsvps": 58,
+      "description": "H﻿i Gophers!\n\nThis month we will be at Mantel Group.\n\n*\n\n**Agenda**\n\n**6.00pm** Food\n\n**6.30pm** Intro and talk\n\n**Go patterns in M3DB the open source scalable time series database**\nRob Skillington\n\nThis is a talk on the Go pattern's used in Chronosphere and Uber's open source time series database M3DB\n\n*\n\nA﻿ HUGE thanks to our friends at Mantel Group for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "296354263",
+      "title": "Golang November @ DigIO",
+      "start": "2023-11-23T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/296354263/",
+      "rsvps": 63,
+      "description": "H﻿i Gophers!\n\nThis month dive into complex simplication during our talk, followed by an engaging discussion on the latest GohperConAU.\n\n*\n\n**Agenda**\n\n**6.00pm** Food\n\n**6.30pm** Intro and first talk\n\n**ComplexSimplification - simple software systems (sss)**\nGary Khominsky\n\nDealing with complexity is a challenge in our life. It is the most important challenge in software design. It is what makes systems hard to build and maintain.\n\nIf good design is an important goal for you, then the presented ideas should make programming more fun for you and your team. A clean, simple and obvious design is a beautiful thing that is hard to achieve.\n\nIn this presentation, I'll share strategies for creating a simple software system, focusing on the investment mindset required to tackle this challenge and techniques to reduce complexity and streamline designs.\n\n*\n\n**Ten minute break**\n\n*\n\n**GopherConAU key takeaways**\n\nLeah will discuss her key takeaways from GopherConAU and invite others to join the discussion.\n[https://gophercon.com.au/](https://gophercon.com.au/)\n\n*\n\nA﻿ HUGE thanks to our friends at DigIO for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "295627679",
+      "title": "Golang October @ PaperCut",
+      "start": "2023-10-19T18:00:00+11:00",
+      "venue": "PaperCut Software Pty Ltd, 3 Prospect Hill Rd · Camberwell",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/295627679/",
+      "rsvps": 61,
+      "description": "H﻿i Gophers!\n\nW﻿e are aiming to stick to EVERY second last Thursday of the month this year and bring together all of Melbourne's Gophers to exchange stories of your Go journey.\n\n*\n\n**Agenda**\n\n6.00pm Food\n\n**6.30pm Intro and kick off talks**\n\n**Introduction and why we chose to use Go at PaperCut**\nChris (PaperCut CEO)\n\n**My favourite concurrency patterns**\nTJ (PaperCut product engineer)\n\n*\n\nTen minute break\n\n*\n\n**Peeling the Onion**\nNish (PaperCut engineering manager)\n\n**Calling Windows apis directly from GO**\nRanga (PaperCut product engineer)\n\n*\n\n**Interested in speaking at an upcoming event?**\nGot a talk idea?\nWe’re excited to hear you speak on a Go related topic you love.\n\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\n\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at PaperCut for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "293777783",
+      "title": "Golang August @ DigIO",
+      "start": "2023-08-24T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/293777783/",
+      "rsvps": 73,
+      "description": "H﻿i Gophers!\n\nW﻿e are aiming to stick to EVERY second last Thursday of the month this year and bring together all of Melbourne's Gophers to exchange stories of your Go journey.\n\n*\n\n**Agenda**\n\n6.00pm Food\n\n**6.30pm Intro and kick off talks**\n\n**From JavaScript to Go: Quicker and Simpler Web Page Scraping**\n\nOmri Bornstein\n\nMy journey of developing my social media scraping program, and how small design decisions make all the difference in runtime speed and ease of deployment.\n\n*\n\nTen minute break\n\n*\n\n**stackql and the IAC, OLTP, OLAP alphabet soup**\n\nKieran Rimmer\n\nstackql (https://stackql.io) is an open source golang application supporting a dialect of SQL. stackql is up for all of IAC, OLTP and OLAP. Is it any good? We invite you to be the judges :)\n\n*\n\nA﻿ HUGE thanks to our friends at DigIO for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "292204339",
+      "title": "Golang July @ OneDigital",
+      "start": "2023-07-20T18:00:00+10:00",
+      "venue": "699 Collins St, 699 Collins St · Docklands",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/292204339/",
+      "rsvps": 69,
+      "description": "H﻿i Gophers!\nW﻿e are aiming to stick to EVERY second last Thursday of the month this year and bring together all of Melbourne's Gophers to exchange stories of your Go journey.\n\n**Agenda**\n6.00pm Food\n**6.30pm Intro and kick off talks**\n\n**Go + WebAssembly - Running Go in frontend**\n**Tuong Le**\nIn this talk, I'll clarify the synergy between Golang and WebAssembly. We'll start with a quick overview of WebAssembly, then delve into its application with Golang. I'll share demonstrations where I compile and run a Golang program as WebAssembly in both a web browser and a backend, highlighting the advantages, such as enhanced performance and the ability to use various languages in the backend with Golang. For a balanced viewpoint, I'll also touch on some limitations of integrating Golang with WebAssembly. The aim of this talk is to provide a few starting points if you're thinking of using Golang and WebAssembly in your upcoming projects.\n\nAbout Tuong\nTuong is an experienced software engineer with more than 15 years in the industry. His interests range from micro-services to chatbots, front end development and everything in between. With a similarly wide range of industry experience Tuong is passionate about new tech and enjoys building out proofs of concepts in his spare time.\n\n*\n\nTen minute break\n\n*\n\n**gRPC bidirectional testing using Go**\n**Sambhavi Bhamidipati**\nIn this talk, Sam will walk the audience through how to do performance testing for the new GRPC testing using a tool known as GHZ. During this talk she will share the knowledge of performance testing ( why do we need Performance testing for a GRPC bridge?). she will also explain about GRPC bridge testing , challenges faced during it and how did she over come that . In the demo today , she will also demo how to use the tool to do a test on server side streaming which uses batch messaging.\n\nAbout Sam\nAn experienced quality automation engineer and techie enthusiast, Sambhavi has worked on different platforms from monolithic on-premise systems to cloud based microservice environments in AWS.\nSambhavi has a passion for continuous learning and solving deep technical problems.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*\n\nA﻿ HUGE thanks to our friends at OneDigital for hosting and sponsoring this month's Meetup!\n\n*"
+    },
+    {
+      "id": "292204332",
+      "title": "Golang June @ ANZ",
+      "start": "2023-06-22T18:00:00+10:00",
+      "venue": "ANZ Branch Docklands, 833 Collins St · Docklands",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/292204332/",
+      "rsvps": 93,
+      "description": "H﻿i Gophers!\n\nW﻿e are aiming to stick to EVERY second last Thursday of the month this year and bring together all of Melbourne's Gophers to exchange stories of your Go journey.\n\nA﻿ HUGE thanks to our friends at ANZ for hosting and sponsoring this month's Meetup!\n\n*\n\n**Agenda**\n6.00pm Food\n\n**6.30pm Welcome / Community Survey Results**\nWe want to hear from you. Please help us grow the Go community in Melbourne by completing this survey\n[https://forms.gle/bdbWPUpXS1vXxmcD8](http://clicks.meetup.com/ls/click?upn=XbaZ37larFA-2FuV5MohrYpZ1nIogd1jkRWeHZqxR9XI2rENDcEgvw2XgSAcALUSoMqtVH_jD8h91XbuIF5jET6Y4kXQy54aTZKWB7ci1-2FdG9cX8gKWatpgWC1M5ukHM5-2F2zx3ynENI31qDQKHoi9fIFojesCo8wLC-2BZPJa8tyNknxjNmNKhGmBKtopI3ZwpQGXKVfq178sTkrrypeUxRBkpjmFR-2B2YiwQ-2BUn3hrnQFXKSwe9-2Bxg33sRt9qD8wsO9XFt7mvqKBvlGFb0wxwPzo3eKDapDWOKPkvFeI6hMnI1W5FWQDqw29FCgVPPKnMOd45uetVgnrh2Hw58umfUQuweNe2jhyhZZ1ycqYcMXjp1RpuSeMJeWBA3QWyVUnhQpS7NXX-2BF528u66OjXyh4O62ggpwFGzweL3dhEyNTevJetFC9wK10u7NZkQun9-2FCqC2uTmLnweZUdQW23TTQ1EtuRPklr-2BV8StRsrVPFzlE9o1pdAZBsnZ-2B2GipLZRMeDTm5S8R3sLQXJtfvcKYdYhNnn7ldq3aBofFDD8EQBbA9W6TAeFK0w9Clag2Hm6FljYGT4nX7A-2FCWZwQeC3NaTbiekZCPZoq9VF4kUvPjJ2g8idel-2B2orqsuh2USz3B2hC2P1Kvn-2FgF4YKRCruKj3Io7cml9J9cvf4E-2B5avZ5JeLXcAHNaEx0lI7ll-2F9wkuk0zADmVZyJ07ARUsm-2FvvBX0YlVVOnA6-2BtsO3HyQL7TT5NdFe52LqA-3D)\n\n**Talk - Timestamps: Why they suck. Problems in the EU and everywhere**\n**Csongor Halmai**\n\n*\n\n15 minute break\n\n*\n\n**Panel - Your Go Journey**\nPanelist includes Yale Maloney from OneDigital and\nDan Cantos from ANZ.\n\n*"
+    },
+    {
+      "id": "292204325",
+      "title": "Golang May @ DigIO",
+      "start": "2023-05-18T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/292204325/",
+      "rsvps": 84,
+      "description": "H﻿i Gophers!\n\nW﻿e are aiming to stick to EVERY second last Thursday of the month this year and bring together all of Melbourne's Gophers to exchange stories of your Go journey.\n\nA﻿ HUGE thanks to our friends at DigIO for hosting and sponsoring this month's Meetup!\n\n*\n\n**Agenda**\nFood\nIntro / Welcome\n\n**Talks:**\n\n**How to let a CLI tool have pretty and useful output**\nArjen Schwarz\nAlmost 7 years ago, I wrote a tool that allowed me to run complex commands against AWS and output that into a nice format. 5 years later I created another tool that could really use those same outputs. Eventually this resulted in a re-usable library that can generate regular output a large number of outputs ranging from CLI-based coloured outputs, to tables, and even various forms of diagrams. In this talk I aim to go through this library and show how I use it to make my life easier, more colourful, and filled with emoji :sunglasses:\n\n**Mocking in Go with Testify/Mockery**\n**Mirjam Uher**\nIn this talk, Mirjam will walk the audience through the art of mocking with the Testify/Mockery libraries. Starting from the basics she will share some theory (Why do we mock? Why don't we just use manual mocking?) before demonstrating live how to uplift your code to introduce autogenerated mocks and use them in table tests. She'll also visit more advanced mocking strategies, and spend a bit of time explaining what made her convert from the biggest GoMock library supporter to dedicated Mockery-fan. No matter what your experience level with Go and mocking is, there will be something new for you to take home from this presentation!\n\n*\n\n8.30pm close\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "292204189",
+      "title": "Golang March @ Google",
+      "start": "2023-03-23T18:00:00+11:00",
+      "venue": "Google Melbourne, 161 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/292204189/",
+      "rsvps": 78,
+      "description": "We are excited to have an in person event with Google hosting.\n\n**Update:** We have had to cap the event attendance as Google has a limit on attendees.\n\n**Agenda**\n6.00pm Doors open\n6.15pm Kickoff\n\n*\n\n**Go-cast - A Chromecast receiver written in Go**\nTristan Penman\nThe talk will cover the Googlecast protocol, reverse engineering device authentication, and how Go was adopted to speed up prototyping a third-party Chromecast receiver.\n\n*\n\n7.00pm Break for food\n\n*\n\n**All systems are Go**\nDan Cantos\nLearn about what Go means to us at ANZ, and how it is powering our digital transformation.\n\n*\n\n8.30pm close\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)"
+    },
+    {
+      "id": "288895275",
+      "title": "Golang February @ DigIO",
+      "start": "2023-02-21T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/288895275/",
+      "rsvps": 85,
+      "description": "We are excited to have another in person event with Digio hosting.\n\n**Agenda**\n6.00pm Doors open\n6.10pm Kickoff\n\n*\n\n**Finding the bugs with Fuzz Testing**\nDmitry\nWill start with a quick intro on what fuzz testing is, then show how we applied fuzz testing on the existing codebase and what results we've got.\n\n**StackQL: head in the clouds, feet on the ground**\nKieran Rimmer\nThis is the story of our flagship open source application \"stackql\", freely available at [https://stackql.io/downloads](https://stackql.io/downloads). The story includes some history and context, gory details and big ideas.\n\n7.00pm Break for food\n\n**Common mistakes when dealing with arrays/slices/maps**\nSong Xue\nI want to cover some common mistakes when dealing with the most used data structures in Go. The talk will touch on several examples and I will explain why the code doesn't behave as expected. I will also touch on the underlining mechanics of how Go handles slices, arrays and maps.\n\n**Audio Digital Signal Processing**\nMike Hughes\nWriting a pitch shifter in Go"
+    },
+    {
+      "id": "288895264",
+      "title": "Golang November @ DigIO",
+      "start": "2022-11-22T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/288895264/",
+      "rsvps": 62,
+      "description": "We are excited to start back to in person events with Digio hosting. Roman Gurevitch from Digio will be presenting.\n\n**Agenda**\n6.00pm Doors open\n6.15pm Intro and Roman's talk\n7.15pm Food\n\n*\n\nMain talk:\n**How to implement safe and robust concurrent code in Golang**\nRoman Gurevitch\n\nIn the talk I will present real life examples of concurrent code in Golang and ask 3 questions:\n1\\. Did we get the right result?\n2\\. Are there any race conditions?\n3\\. Did we handle the errors and shutdown correctly?"
+    },
+    {
+      "id": "276083291",
+      "title": "Building Penetration Testing Tools in Go",
+      "start": "2021-04-06T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/276083291/",
+      "rsvps": 41,
+      "description": "Using our gopher friend to be nefarious\nStephen Gream\nThe talk would revolve around using go in building pen testing tools. Including running over hiding payloads in PNG files, scanning remote machines with the net package, using the crypto package, and protobuf/gRPC in the context of a command and control application if there's time.\n\nLOCATION\nWe are still running our Meetups online for now.\n\nSPEAKERS\nInterested in speaking at an upcoming Meetup?\nLet us know\nhttp://bit.ly/GolangMelbourneSpeakersForm"
+    },
+    {
+      "id": "275491637",
+      "title": "Go learnings and Testing HTTP service in Go",
+      "start": "2021-02-02T18:00:00+11:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/275491637/",
+      "rsvps": 63,
+      "description": "Two talks: 'Random philosophy when learning Go' and 'Testing HTTP service in Go'.\n\nWe will be using Zoom Meeting for this event.\n\n-\n\nRandom philosophy when learning Go\nDan Tran\nWe have known some go proverbs and solid design for clean architecture. Its simplicity is the ultimate sophistication. This talk will share my personal observation/philosophy with examples when I use Golang in my work.\n\n-\n\nTesting HTTP service in Go\nAnton Klimenko\nA walkthrough golang tools for testing and showcase them (code examples and run tests).\n\nI will share the techniques and tools I use to test services. It will not surprise you if I say that most of the tests I write are unit tests. Second and biggest (by volume) group of my tests - integration tests.\n\nSpeaking about tests it is impossible not to mention stubbing or mocking. I will highlight some of the test doubles generation tools available in the golang ecosystem.\n\nI’ve created a basic service go-calc in Go, including different types of tests.\n\n-\n\nInterested in speaking at an upcoming event?\nhttp://bit.ly/GolangMelbourneSpeakersForm"
+    },
+    {
+      "id": "273716962",
+      "title": "Clean Code in Golang",
+      "start": "2020-12-01T18:00:00+11:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/273716962/",
+      "rsvps": 51,
+      "description": "A topic a lot of us have opinions on, Clean Code. We will be using Zoom Meeting to make discussion easier, so have your questions and comments ready. :)\n\nClean Code in Golang\nWillem van Ketwich\nI will talk about some of the dos and don'ts of clean coding in go and why it's important for your projects."
+    },
+    {
+      "id": "272672913",
+      "title": "Book chat: Software Engineering at Google ",
+      "start": "2020-09-01T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/272672913/",
+      "rsvps": 31,
+      "description": "A group discussion about the book \"Software Engineering at Google: Lessons Learned from Programming Over Time\".\n\nWe're going to be talking about items from these 3 chapters and we'd like to encourage you to read one or two of whichever of the below chapters interest you, Find something interesting, fun or worth talking about with all of us.\n\nChapter 11: Testing Overview\nThe why and what of testing, How to keep your churn managable and toilets\n\nChapter 12: Unit Testing\nTalks about maintainability, brittleness and why DAMP tests may be optimal\n\nChapter 15 Deprecation\nWe can't talk about google without talking about @KilledByGoogle. :slightly_smiling_face: though in this chapter we go into Designing, Managing and why we should deprecate things\n\nLinks to the book:\nhttps://www.amazon.com/Software-Engineering-Google-Lessons-Programming/dp/1492082791\n\nhttps://books.google.com.au/books?id=V3TTDwAAQBAJ&pg=PR3&source=gbs_selected_pages&cad=2#v=onepage&q&f=false"
+    },
+    {
+      "id": "271638593",
+      "title": "DIY Gosec and Generics Draft Proposal Review",
+      "start": "2020-08-04T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/271638593/",
+      "rsvps": 46,
+      "description": "Two presentations; Grayson Hardaway on DIY Gosec and Bill Kennedy on Generics Draft Proposal Review. Bill is interested in getting our feedback and opinions. So be prepared to make your case! :)\n\nAGENDA\n\n6.00pm First presentation: DIY Gosec\n6.30pm Second presentation, Generics Draft Proposal Review, and Discussion\n\n-\n\nPRESENTATION DETAILS\n\nDIY Gosec: Detect complex code patterns using semantic grep\nGrayson Hardaway\n\nWe'll discuss an open source static analysis tool we're developing called Semgrep and look at extending Gosec's checks with it. Semgrep is used to write and run security and correctness queries on source code (for Go, Python, Java, JS, and C) with a simple grep-like interface. The original author, Yoann Padioleau, worked on Semgrep's predecessor, Coccinelle, for Linux kernel refactoring, and later developed Semgrep while at Facebook. He's now full time at r2c where we're continuing its development.\n\nSemgrep is open-source and comes with a registry of OWASP Top 10 security checks. It's ideal for security researchers, product security engineers, and developers who want to find complex code patterns without extensive knowledge of ASTs or advanced program analysis concepts.\nSource code: https://github.com/returntocorp/semgrep\n\n.\n\nGenerics Draft Proposal Review\nBill Kennedy\n@goinggodotnet\n\nWith the release of the new draft proposal for generics, Go. inches closer to having a version of generics in the language. It's important that the community as a whole agrees this new language feature feels like Go and will add value to the language and the applications we build.\n\nIn this talk, Bill Kennedy will review the major aspects of the draft proposal with code samples. He will spend time teaching different aspects of the new syntax and show how generics can help make Go programs more readable when it's reasonable and practical to use generics. After the presentation will ask questions to the group to get feedback and opinions."
+    },
+    {
+      "id": "271005941",
+      "title": "Godoc: the Good, the Bad and the Ugly",
+      "start": "2020-07-07T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/271005941/",
+      "rsvps": 45,
+      "description": "We will have a quiz then the presentation 'Godoc: the Good, the Bad and the Ugly' from Ilya Kaznacheev.\n\nThe agenda will be:\n6.00pm Intro.\n6.15pm Quiz - Dave Cheney inspired multiple choice questions.\n6.45pm Presentation and Discussion.\n\nPRESENTATION\n\nGodoc: the Good, the Bad and the Ugly\nIlya Kaznacheev\n@ilya_kaznacheev\n\nGodoc is a very powerful tool, but very few projects utilize its full potential.\n\nIt is often not used at all as a developer tool. Sometimes it is used, but only for short comments to describe what is already obvious. Much less often it is used to fully describe documentation for the code.\n\nI will tell you how to use the full potential of godoc and write informative and related documentation with its help."
+    },
+    {
+      "id": "260646933",
+      "title": "June on-line catch-up and quiz",
+      "start": "2020-06-02T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/260646933/",
+      "rsvps": 16,
+      "description": "This month we will be running an online catch-up and quiz.\n\nQuiz\nWe will run a quiz inspired by Dave Cheney (https://twitter.com/davecheney). i.e. what does the following go code print?\n\nWe will use some pop quiz questions from Dave and let us know if you have any you would like to share.\n\n-\n\nIdeas for next meetup\nOur next meetup will be in July and will be an online meetup.\nIf you are interested in presenting let us know.\nhttps://bit.ly/3gCetil"
+    },
+    {
+      "id": "260646934",
+      "title": "Different approaches to mocking in GoLang",
+      "start": "2020-05-05T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/260646934/",
+      "rsvps": 68,
+      "description": "Our May event will be online.\n\nDifferent approaches to mocking in GoLang\nTinh Truong and Armond Ave, Papercut\n\nWe'll explore different ways to implement mocks in GoLang for testing, the pros and cons of each approach, and show some examples. We'll start with a very basic approach then we'll iterate as we find issues with each approach until we find something \"good enough\". This talk will briefly cover the following topics:\n\n1. A unit test vs an integration test\n2. Writing mocks from scratch\n3. Reusing a mocked interface for a different test case\n4. Auto-generating mocks\n5. A comparison of different mocking libraries\n\n-\n\nNote: We will be using zoom for this event. If you would be joining us, it would be useful to download it before. We will share the meeting link on the day of the event."
+    },
+    {
+      "id": "260646932",
+      "title": "Using Docker for Go Development ",
+      "start": "2020-04-07T18:00:00+10:00",
+      "venue": "Online event",
+      "online": true,
+      "url": "https://www.meetup.com/golang-mel/events/260646932/",
+      "rsvps": 37,
+      "description": "Our first online meetup will be an Intro to Using Docker for Go Development.\n\nAGENDA\n6.00pm - Webinar open\n6.30pm - Presentation starts\n\n-\n\nPRESENTATION\nUsing Docker for Go Development\nAlec Clews - Papercut\n@alecthegeek\n\nThis talk assumes no knowledge of Docker and only basic Go knowledge\n\n1. What is Docker and why would I use it for development?\n2. Using a Pre-Build image to edit and build Go code\n3. Extending images with additional tools\n4. Use multi-stage builds for testing\n5. Using Docker-Compose for client and server testing\n\nThis is a beginner level talk. This talk will introduce Docker and why it's useful for developers in their daily life."
+    },
+    {
+      "id": "267958491",
+      "title": "Side projects and a system language @ DigIO",
+      "start": "2020-03-03T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/267958491/",
+      "rsvps": 62,
+      "description": "TALKS\n\nTroubles with getting Going in a side project\nPeter Forster\n\nA lot of the one off details in a Go project can often be taken care of by other people on the team. This is about troubleshooting a new side project at home.\n\n-\n\nThe great wonderful world of the Sysl specification language\nJoshua Carpeggiani and Marcelo Cantos\n\nSysl (pronounced \"sizzle\") is a system specification language. Using Sysl, you can specify systems, endpoints, endpoint behaviour, data models and data transformations. The Sysl compiler automatically generates sequence diagrams, integrations, and other views. It also offers a range of code generation options, all from one common Sysl specification. This demonstration will be using sysl in a go program to demonstrate how easy development could be.\n(Sysl isn’t “strictly” go specific, although everything from its implementation to its usage is all in go)\n\n-\n\nAGENDA\n6:00pm: Drinks, Networking\n6:15pm: Intro, First Talk\n6.45pm: Food!\n7.15pm: Second Talk\n8:00pm to 8.30pm Wrap-up, Q&A, Networking and hometime!\n\n-\nSPONSOR\nhttps://digio.com.au/"
+    },
+    {
+      "id": "260646931",
+      "title": "Go Intro Workshop @ GreenSynch",
+      "start": "2020-02-04T18:00:00+11:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/260646931/",
+      "rsvps": 42,
+      "description": "A code a long workshop for Go beginners.\n\nWe will be creating a weather app that displays weather data near Melbourne using an external API.\n\nPrerequisites:\n- Some coding experience of any language is all you need to code a long.\n\nWhat you need to bring:\nAll you need is your laptop\nWe will be using an online IDE"
+    },
+    {
+      "id": "260646928",
+      "title": "App structure and Desktop apps @ GreenSynch",
+      "start": "2019-12-03T18:00:00+11:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/260646928/",
+      "rsvps": 57,
+      "description": "Two talks and Happy 10th Birthday to Go. :)\n\nThejana Satanarachchi\n@thejanasatan\nHow to structure your Go apps\nThere are a number of ways used in the wild to structure Go programs. I am going to share my discoveries looking at a lot of opensource projects and from personal experience working with a big Go codebase.\n\n-\n\nPJ\nMaking a Desktop Application 100% in Go\nLeveraging electronjs and gopher.js\n\n-\n\nGot a talk idea?\nLet us know by completing the form:\nhttps://forms.gle/QVituv5Ei3KUhAJ37\n\n-\n\nSPONSORS\nFood & drink sponsored by 99designs\nhttps://99designs.com.au\n\nVenue\nhttps://greensync.com/"
+    },
+    {
+      "id": "260646926",
+      "title": "Writing Tests in Go / Corporate Proxies and Alpaca ",
+      "start": "2019-10-01T18:00:00+10:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/260646926/",
+      "rsvps": 56,
+      "description": "How to not write a boring test in Go\nDan Tran\n\n-\nAlpaca and Go's net/http package\nSam Uong\n\nA software engineer at ANZ, Sam's team builds the bank's home page, and digital sales and marketing systems. They use Go for a number of new web services across the organization.\n\nAlpaca (https://github.com/samuong/alpaca/) is a web proxy aimed at improving the experience of CLI tools that run behind corporate proxies.\nMade for people who use development tools (like git, npm, mvn, and go get) through a set of proxy servers which are configured using a proxy auto-config (PAC) file. In this talk, Sam will explain how Alpaca makes it easy to configure these tools and how a proxy server can be implemented using Go's net/http library.\n\n-\n\nGot a talk idea?\nLet us know by completing the form:\nhttps://forms.gle/eDNcKrzeJXPazHtW6\n-\n\nSPONSORS\nFood & drink sponsored by 99designs\nhttps://99designs.com.au\n\nVenue\nhttps://greensync.com/"
+    },
+    {
+      "id": "257337336",
+      "title": "Go for decimals @ GreenSync",
+      "start": "2019-09-03T18:00:00+10:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/257337336/",
+      "rsvps": 54,
+      "description": "Go for decimals\nJoshua Carpeggiani\nJosh is a software engineer at ANZ working on implementing an open source decimal datatype in Go as well as spreading the word about Go by co-organising a corporate Go training course.\nOutside of work, Josh likes to get lost by following the forgotten art of hitchhiking where he's travelled to many places, and many are still to come.\n\n-\n\nGraph Databases and Go (DGraph)\nPJ\n\n-\n\nSPONSORS\nVenue sponsored by GreenSync\nhttps://greensync.com/\n\nBeer & Food sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "260447858",
+      "title": "API Documentation @ DigIO",
+      "start": "2019-08-06T18:00:00+10:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/260447858/",
+      "rsvps": 57,
+      "description": "PJ with 'API documentation with swagger'\nCreate API documentation with no fuss\n\n-\n\nLOOKING FOR SPEAKERS FOR AUGUST\nGot a talk idea?\nLet us know by completing the form:\nhttp://bit.ly/2HtX3n1\n\n-\n\nSPONSOR\nVenue, food and drink\nhttps://digio.com.au/"
+    },
+    {
+      "id": "257337334",
+      "title": "Talks: Timestamps and Concurrency @ GreenSync",
+      "start": "2019-07-02T18:00:00+10:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/257337334/",
+      "rsvps": 55,
+      "description": "TALKS\nCsongor from Open Sim Sim on\n'Timestamps: Why they suck. Problems in the EU and everywhere.'\n\nCera Davies from GreenSync on\n'Care with Concurrency'\n\nSPONSOR\nVenue, food and drinks sponsored by GreenSync\nhttps://greensync.com"
+    },
+    {
+      "id": "257337333",
+      "title": "Discussion Panel @ GreenSync",
+      "start": "2019-06-04T18:00:00+10:00",
+      "venue": "GreenSync, 477 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/257337333/",
+      "rsvps": 45,
+      "description": "Discussion Panel\nWe have some volunteers to talk about how their teams are using Go.\n\nPanelists include:\nCera from GreenSynch\nRickie Du from Flexera Software\n\nGo lang Melbourne Annual Community Survey\nhttp://bit.ly/2Ed8dvK\n\nSPONSOR\nVenue, Beer & Pizza sponsored by GreenSync\nhttps://greensync.com"
+    },
+    {
+      "id": "257337335",
+      "title": "Property Based Testing and Having a Go @ Coder Academy",
+      "start": "2019-05-07T18:00:00+10:00",
+      "venue": "Coder Academy, Level 8, 120 Spencer Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/257337335/",
+      "rsvps": 55,
+      "description": "'Property based testing in go'\nJimbo\nUnit tests can be too specific when testing a function that takes a large set of inputs. Property based testing let’s you specify behaviours your functions conform to and generates inputs based on that specification.\n\n-\n\n'Having a Go at something new: Notes on switching as a team'\nEd Savage - Zendesk\n\nLast year we were, as a team, given the opportunity to reinvent how a part of our infrastructure was automated and to tackle the task we settled on writing a series of Kubernetes Operators.\nGreat, easy enough, all we needed to do was learn Go. Briskly.\nThis talk will reflect on the experience of guiding a team through a language switch. The planning, the execution, what we did well, what we didn't, and how it worked out.\n\n-\n\nSPONSORS\nFOOD AND DRINK SPONSOR\nhttps://99designs.com.au/\n\nVENUE SPONSOR\nhttps://coderacademy.edu.au/"
+    },
+    {
+      "id": "257337337",
+      "title": "gRPC streams @ DigIO",
+      "start": "2019-04-02T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/257337337/",
+      "rsvps": 76,
+      "description": "Nick from Lifx presenting on: Long-lived consistent gRPC streams\n'We use long-lived bidirectional gRPC streams to enable low latency communication with a large fleet of devices. I'll talk about how we do so with the Go gRPC stack.'\n\n-\n\nPJ with a lightning talk: How to properly cancel a mysql query\n\n-\n\nGot a talk suggestion? Talks could be lightning talks (about 10 minutes) or longer form (20 - 30 minutes).\nLet us know by completing the form:\nhttps://goo.gl/forms/wko8WBUM6APXVgou1\n\n-\n\nSPONSOR\nDigIO\nhttps://digio.com.au/"
+    },
+    {
+      "id": "256666822",
+      "title": "Learnings from refactoring and a Go Transpiler",
+      "start": "2019-02-05T18:00:00+11:00",
+      "venue": "DigIO, Level 2, 452 Flinders Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/256666822/",
+      "rsvps": 58,
+      "description": "JP with a mini-talk on his Go Transpiler, igo:\nhttps://github.com/rocketlaunchr/igo\n\nDan Tran \"What I learn from refactoring a go project\"\nRefactoring a Go project using gometalinter and benchmark test.\n\nGot a talk suggestion? Contact the organisers\n\nSPONSOR\nVenue Beer & Pizza sponsored by DigIO\nhttps://digio.com.au/"
+    },
+    {
+      "id": "256061120",
+      "title": "Front-end using Go and React & Panel Discussion @ 99designs",
+      "start": "2018-12-04T18:00:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/256061120/",
+      "rsvps": 55,
+      "description": "This Meetup we will have a presentation from PJ and panel discussion on top voted topics.\n\nPRESENTATION\nPresenter: PJ\nTitle: Impress your boss\n\nDescription: Program for the front-end using Go and React to prototype and showcase your backend skills.\n\nPANEL DISCUSSION\nOpen fishbowl ( https://en.wikipedia.org/wiki/Fishbowl_(conversation) ) style discussion of the top voted topics on the Golang Community Survey.\n\nTopics include:\nReal world applications / experiences with large scale projects\nMicro services, gRPC, instrumentation\nTooling, CI, advanced use of Interface, project folder structures,\nGo for writing microservices, running inside Docker and Kubernetes\n\n-\n\nVenue, Beer & Pizza sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "252022453",
+      "title": "Workshop: Generating a GraphQL Server  @ 99Designs",
+      "start": "2018-09-04T18:00:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/252022453/",
+      "rsvps": 52,
+      "description": "Generating a GraphQL Server with gqlgen\nGraphQL is quickly supplanting REST as the front-end API standard, allowing clients to query exactly the data they require with end-to-end type safety. This workshop will show you how to generate a functioning GraphQL server starting from a base schema, and integrating local and external APIs into a single graph.\nEveryone wanting to participate will need a laptop with a working Go (1.8+) environment. All levels of Go knowledge are welcome.\n\n-\nGot a talk suggestion? Contact the organisers\n\n-\nSPONSOR\nVenue, Beer & Pizza sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "252115581",
+      "title": "Microservice and Mutex talks @ SEEK",
+      "start": "2018-08-07T18:00:00+10:00",
+      "venue": "SEEK Limited, Level 3, 541 St. Kilda Rd · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/252115581/",
+      "rsvps": 57,
+      "description": "Three talks.\n\nThis year's Go community survey results.\nSurvey link: http://bit.ly/2urzmFz\n\nMain talks for the night:\n\"Creating a restful golang micro service using core go\"\nJohn Shaw (Lead Full-stack Developer - ShawFire / Aptira / Telstra)\n\n\"Make mutex more fair\"\nDaniel White, SEEK\n\n-\nGot a talk suggestion? Contact the organisers\n\n-\nSPONSOR\nVenue, Beer & Pizza sponsored by SEEK\nhttps://www.seek.com.au/"
+    },
+    {
+      "id": "248151032",
+      "title": "Lambdas and Gobot talks @99designs",
+      "start": "2018-07-03T18:00:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/248151032/",
+      "rsvps": 56,
+      "description": "Two talks. One introducing Lambdas in Go, and the other about a robotics project that used Gobot.\n\n-\nDede Lamb talking about\n'Hello Go Lambda'\n\nI want to show you a Go Lambda. Then, I want to show you one that does something. There will be Go, there will be Lambdas, there will be AWS SDK calls. Exciting stuff.\n\n-\nThejana Sakunajith Satanarachchi talking about\n'Killer Robots 101 with Go'\n\nRobotics has always been an elusive art for most developers, given the barrier to entry was knowledge of a limited set of systems languages and extensive knowledge of hardware.\n\nThanks to a variety of single board computers and frameworks/libraries like Gobot and ROS, this is no longer true. We now have good abstraction layer on top of the complex operations needed to run a fairly complicated robot effectively.\n\nThis talk will focus on how Go fits into this, and will cover everything you need to get your foot in the door.\n\n-\nSPONSOR\nVenue, Beer & Pizza sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "248151030",
+      "title": "Microservices in Go",
+      "start": "2018-05-01T18:30:00+10:00",
+      "venue": "Zendesk, 395 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/248151030/",
+      "rsvps": 109,
+      "description": "Anton Kilmenko will present on 'Microservices in Go' comparing different frameworks with practical examples.\n\nGot a talk suggestion? Contact the organisers\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "247559011",
+      "title": "Machine Learning Microservices in Go @ Versent",
+      "start": "2018-03-06T18:30:00+11:00",
+      "venue": "Versent Pty Ltd, Level 3, 145 Russell St, Melbourne · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/247559011/",
+      "rsvps": 76,
+      "description": "Go 2017 Survey Results, Leah Garrett\n\nMachine Learning Microservices in Go, Charles Shenton from Chrono Technologies\n\nLearn about the Go machine learning ecosystem and how we’re writing machine learning algorithms from the ground up in Go. The talk will cover :\n- how to design user-friendly ML services\n- how to efficiently store ML models in the database\n- a short demo of our forecasting micro service\n\nPizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue and Drinks sponsored by Versent\nhttps://versent.com.au/"
+    },
+    {
+      "id": "244270797",
+      "title": "Exploring and extending grpc balancing in kubernetes",
+      "start": "2018-02-06T18:30:00+11:00",
+      "venue": "Zendesk, 395 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/244270797/",
+      "rsvps": 51,
+      "description": "This months talk \"Exploring and extending grpc balancing in kubernetes\"\nby Kevin Collas-Arundell (https://twitter.com/kcollasarundell)\nof https://www.lifx.com.au/\n\"Kubernetes has some great helpers that allow us to drop a service in and satisfy most requirements for service discovery and loadbalancing. Service discovery out of the box will make a dns request through Kube-DNS. Kube-DNS is (currently [^coredns]) a pod running dnsmasq with a custom integration to watch events straight off the Kubernetes api. Loadbalancing is provided out of the box by Kube-proxy. Which provides TCP stream balancing inside the cluster. There is an implementation using IPVS coming but that’s outside the scope of this intro. These two helpers provide a well rounded solution that fits many use cases but in some use cases the limits with these generic solutions are somewhat visible. This talk will go into swapping out Kube-proxy with other methods of discovering and show how a system can get away from using Kube-DNS entirely\"\n\nGot a talk suggestion? Contact @leah_garrett (https://twitter.com/leah_garrett) or @jonog (https://twitter.com/jonog)\n\nVenue sponsored by Zendesk\nhttps://www.zendesk.com/\n\nPizza sponsored by DiUS\nhttps://dius.com.au\n\nBeer sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "244270801",
+      "title": "A Dive Into Packer @ Bulletproof",
+      "start": "2017-12-18T18:30:00+11:00",
+      "venue": "Bulletproof, Level 11, 41 Exhibition Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/244270801/",
+      "rsvps": 33,
+      "description": "Quiz Time\n\nGo News and Resources\n\nA dive into Packer - Arjen Schwarz, from Bulletproof\n\nArjen recently had the opportunity to add a major feature to the Azure Packer builder and will be show us how this works as well as the Packer codebase in general. If people are interested he can then talk a little about how the process goes for getting this merged into the project.\n\nBeer & Pizza sponsored by 99designs (https://99designs.com.au/)\n\nVenue sponsored by Bulletproof (http://www.bulletproof.net.au/)"
+    },
+    {
+      "id": "239295706",
+      "title": "September Go Meetup - Microservices @ SEEK",
+      "start": "2017-09-12T18:30:00+10:00",
+      "venue": "Seek.com, Level 1,  541 St kilda Road · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/239295706/",
+      "rsvps": 56,
+      "description": "Lightning Talks:\n\n• Tips for Encoding/Decoding Binary in Go (Tom Barker)\n\n• Demo: gRPC & FlatBuffers (Jonathan Gomez)\n\nPresentation:\n\n• Microservices @ SEEK (Ryan Cumming)\n\n• How we handle reliable HTTP communication between our micro services with circuit breakers, retry policies and caching\n\nVenue & Beer by SEEK\nhttps://www.seek.com.au/\n\nPizza sponsored by 99designs\nhttps://99designs.com.au (https://99designs.com.au/)"
+    },
+    {
+      "id": "239295696",
+      "title": "July Go meetup @ Zendesk",
+      "start": "2017-07-04T18:30:00+10:00",
+      "venue": "Zendesk, 395 Collins St · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/239295696/",
+      "rsvps": 42,
+      "description": "Visualising MQTT data using golang, InfluxDB and Grafana\n- Ash McKenzie, from Zendesk\n\nFirst, let's get the acronyms and tech out of the way:\n\n• MQTT (MQ Telemetry Transport) is a pub/sub message broker that is well suited to the IoT devices due to its small code footprint.\n\n• InfluxDB is a time series database, developed using golang that is easy to setup and pump data into.\n\n• Grafana is a leading platform for visualising data from lots of different datasources, one of the most popular being InfluxDB.\n\n• The ESP8266 is a ground breaking, Arduino compatible chip that has WIFI connectivity and costs a few dollars\n\nIn this talk I will walk through the golang MQTT subscriber daemon that I have developed. The daemon consumes temperature data generated by an ESP8266, stores it inside InfluxDB and is visualised in real-time on a chart using Grafana.\n\nGot a talk suggestion? Contact @leah_garrett (https://twitter.com/leah_garrett) or @jonog (https://twitter.com/jonog)\n\nVenue & Beer by Zendesk\nhttps://www.zendesk.com\n\nPizza sponsored by 99designs\nhttps://99designs.com.au"
+    },
+    {
+      "id": "239295693",
+      "title": "June Go meetup @ Collective Campus",
+      "start": "2017-06-05T18:30:00+10:00",
+      "venue": "Collective Campus, Level 1, 20-26 Queen Street · Melbourne CBD",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/239295693/",
+      "rsvps": 37,
+      "description": "During the evening, we’ll have a quiz, project show and tell, and room for lightning talks - please reach out if you’re interested in presenting. Contact @leah_garrett (https://twitter.com/leah_garrett) or @jonog (https://twitter.com/jonog)\n\nHelp us grow the Go community in Melbourne by completing this short survey: https://goo.gl/mrNRCX\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue sponsored by DiUS\nhttp://dius.com.au/"
+    },
+    {
+      "id": "233582034",
+      "title": "Golang March meetup with Dave Cheney",
+      "start": "2017-03-07T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/233582034/",
+      "rsvps": 58,
+      "description": "Hello Gophers!\n\nIt seems that we're in luck for our March meetup as Dave Cheney is visiting Melbourne and he has offered to give a talk!\n\nDave's talk is one that he will later give at GopherChina, so we've got the chance to hear him do so before then.\n\nThe hidden #pragmas of Go\n\nGo isn’t like C. It doesn’t have a preprocessor, it doesn’t have macros, and it certainly doesn’t have #define, but Go does have pragmas.\n\nWhat are pragmas? The name come from the #pragma declaration that tells C compilers to alter their interpretation of a piece of code. Now, Go doesn’t have a #pragma directive, but it does have ways of altering the operation of the Go compiler via directive syntax hidden in comments.\n\nThis talk will explore the history of these directives, how and why they are used, and how you can, but probably shouldn’t, use them in your own code.\n\n----\n\nAs usual we'll kick of at 6:30 with beer and pizza that are sponsored by 99designs, who have also offered to host us once again. Looking forward to see you all in March!"
+    },
+    {
+      "id": "233582032",
+      "title": "February Go meetup @ Bulletproof",
+      "start": "2017-02-07T18:30:00+11:00",
+      "venue": "Bulletproof, Level 11, 41 Exhibition Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/233582032/",
+      "rsvps": 25,
+      "description": "Hello Gophers,\n\nHope you’ve enjoyed the Christmas and New Year break period.\n\nWe’re keen to see you again at our next meet up, which is kindly hosted by Bulletproof and sponsored by 99designs.\n\nDuring the evening, we’ll have a quick overview of upcoming Go 1.8 release, a quiz, and room for lightning talks - please reach out if you’re interested in presenting.\n\nCheers,\n\nArjen (@ArjenSchwarz (https://twitter.com/ArjenSchwarz)) and Jonathan (@jonog (https://twitter.com/jonog))\n\nBeer & Pizza sponsored by 99designs (https://99designs.com.au/)\n\nVenue sponsored by Bulletproof (http://www.bulletproof.net.au/)"
+    },
+    {
+      "id": "233582024",
+      "title": "Xmas BeerOps Mega Mixer",
+      "start": "2016-12-06T18:00:00+11:00",
+      "venue": "Royal Melbourne Hotel, 629 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/233582024/",
+      "rsvps": 3,
+      "description": "Hi Gophers,\n\nAs was mentioned during the last meetup, we'll be joining in on the Xmas BeerOps Mega Mixer. This sponsored event will take place at the Royal Melbourne Hotel, 629 Bourke Street, Melbourne VIC 3000 and takes place during our regularly scheduled first Tuesday of the month starting at 6pm.\n\nThe event is a mix of various DevOps related Meetup groups here in Melbourne so you should be able to find plenty of people to talk to.\n\nYou will need to RSVP on the event page at https://www.meetupmadness.com.au/beerops-mega-mixer-2016-melbourne.html , which also contains all of the details about the event. An RSVP to the meetup will unfortunately not be good enough to get through the door.\n\nThe first 400 tickets for the event are free, so it's highly recommended that you sign up quickly and we hope to see you there!\n\nCheers,\n\nJonathan and Arjen"
+    },
+    {
+      "id": "232774816",
+      "title": "November Go Meetup - How Go Made Inroads at 99designs",
+      "start": "2016-11-15T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/232774816/",
+      "rsvps": 34,
+      "description": "Topic: How Go Made Inroads at 99designs\n\nPresenter: Robert McNeil\n\nIn 2013 the first line of Go was committed in the mostly PHP-centric 99designs.\n\nToday all traffic (~10M requests/day) and images for 99designs are touched by Go one way or another.\n\nCome to see the awesome things we've built and the lessons we have learnt over the last few years, and why we're sticking with Go for the long haul.\n\n--- previous announcement:\n\nHello Gophers,\n\nDue to Melbourne Cup we needed to reschedule the meetup.\n\nThe meetup will now take place on November 15 at 99designs in Richmond. and will feature Robert McNeil from 99designs who will tell us how Go is used within the company.\n\nMore details will follow soon.\n\nCheers,\n\nJonathan and Arjen\n\nSponsor:\n\n99designs (https://99designs.com.au/), the world’s largest online graphic design marketplace. We connect more than one million talented freelance designers with creative people, genius entrepreneurs, savvy businesses… anyone who needs great work.\n\nhttps://a248.e.akamai.net/secure.meetupstatic.com/photos/event/3/b/9/b/600_453735259.jpeg"
+    },
+    {
+      "id": "232774815",
+      "title": "Go October meetup @ 99designs",
+      "start": "2016-10-04T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/232774815/",
+      "rsvps": 23,
+      "description": "Hello Gophers,\n\nWe're once again happy to announce the next meetup, on October 4. This month the great people at 99designs are offering their space for our use so please keep in mind that we'll be in Richmond instead of the CBD.\n\nAdditionally we'll be going for a different format again. There won't be a presentation! Before you immediately decline the invitation, hear us out. We often have really great presentations (and for a complete list look at the GitHib repo (https://github.com/golang-melbourne/presentations) containing links to them), but there is lots of knowledge among all of us so what we're aiming for this time is a group discussion centred around a single question:\n\nWhat libraries or frameworks do you use?\n\nThese can be things you've built yourself or have found somewhere else. We believe that discussing these can ensure that we learn from each other about how people use Go and what is useful with it.\n\nOf course, we'll also do a quiz again because those are fun. So, please join us for this discussion. Even if you're new to Go, it should be useful to come along and learn which libraries and frameworks are worth spending time on.\n\nHope to see you there!\n\nJonathan (@jonog (https://twitter.com/jonog)) and Arjen (@ArjenSchwarz (https://twitter.com/ArjenSchwarz))\n\nSponsor:\n\n99designs (https://99designs.com.au), the world’s largest online graphic design marketplace. We connect more than one million talented freelance designers with creative people, genius entrepreneurs, savvy businesses… anyone who needs great work.\n\nhttps://a248.e.akamai.net/secure.meetupstatic.com/photos/event/3/b/9/b/600_453735259.jpeg"
+    },
+    {
+      "id": "232514682",
+      "title": "September Go meetup @ Level3/Versent",
+      "start": "2016-09-06T18:30:00+10:00",
+      "venue": "Level3 Space, Level 3, 145 Russell Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/232514682/",
+      "rsvps": 38,
+      "description": "Hello Gophers,\n\nAs mentioned at the last meetup, we won't be holding our meetups anymore at Teamsquare. September's venue will instead be Versent's Level3 space.\n\nThis month will feature a talk by Keith from Buildkite ( https://buildkite.com ) about how they use Go.\n\nAfter last month's success, we will also do a quiz again to test your knowledge of obscure Go details. If you want to check out at last month's quiz you can find it at https://github.com/golang-melbourne/go-quizzes .\n\nAside from this, there will be some time to do your own thing, or if you prefer to give a lightning talk contact one of us.\n\nIn the same vein, we're now also always looking for venues to host the meetup so if you have any ideas or suggestions in that regard please let us know.\n\nHope to see you there!\n\nJonathan (@jonog (https://twitter.com/jonog)) and Arjen (@ArjenSchwarz (https://twitter.com/ArjenSchwarz))\n\nSponsors:\n\nBeer & Pizza by 99designs, the world’s largest online graphic design marketplace. We connect more than one million talented freelance designers with creative people, genius entrepreneurs, savvy businesses… anyone who needs great work.\n\nhttp://photos1.meetupstatic.com/photos/event/3/b/9/b/600_453735259.jpeg\n\nhttps://99designs.com.au (https://99designs.com.au/)\n\nVenue by Versent, a young consultancy where we do our best to change the face of enterprise IT. We believe in bringing craftsmanship back to technology, building the best and most solid systems on the largest scales. We're always hiring DevOps artisans and anyone with passion.\n\nhttps://a248.e.akamai.net/secure.meetupstatic.com/photos/event/a/3/0/5/600_447401733.jpeg\n\nhttp://versent.com.au"
+    },
+    {
+      "id": "230696255",
+      "title": "August Go hack night",
+      "start": "2016-08-02T18:30:00+10:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/230696255/",
+      "rsvps": 29,
+      "description": "Hello Gophers,\n\nWe're happy to announce the upcoming meetup on August 2 at Teamsquare. We haven't finalized our speakers yet, so if you're interested in doing a talk please contact us. As in the past months, there will be time after the talks to do some hacking of your own. And if you're just starting out with Go, feel free to ask for help getting set up.\n\nAs a new event for the evening we're also trying out a Go quiz, an idea that we shamelessly copied from the Singapore meetup.\n\nA rough agenda for the evening will be as follows:\n* 6:30 - 7:00: Eat pizza, drink beers, and meet new people\n* 7:00 - 7:15: Introduction and news by Jonathan Gomez and Arjen Schwarz\n* 7:15 - 7:45: Go 1.7: What's new and shiny? by Arjen Schwarz\n* 7:45 - 8:00: Quiz\n* 8:00 - end of meetup: Hack on your favourite project, get set up with Go, or do more social things.\n* After it ends: Go to a nearby bar for a drink and/or catch Pokemon\n\nHope to see you there!\n\nJonathan and Arjen\n\nGot a talk suggestion? Contact @ArjenSchwarz (https://twitter.com/ArjenSchwarz) or @jonog (https://twitter.com/jonog)\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/"
+    },
+    {
+      "id": "229251263",
+      "title": "July 2016 Go Hack Night",
+      "start": "2016-07-05T18:30:00+10:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/229251263/",
+      "rsvps": 34,
+      "description": "Please join us this July for a Go hack night!\n\nEveryone is welcome - even if you've never used Go, or you're an experienced Gopher - bring your laptop & join the fun.\n\nWe're aiming for a very relaxed & inclusive atmosphere. We have a beginner tutorial available and our friendly community can help get Go installed on your laptop. We also have a couple of ideas/challenges that we'd love the more experienced Gophers to contribute to.\n\nDetails on the lightening talk:\n\n• Matt Fellows - Deploy with speed and confidence using Pact. Integrated tests are a waste of time, learn how you can Go faster whilst increasing confidence, using Pact.\n\nPlease feel free to invite your friends and colleagues :)\n\nSuggestion? Contact @ryan0x44 (https://twitter.com/ryan0x44)\n\nBeer & Pizza sponsored by 99designs https://99designs.com.au (https://99designs.com.au/)\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/"
+    },
+    {
+      "id": "229251262",
+      "title": "June 2016 Go Hack Night",
+      "start": "2016-06-07T18:30:00+10:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/229251262/",
+      "rsvps": 32,
+      "description": "For our June meetup we have another Go hack night!\n\nEveryone is welcome - even if you've never used Go, or you're an experienced Gopher - bring your laptop & join the fun.\n\nWe're aiming for a very relaxed & inclusive atmosphere. We have a beginner tutorial available and can help get Go installed on your laptop. We also have a couple of ideas/challenges that we'd love the more experienced Gophers to contribute to.\n\nThis months meetup schedule:\n\n• Welcome & announcements (5-10 mins)\n\n• Lightening talk (10-15 mins)\n\n• Hack night tutorials & challenges (1-2 hours)\n\nDetails on the lightening talk:\n\n• Jonathan Gomez - gRPC and Microservices. gRPC is a cross-language framework for building services, built on HTTP/2 and protobufs. This talk will provide a basic overview, demo, and insight into how it can improve microservices architecture.\n\nPlease feel free to invite your friends and colleagues :)\n\nSuggestion? Contact @ryan0x44 (https://twitter.com/ryan0x44)\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/"
+    },
+    {
+      "id": "229251261",
+      "title": "May 2016 Go Hack Night",
+      "start": "2016-05-03T18:30:00+10:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/229251261/",
+      "rsvps": 38,
+      "description": "This month we're changing things up with a Go hack night!\n\nEveryone is welcome - even if you've never used Go, or you're an experienced Gopher - bring your laptop & join the fun.\n\nWe're aiming for a very relaxed & inclusive atmosphere. We have a beginner tutorial available and can help get Go installed on your laptop. We also have a couple of ideas/challenges that we'd love the more experienced Gophers to contribute to.\n\nThis months meetup schedule:\n\n• Welcome & announcements (5-10 mins)\n\n• Lightening talk (10-15 mins)\n\n• Hack night tutorials & challenges (1-2 hours)\n\nDetails on the lightening talk:\n\n• Conrad Pankoff - A Walkthrough of the Otto JavaScript Interpreter. The architecture of otto, how it's been changing, new configurable bits, and some features that are coming up.\n\nPlease feel free to invite your friends and colleagues :)\n\nSuggestions? Contact @ryan0x44 (https://twitter.com/ryan0x44)\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/"
+    },
+    {
+      "id": "229170515",
+      "title": "Building your own proxy server, Stubbing with Go",
+      "start": "2016-04-05T18:30:00+10:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/229170515/",
+      "rsvps": 47,
+      "description": "We're back at Teamsquare in the city this month! Following a very successful hack day, we have two great talks lined up:\n\nMark Wolfe - Building your own proxy server using go.How to build a minimal transparent proxy in Go, and how this can be extended to read data in the TLS/SSL handshake and filter connections without needing to man in the middle the connections.\n\nJames Barker - Stubbing with Go.How Go is surprisingly helpful with testing, and using Go to quickly build stubs.\n\nPlease feel free to invite your colleagues and friends :)\n\nBeer & Pizza sponsored by 99designs\nhttps://99designs.com.au\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/\n\nGot a talk suggestion? Contact @ryan0x44 (https://twitter.com/ryan0x44)"
+    },
+    {
+      "id": "229245373",
+      "title": "Go Hack Day",
+      "start": "2016-03-19T11:00:00+11:00",
+      "venue": "Level3 Space, Level 3, 145 Russell Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/229245373/",
+      "rsvps": 44,
+      "description": "We're excited to announce our first Hack Day of 2016!\n\nPerfect for Gophers of all levels; even if you haven't got Go installed - bring your laptop and we'll make it happen. If you've got an idea or existing project, this is a great opportunity to ask fellow Gophers any questions you might have and bounce ideas off our community.\n\nAgenda:\n\n• 11:00am: Welcome, Gophers Slack, Hello World by Ryan D\n\n• 11:30am: Beginners Tutorial; Your First Go App by Leah Garrett\n\n• 12:15pm: Building Slack bot 'Igor' in Go by Arjen Schwarz\n\n• 1:00pm: Lunch and networking\n\n• 2:30pm: Afternoon beverages\n\n• 4:45pm: Closing remarks\n\nYou're welcome to spend the entire day hacking on your own code, or join in any of the above activities. Expect a relaxed and fun atmosphere, with a bunch of friendly Gophers!\n\nBeer & Lunch sponsored by 99Designs (https://99designs.com.au)\n\nhttp://photos1.meetupstatic.com/photos/event/a/3/3/0/600_447401776.jpeg\n\nVenue sponsored by Versent (http://versent.com.au/) & Level3 (http://level3.space/)\n\nhttp://photos4.meetupstatic.com/photos/event/a/3/0/5/600_447401733.jpeg\n\nGot a lightning talk or tutorial suggestion? Contact @ryan0x44 (https://twitter.com/ryan0x44)\n\nPlease invite your colleagues and friends :)"
+    },
+    {
+      "id": "228507041",
+      "title": "All you need to know about Go 1.6, Flynn + Go",
+      "start": "2016-03-01T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/228507041/",
+      "rsvps": 46,
+      "description": "At our second meetup of 2016 we will celebrate the release of Go 1.6 and host two great talks!\n\nMartin Jagusch - All you need to know about Go 1.6.What has changed in the latest release of Go? This talk will cover the recent updates and things to come.\n\nJoseph Glanville - Flynn + Go.Flynn is the embodiment of Go's flexibility and diverse applications. Through a whirlwind tour of the codebase Joseph will cover how they exploited Go's strengths to build the platform they have today.\n\nWe'll also share the results of our recent poll, and discuss our upcoming March hack day.\n\nGot a talk suggestion? Contact Ryan (@ryan0x44 (https://twitter.com/ryan0x44)).\n\nVenue, Beer & Pizza sponsored by 99designs.\nhttps://99designs.com.au\n\nBring your colleagues and friends along :)"
+    },
+    {
+      "id": "227440310",
+      "title": "Managing credentials with aws-vault, Creating a web service from 1GB of CSV data",
+      "start": "2016-02-02T18:30:00+11:00",
+      "venue": "Teamsquare, Level 1, 520 Bourke Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/227440310/",
+      "rsvps": 54,
+      "description": "For our first meetup of 2016 we have two talks lined up:\n\nLachlan Donald - Managing developer credentials with aws-vault at 99designs.A look at the development of a command-line golang tool for securely storing AWS credentials in OSX's Keychain.\n\nRyan D - Creating a web service from 1GB of GTFS/CSV data on minimal hardware.One approach to building a mobile backend for Melbourne's public transport schedules.\n\nThis meetup is the first by our new organisers Ryan and Leah.\n\nGot a talk suggestion? Contact @ryan0x44 (https://twitter.com/ryan0x44)\n\nBeer & Pizza afterwards sponsored by 99designs https://99designs.com.au\n\nVenue sponsored by Teamsquare - free workspace for a day via http://try.teamsquare.co/\n\nBring your colleagues and friends along :)"
+    },
+    {
+      "id": "222985420",
+      "title": "End of Year Drinks",
+      "start": "2015-12-01T18:00:00+11:00",
+      "venue": "Beer Deluxe Cafe Restaurant, Federation Square · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/222985420/",
+      "rsvps": 6,
+      "description": "Sorry for the super late notice announcing this (I was overseas with spotty internet access)\n\nJust a very quiet casual catchup for some EOY drinks at Beer Deluxe. We'll aim for an outside spot if the weather's nice."
+    },
+    {
+      "id": "225865142",
+      "title": "Monitoring, Go/Reactjs & Pushing Tickets Around",
+      "start": "2015-11-10T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/225865142/",
+      "rsvps": 33,
+      "description": "Alan'll be stepping back in to run the night this month with 3 speakers scheduled:\n\nConrad (@deoxxa) - Go and React: A Love Story\n\nJon Gomez - Monitor All The Things\n\nAndrew Edwards - Pushing tickets around with Go\n\nBeer & Pizza afterwards sponsored by 99designs\n\np.s. This will be the last talks/in office meetup for the year. Hoping to organise some EOY breakup drinks in the CBD for december."
+    },
+    {
+      "id": "225298594",
+      "title": "\"Using go/types package\" from Dmitry + Emacs for Go from Charles",
+      "start": "2015-10-06T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/225298594/",
+      "rsvps": 26,
+      "description": "Dmitry Pokidov is going to speak about what he learned doing the 5th Gopher Challenge about using \"go/types\".\n\nCharles Haynes will be sharing his setup for writing go in Emacs. Vim users BYO tomatoes.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "224412407",
+      "title": "Roundtable: 3rd Party Lib show and tell",
+      "start": "2015-09-01T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/224412407/",
+      "rsvps": 26,
+      "description": "This month will be more of an informal structure, with a group discussion of our favourite third party libraries. If you're coming along please prepare by thinking of one or two libraries you want to share with the group. It can be something you use every day, something you think is a good example of code to \"borrow\" from, or just something you find interesting.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "223435211",
+      "title": "Gophercon 2015 Recap + Mobile web dev demo",
+      "start": "2015-08-04T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/223435211/",
+      "rsvps": 29,
+      "description": "John's going to do a quick recap & review of gophercon, then show off the awful proof of concept mobile game he half built using the new go 1.5 android support.\n\nChris is doing a workshop called \"Finding the dusty corners of the Go standard library\".\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "221822138",
+      "title": "\"10 things I wish I knew about Go before I started coding in Go\" + TBA",
+      "start": "2015-06-02T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/221822138/",
+      "rsvps": 35,
+      "description": "\"10 things I wish I knew about Go before I started coding in Go\" from Chris Dance (intermediate level)\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "221667477",
+      "title": "\"Writing and structuring a web-enabled service\" + \"Event Sourcing in Go\"",
+      "start": "2015-05-05T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/221667477/",
+      "rsvps": 41,
+      "description": "Rob McNeil from 99designs is going to follow on from the past couple of months of early stage how-tos with a talk about higher level code organising for web services.\n\nCharles Haynes is going to give an intermediate to advanced talk on \"Event Sourcing in Go\"\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "220985623",
+      "title": "From Zero to Microservice",
+      "start": "2015-04-07T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/220985623/",
+      "rsvps": 27,
+      "description": "Mark Wolfe is going to do a talk titled \"Zero to Microservice\", and Gareth Townsend is talking about \"Building concurrent pipelines in Go\".\n\nOur aim this month is to cover intermediate topics that are newbie friendly to give those of us that learned Go for the first time last month a smooth path into the community.\n\nIf you're worried you don't quite \"know\" enough to speak, just remember that beginners often learn best from people just a little further down the road from them.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "220061285",
+      "title": "Go for absolute newbies - all welcome",
+      "start": "2015-03-03T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/220061285/",
+      "rsvps": 51,
+      "description": "Go for absolute newbies - all welcome.\n\nThis month we want to run a special code along night for people knew to the go coding language.\n\nSome, but very little, programming experience of any language is all you need to play along.\n\nWe'll be working through 2-3 small exercises to do with accessing a weather service API and doing a couple of different things with the results\n\nThen we'll go through a demo that takes the weather API to the extreme, and follow up with some resources to take home for you to continue your learning!\n\nBefore you arrive we'll just need you to:\n\n1. Install go from https://golang.org/doc/install\n\n2. Install git http://git-scm.com/downloads\n\n3. (Optional) Set up a heroku account (http://heroku.com/) and install the heroku toolbelt (https://toolbelt.heroku.com/)\n\nWe're really excited to share one of our favourite programming language and broaden our dev community - come along!\n\nP.S. If any of the regular attendees could come to assist/pair it would be much appreciated.\n\nBeer & Pizza afterwards sponsored by 99designs (http://99designs.com.au/)"
+    },
+    {
+      "id": "219849816",
+      "title": "Gorm and maybe more",
+      "start": "2015-02-03T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/219849816/",
+      "rsvps": 20,
+      "description": "Conrad has been doing a lot with gorm lately and has a thing or two to share. Still have room for you to talk about something you've been playing with too.\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "219589952",
+      "title": "Gopher Gala - Distributed Golang Hackathon",
+      "start": "2015-01-24T07:00:00+11:00",
+      "venue": "",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/219589952/",
+      "rsvps": 1,
+      "description": "The Gopher Gala is the world's first Go(lang) distributed hackathon. Showcase your skills and compete for prizes against the best Go developers from around the world. The Gala will take place January 23-25, 2015 and is now open for registration. To find out more, check out the website:\nwww.gophergala.com"
+    },
+    {
+      "id": "219106873",
+      "title": "Open Mic Night",
+      "start": "2015-01-06T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/219106873/",
+      "rsvps": 24,
+      "description": "Talk for 5mins about whatever you've been playing with\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "213781492",
+      "title": "Cross platform Go",
+      "start": "2014-12-02T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/213781492/",
+      "rsvps": 29,
+      "description": "Chris Dance has some cross platform experiences with Go he would like to share with us.\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "203769122",
+      "title": "It's October already?",
+      "start": "2014-10-07T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/203769122/",
+      "rsvps": 37,
+      "description": "Nicholas Faiz has been getting back in to Go and wrote fakepoint (https://github.com/nicholasf/fakepoint), which lets you mock http requests using net.http and some of the things he learnt.\n\nStill have time for one more speaker this month.\n\nGot a talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "197650762",
+      "title": "This Go thing is getting popular",
+      "start": "2014-09-02T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/197650762/",
+      "rsvps": 41,
+      "description": "Alec (@alecthegeek (http://twitter.com/alecthegeek)) will show us how he sets up a project and few useful thing he learn along the way, follow by Gareth (@quamen (http://twitter.com/quamen)) talking about using for Go for server side events with react.js\n\nGot a future talk suggestion? Let Alan Harper ([email removed]) know.\n\nBeer & Pizza afterwards sponsored by 99designs"
+    },
+    {
+      "id": "192980812",
+      "title": "Intro to Testing",
+      "start": "2014-08-05T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/192980812/",
+      "rsvps": 22,
+      "description": "Mark Wolfe is giving us an intro to testing in Go\n\nBeer & Pizza afterwards sponsored by 99Designs"
+    },
+    {
+      "id": "186561292",
+      "title": "Google App Engine war stories",
+      "start": "2014-07-01T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/186561292/",
+      "rsvps": 22,
+      "description": "Mark Mandel has been developing an app on Google App Engine, and has some war stories to share with us.\n\nBeer & Pizza afterwards sponsored by 99Designs"
+    },
+    {
+      "id": "177445932",
+      "title": "Hack on Go",
+      "start": "2014-06-03T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/177445932/",
+      "rsvps": 26,
+      "description": "This month we have a couple of talks lined up:\n\n• John Barton is going to give a run down on gophercon (http://gophercon.com/).\n\n• Mark Wolfe will talk about building micro services using golang.\n\nBeer & Pizza afterwards is sponsored by 99Designs (http://99designs.com.au/)"
+    },
+    {
+      "id": "174406242",
+      "title": "Brace",
+      "start": "2014-05-06T18:30:00+10:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/174406242/",
+      "rsvps": 17,
+      "description": "Megan Woods is talking about her library brace (http://brace.r358.org/), and how she is using Go at her startup.\n\nBeers & Pizza afterwards sponsored by 99 desisgns"
+    },
+    {
+      "id": "170834482",
+      "title": "Using Go for a medium sized creative agency contract",
+      "start": "2014-04-01T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/170834482/",
+      "rsvps": 15,
+      "description": "John Barton 'offered' to give a talk this month:\n\nA case study on using Go for a medium sized creative agency contract. Will talk about what went well and didn't, when you might want to do the same, and when you might not.\n\nBeer & Pizza afterwards sponsored by 99Designs"
+    },
+    {
+      "id": "166259892",
+      "title": "PDP Emulation",
+      "start": "2014-03-04T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/166259892/",
+      "rsvps": 16,
+      "description": "Dave Cheney (@davecheney) is paying us a visit from Sydney, and is going to talk about the PDP simulator he's been working on.\n\nBeer & Pizza afterwards sponsored by 99Designs"
+    },
+    {
+      "id": "159968462",
+      "title": "Intro to Go",
+      "start": "2014-02-04T18:30:00+11:00",
+      "venue": "99designs, Level 2, 41 Stewart St · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/159968462/",
+      "rsvps": 11,
+      "description": "This month, 99designs has invited us over to have some beer & pizza with them.\n\nMark Wolfe is running an intro to Go session, so bring along a Mac or Linux machine (or suitable VM). Ideally have Go installed, and your editor ready to roll (Sublime Text 2 + GoSublime (https://github.com/DisposaBoy/GoSublime) is a good starter)"
+    },
+    {
+      "id": "155192072",
+      "title": "Hide from the summer and Hack on Go",
+      "start": "2014-01-07T18:00:00+11:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/155192072/",
+      "rsvps": 14,
+      "description": "Ivan Vanderbyl (@ivanvanderbyl) is talking to us about Watchdog, a process manager he has written in Go, followed by some hacking, so bring your computer along.\n\nAfterwards, we'll head over to the Corner Hotel for dinner"
+    },
+    {
+      "id": "146822522",
+      "title": "Let's look at Martini",
+      "start": "2013-12-03T18:30:00+11:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/146822522/",
+      "rsvps": 14,
+      "description": "Alan is demoing the Martini web framework (billed as Sinatra for Go), and then some hacks followed by a trip to the corner hotel for dinner and a drink"
+    },
+    {
+      "id": "141063732",
+      "title": "Deploying Go + Angular",
+      "start": "2013-10-01T18:30:00+10:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/141063732/",
+      "rsvps": 6,
+      "description": "Alan is talking about how he currently deploys one of the Go + Angular apps his working on using some Go, Node and Capistrano.\n\nNext we'll hack on some things with each other then head to the corner hotel for some dinner"
+    },
+    {
+      "id": "128967522",
+      "title": "Hack on Go",
+      "start": "2013-09-03T18:30:00+10:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/128967522/",
+      "rsvps": 8,
+      "description": "Hack on some Go, share some code with us you want feedback on, then off to the Corner Hotel for a bite to eat."
+    },
+    {
+      "id": "128001712",
+      "title": "Hack on Go",
+      "start": "2013-08-06T18:30:00+10:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/128001712/",
+      "rsvps": 15,
+      "description": "Hack on some Go, share some code with us you want feedback on, then off to the Corner Hotel for a bite to eat."
+    },
+    {
+      "id": "121755452",
+      "title": "Welcome to inspire9",
+      "start": "2013-07-02T18:30:00+10:00",
+      "venue": "Inspire 9, Level 1 41 Stewart Street · Richmond",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/121755452/",
+      "rsvps": 12,
+      "description": "First meeting at our new home at Inspire 9.\n\nDaniel Heath will be talking to us about some of the goodies he has written at 99designs, and then we'll have some time for some hacks (the room we are in has tables and power, so bring along your laptop)"
+    },
+    {
+      "id": "118857732",
+      "title": "GovHack Melbourne",
+      "start": "2013-05-31T19:00:00+10:00",
+      "venue": "The Age Newspaper (Media House next to SouthernX), 655 Collins Street · Melbourne",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/118857732/",
+      "rsvps": 1,
+      "description": "Dear ______ (aka hackers!) we would like to invite you to attend (and/or compete) in the upcoming nationwide GovHack event (the first of its kind in Australia!). The Age newspaper in collaboration with the University of Melbourne have sponsored the event and are hosting it at the fabulous Media House (next to SouthernX station).\n\nWe'll have over $150K worth of prizes on offer (ranging from $500 to $5,000), including the Melbourne 'Beautiful Data' prize:\n\nhttp://au.okfn.org/2013/05/08/beautiful-data-govhack/\n\nWe would love to see your community come along to enjoy this free event, as well as win some of the prizes (hopefully more than the other seven Australian cities competing #friendlyrivalry #melbournerules ;-)\n\nhttp://www.govhack.org/locations/\n\nThe event launches Friday evening at 6pm, with lots of fun networking activities (have you ever experienced balloon bingo?!), and of course the announcing of all the prizes on offer <-- the Fri evening will just be about drinks, nibbles, fun and meeting like-minded good do-ers (so you don't have to compete if you don't want to, just check it out).\n\nIf you do want to compete we'll have hacking space open all day on Saturday and Sunday at MediaHouse (June 1 & 2). Contestants will need to submit a three minute video by Sunday evening to enter the competition. Last year 1/3 of the team that entered won a prize, let alone all the networking opportunities to build your community.\n\nIn short, we really hope you will come along and bring your fellow hackers!\n\nTickets are going very quickly so please do get people to book ASAP:\n\nhttp://govhack2013.eventbrite.com.au/\n\nGreatly appreciated for any considerations. Please don't hesitate to email or tweet me if you have any questions: [email removed] (Australian National Data Service). @DFFlanders\n\nHope to see you there :)\n\n-Flanders"
+    },
+    {
+      "id": "112323702",
+      "title": "Go meets the web",
+      "start": "2013-05-15T18:30:00+10:00",
+      "venue": "Square Circle Triangle, Level 1, 383 Smith St · Fitzroy",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/112323702/",
+      "rsvps": 14,
+      "description": "Ivan Vanderbyl (@ivanvanderbyl) will be talking about Go and something web related.\n\nFollowed by some group hacks (we are all still so new, so lets learn off of each other), and then off to the Gem for dinner"
+    },
+    {
+      "id": "109034052",
+      "title": "Why a seasoned Rubyist used Go",
+      "start": "2013-04-02T18:30:00+11:00",
+      "venue": "Square Circle Triangle, Level 1, 383 Smith St · Fitzroy",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/109034052/",
+      "rsvps": 9,
+      "description": "Our first Meetup!\n\nAlan will be talking about how a Ruby shop ended up using Go for a client side app to one of their web services.\n\nWe will have time for lightning talks, and then afterwards head to a nearby pub for some food & drinks.\n\nFor those of you than checkin to the Meetup there may be some giveaways too..."
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "317728484",
+      "title": "Practical Vibe Coding & AI Workflows for Go Devs (Online Community Discussion)",
+      "start": "2026-12-10T18:15:00+11:00",
+      "venue": "",
+      "online": false,
+      "url": "https://www.meetup.com/golang-mel/events/317728484/",
+      "rsvps": 13,
+      "description": "**Title:**\nThere’s a lot on the calendar at this time of year, so this month we’re going virtual. Skip the commute, get comfortable at home, and join us online to help save the world—or at the very least, help a few fellow Gophers untangle their dev workflows.\nOur recent Melbourne Gophers survey showed that while everyone who responded is already on Go 1.27 and using AI in some way, we’re using it very differently—ranging from careful snippet assistance (**62.5%**) to full autonomous \"vibe coding\" (**37.5%**).\nInstead of formal slide decks, we’re running a relaxed, practical **online discussion group** to swap real tips, pitfalls, and setups for getting the most out of vibe coding tools with Go.\n**What we’ll unpack together:**\n\n* **Tooling & agent workflows:** What’s actually working day to day? From structured Claude Code loops (brainstorm → plan → build → review) and multi-model verification (like Claude Code + Codex) to CLI tools like OpenCode and MCP servers for up-to-date Go docs.\n* **The PR review bottleneck:** How do you keep up with higher PR volume without taking humans out of the loop—and losing the codebase context you need when production breaks?\n* **Testing & trust:** Where do you draw the line between AI-assisted tests and fully autonomous test suites? What does \"graduated oversight\" look like for critical vs. everyday services?\n* **Stretching your tokens:** Practical ways to ration prompts, track 5-hour/weekly quotas, and navigate workplace cost caps (or employer AI usage targets).\n\nBeing online makes it easy to do quick, informal screen-shares—so if you have a prompt structure, MCP setup, or custom quota tracker you love (or a cautionary tale), feel free to bring it along. Whether you’re shipping 100% agent-written Go, just starting to experiment, or firmly sceptical, come hang out and compare notes.\n**Schedule (AEDT):**\n\n* **6:15 PM** – Call opens (grab a drink, say hi, test your mic)\n* **6:30 PM** – Welcome, quick Go news & 2026 survey snapshot\n* **6:45 PM** – Facilitated community discussion: Getting the most out of vibe coding tools\n* **7:45 PM(ish)** – Wrap up (no commute home!)"
+    }
+  ]
+}
