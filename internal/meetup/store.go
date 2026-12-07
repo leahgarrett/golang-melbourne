@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path/filepath"
 	"slices"
 )
 
@@ -49,5 +50,26 @@ func Save(path string, f File) error {
 	if err := enc.Encode(f); err != nil {
 		return err
 	}
-	return os.WriteFile(path, buf.Bytes(), 0o644)
+
+	// Write to a temporary file in the same directory, then rename it over
+	// the real one. Rename is atomic, so readers see the old file or the new
+	// one, never half of one. (The temp file must be in the same directory so
+	// the rename stays on one filesystem.)
+	tmp, err := os.CreateTemp(filepath.Dir(path), ".events-*.json")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp.Name()) // harmless after a successful rename; cleans up on failure
+	if _, err := tmp.Write(buf.Bytes()); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	// CreateTemp makes the file private (0600); match what WriteFile gave us.
+	if err := os.Chmod(tmp.Name(), 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp.Name(), path)
 }
