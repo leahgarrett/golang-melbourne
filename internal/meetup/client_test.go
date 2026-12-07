@@ -103,3 +103,30 @@ func TestEventsRejectsUnknownStatus(t *testing.T) {
 		t.Fatal("want an error for status DRAFT")
 	}
 }
+
+func TestParseGoingCount(t *testing.T) {
+	page := []byte(`..."waitingCount":{"__typename":"RsvpConnection","totalCount":0},"goingCount":{"__typename":"RsvpConnection","totalCount":30},"waitlistMode":"AUTO"...`)
+	n, err := ParseGoingCount(page)
+	if err != nil || n != 30 {
+		t.Fatalf("got %d, %v; want 30", n, err)
+	}
+	if _, err := ParseGoingCount([]byte("<html>no data</html>")); err == nil {
+		t.Fatal("want an error when the count is missing")
+	}
+}
+
+func TestGoingCountFetchesPage(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/golang-mel/events/1/" {
+			http.NotFound(w, r)
+			return
+		}
+		fmt.Fprint(w, `"goingCount":{"__typename":"RsvpConnection","totalCount":66}`)
+	}))
+	defer srv.Close()
+
+	n, err := NewClient().GoingCount(context.Background(), srv.URL+"/golang-mel/events/1/")
+	if err != nil || n != 66 {
+		t.Fatalf("got %d, %v; want 66", n, err)
+	}
+}

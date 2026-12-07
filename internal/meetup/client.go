@@ -4,9 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -177,4 +180,28 @@ func (c *Client) do(req *http.Request) ([]byte, error) {
 		return nil, fmt.Errorf("%s %s: %s", req.Method, req.URL, resp.Status)
 	}
 	return body, nil
+}
+
+var goingCountRE = regexp.MustCompile(`"goingCount":\{"__typename":"RsvpConnection","totalCount":(\d+)`)
+
+// ParseGoingCount finds the "going" RSVP count embedded in a public event page.
+func ParseGoingCount(page []byte) (int, error) {
+	m := goingCountRE.FindSubmatch(page)
+	if m == nil {
+		return 0, errors.New("no going count on event page")
+	}
+	return strconv.Atoi(string(m[1]))
+}
+
+// GoingCount fetches a public event page and returns its "going" RSVP count.
+func (c *Client) GoingCount(ctx context.Context, eventURL string) (int, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, eventURL, nil)
+	if err != nil {
+		return 0, err
+	}
+	page, err := c.do(req)
+	if err != nil {
+		return 0, err
+	}
+	return ParseGoingCount(page)
 }
