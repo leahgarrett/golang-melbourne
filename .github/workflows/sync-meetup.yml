@@ -1,7 +1,7 @@
 name: Sync Meetup events
 on:
   schedule:
-    - cron: "0 20 * * 0" # Monday 7am Melbourne (AEDT)
+    - cron: "0 20 * * 0" # Monday 7am AEDT / 6am AEST
   workflow_dispatch:
 permissions:
   contents: write

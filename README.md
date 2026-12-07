@@ -20,7 +20,7 @@ Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and
 | [`talks/`](talks/) | Slides and links from talks, one file per year |
 | [`workshops/`](workshops/) | Code from workshops and quizzes |
 | [`organisers/`](organisers/) | How we run the meetup, and message templates |
-| [`cmd/`](cmd/) | The Go programs that keep the data and site up to date |
+| [`cmd/`](cmd/) | The Go programs that keep the data up to date |
 
 ## Code of Conduct
 

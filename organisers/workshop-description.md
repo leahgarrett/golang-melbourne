@@ -56,7 +56,7 @@ Practical introduction to effective testing
 [speaker name]
 
 
-Ginko is a Behavior-Driven Development (BDD)
+Ginkgo is a Behavior-Driven Development (BDD)
 testing framework for Go
 https://onsi.github.io/ginkgo/
 Gomega is a matcher library often used with
@@ -64,8 +64,5 @@ Ginkgo
 https://onsi.github.io/gomega/
 
 TDD:
-https://github.com/GunterMueller/Books-
-3/blob/master/TDD%20By%20Example.pdf
-https://martinfowler.com/bliki/TestDrivenDevelopm
-ent.html
+https://martinfowler.com/bliki/TestDrivenDevelopment.html
 https://quii.gitbook.io/learn-go-with-tests

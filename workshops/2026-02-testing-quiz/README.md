@@ -29,14 +29,4 @@ go test -v question4_test.go
 go test -v question5_test.go
 ```
 
-## Run All Tests
-```bash
-cd meetups
-go test -v ./...
-```
-
-## Run All Benchmarks
-```bash
-cd meetups
-go test -bench . ./...
-```
+Each file is a standalone answer, so run them one at a time as shown above (running `go test ./...` here fails because the files share helper names).
