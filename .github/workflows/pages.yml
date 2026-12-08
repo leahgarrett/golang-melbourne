@@ -1,13 +1,14 @@
 name: Website
-# Builds the site with Go and publishes it to GitHub Pages whenever main changes.
+# Builds the site with Go and publishes it to GitHub Pages whenever main
+# changes, and daily, so a meetup that has happened stops showing as next.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 14 * * *" # midnight or 1am in Melbourne
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -26,6 +27,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

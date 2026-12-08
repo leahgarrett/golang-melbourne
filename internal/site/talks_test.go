@@ -32,3 +32,17 @@ func TestRenderTalksDropsRawHTML(t *testing.T) {
 		t.Errorf("unexpected HTML: %s", s)
 	}
 }
+
+func TestRenderTalksLinksAndImages(t *testing.T) {
+	got, err := renderTalks([]byte("[x](javascript:alert(1)) ![d](img/d.png)"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(got)
+	if strings.Contains(strings.ToLower(s), "javascript:") {
+		t.Errorf("script link survived: %s", s)
+	}
+	if !strings.Contains(s, `src="`+RepoURL+`/raw/main/talks/img/d.png"`) {
+		t.Errorf("image not pointed at GitHub: %s", s)
+	}
+}

@@ -4,6 +4,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -53,5 +54,19 @@ func TestRibbonWithoutNext(t *testing.T) {
 	golden(t, "ribbon-no-next.svg", string(Ribbon(past, nil)))
 	if Ribbon(nil, nil) != "" {
 		t.Error("Ribbon(nil, nil) should be empty")
+	}
+}
+
+func TestRibbonOnlyNext(t *testing.T) {
+	_, next := testEvents()
+	if got := string(Ribbon(nil, next)); !strings.Contains(got, "The next meetup, December 2021.") {
+		t.Errorf("Ribbon(nil, next) = %s", got)
+	}
+}
+
+func TestRibbonLinksOnlyHTTPS(t *testing.T) {
+	past := []meetup.Event{{ID: "1", Title: "x", Start: time.Date(2020, 1, 15, 18, 0, 0, 0, mel), URL: "javascript:alert(1)", RSVPs: 1}}
+	if got := string(Ribbon(past, nil)); strings.Contains(got, "href") {
+		t.Errorf("non-https URL was linked: %s", got)
 	}
 }

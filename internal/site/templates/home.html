@@ -12,7 +12,7 @@
 </section>
 
 <section class="history" aria-labelledby="history">
-  <h2 id="history" class="measure">{{.Count}} meetups since {{.Since}}</h2>
+  <h2 id="history" class="measure">{{if .Count}}{{.Count}} meetups since {{.Since}}{{else}}Our meetups{{end}}</h2>
   <div class="ribbon-scroll">{{.Ribbon}}</div>
   <p class="measure caption">Each bar is one meetup, placed by date. The taller the bar, the more people RSVPed. Hollow bars were online{{if .Next}}, and the yellow one is next{{end}}. <a href="meetups.html">See every meetup</a></p>
 </section>

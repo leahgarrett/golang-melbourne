@@ -4,19 +4,22 @@ import (
 	"fmt"
 	"html/template"
 	"strings"
+
+	"github.com/leahgarrett/golang-melbourne/internal/polls"
 )
 
 type pollsBody struct {
-	Work       template.HTML
-	WorkLine   string // the headline sentence
-	WorkYears  string // "2016, 2017, 2018, 2023 and 2025"
-	Companies  []CompanyYear
-	Topics     []Bar
-	Activities []Bar
-	BarsFrom   string // which poll the topics and activities come from
-	Levels     []LevelRow
-	Words      []WordsQuestion
-	WordsFrom  string
+	Work           template.HTML
+	WorkLine       string // the headline sentence
+	WorkYears      string // "2016, 2017, 2018, 2023 and 2025"
+	Companies      []CompanyYear
+	Topics         []Bar
+	Activities     []Bar
+	TopicsFrom     string // which poll the topics come from
+	ActivitiesFrom string // which poll the activities come from
+	Levels         []LevelRow
+	Words          []WordsQuestion
+	WordsFrom      string
 }
 
 func pollsPage(d *Data) pollsBody {
@@ -33,10 +36,11 @@ func pollsPage(d *Data) pollsBody {
 		b.WorkYears = joinAnd(years)
 	}
 	b.Companies = newCompanies(d.Polls)
-	topics, from := latestBars(d.Polls, "topics")
-	b.Topics = topics
-	b.BarsFrom = from.Title
-	b.Activities, _ = latestBars(d.Polls, "activities")
+	var from polls.Result
+	b.Topics, from = latestBars(d.Polls, "topics")
+	b.TopicsFrom = from.Title
+	b.Activities, from = latestBars(d.Polls, "activities")
+	b.ActivitiesFrom = from.Title
 	b.Levels = contentLevels(d.Polls)
 	if r, qs, ok := wordsPoll(d.Polls); ok {
 		b.Words, b.WordsFrom = qs, r.Title

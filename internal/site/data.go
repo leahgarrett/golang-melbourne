@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/leahgarrett/golang-melbourne/internal/meetup"
 	"github.com/leahgarrett/golang-melbourne/internal/polls"
@@ -78,4 +79,24 @@ func readJSON(path string, v any) error {
 		return fmt.Errorf("%s: %w", path, err)
 	}
 	return nil
+}
+
+// startedGrace is how long after its start a meetup stops being "next".
+const startedGrace = 3 * time.Hour
+
+// settle moves upcoming meetups that have already happened into Past. The
+// site is rebuilt daily, but events.json only changes when someone merges
+// the weekly sync, so without this the home page would keep inviting people
+// to RSVP to a meetup that is over.
+func (d *Data) settle(now time.Time) {
+	var upcoming []meetup.Event
+	for _, e := range d.Events.Upcoming {
+		if now.Before(e.Start.Add(startedGrace)) {
+			upcoming = append(upcoming, e)
+		} else {
+			d.Events.Past = append(d.Events.Past, e)
+		}
+	}
+	d.Events.Upcoming = upcoming
+	slices.SortFunc(d.Events.Past, func(a, b meetup.Event) int { return b.Start.Compare(a.Start) })
 }

@@ -10,6 +10,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"time"
 
 	"github.com/leahgarrett/golang-melbourne/internal/site"
 )
@@ -21,7 +22,7 @@ func main() {
 
 	d, err := site.Load(*root)
 	if err == nil {
-		err = site.Build(d, *out)
+		err = site.Build(d, *out, time.Now())
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "site:", err)

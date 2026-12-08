@@ -21,8 +21,15 @@ func renderTalks(md []byte) (template.HTML, error) {
 	gm := goldmark.New()
 	doc := gm.Parser().Parse(text.NewReader(md))
 	err := ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
-		if l, ok := n.(*ast.Link); ok && entering {
-			l.Destination = []byte(talksLink(string(l.Destination)))
+		if !entering {
+			return ast.WalkContinue, nil
+		}
+		switch n := n.(type) {
+		case *ast.Link:
+			n.Destination = []byte(talksLink(string(n.Destination)))
+		case *ast.Image:
+			// A picture in the repo is served from GitHub's raw view, not its blob page.
+			n.Destination = []byte(strings.Replace(talksLink(string(n.Destination)), RepoURL+"/blob/", RepoURL+"/raw/", 1))
 		}
 		return ast.WalkContinue, nil
 	})

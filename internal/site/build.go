@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"golang.org/x/image/font/gofont/gobold"
 	"golang.org/x/image/font/gofont/goregular"
@@ -50,8 +51,11 @@ var funcs = template.FuncMap{
 }
 
 // Build writes the whole site into out: HTML pages, the stylesheet and the
-// Go fonts. It never deletes anything in out.
-func Build(d *Data, out string) error {
+// Go fonts. It never deletes anything in out. Meetups that started before
+// now are shown as past ones, even if events.json still lists them as
+// upcoming; this changes d.
+func Build(d *Data, out string, now time.Time) error {
+	d.settle(now)
 	if err := os.MkdirAll(filepath.Join(out, "fonts"), 0o755); err != nil {
 		return err
 	}

@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/leahgarrett/golang-melbourne/internal/site"
 )
@@ -19,7 +20,7 @@ func TestBuildRealSite(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := t.TempDir()
-	if err := site.Build(d, out); err != nil {
+	if err := site.Build(d, out, time.Now()); err != nil {
 		t.Fatal(err)
 	}
 
