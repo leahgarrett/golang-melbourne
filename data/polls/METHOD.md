@@ -37,7 +37,7 @@ The original form exports stay private with the organisers and are never added t
 
 ## Go-friendly companies
 
-Some polls asked "Who is this Go-friendly company?". We only list a company once it has been named **at least twice across all our polls**, so a single answer can't point to one person. Each poll's file lists the qualifying companies named in that poll, and the site keeps a company on the list for later years, so the list grows over time.
+Some polls asked "Who is this Go-friendly company?". We only list a company once it has been named **at least twice across all our polls**, and only if it has **10 or more staff** (where we couldn't confirm a company's size, we leave it out), so a name can't point to one person. Each poll's file lists the qualifying companies named in that poll, and the site keeps a company on the list for later years, so the list grows over time.
 
 ## Grouping answers
 

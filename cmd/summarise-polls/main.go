@@ -49,9 +49,10 @@ func run(configPath, csvDir, outDir string) error {
 		rowsBySurvey[s.ID] = rows
 	}
 	// Companies count across all surveys, so read every survey first.
-	qualifying, err := cfg.QualifyingCompanies(rowsBySurvey)
-	if err != nil {
-		return err
+	qualifying, skipped := cfg.QualifyingCompanies(rowsBySurvey)
+	for _, name := range skipped {
+		// Printed only on this machine. Add the company to questions.yaml to publish it.
+		fmt.Fprintf(os.Stderr, "not published (named twice or more, but not listed in questions.yaml): %s\n", name)
 	}
 
 	results := make([]polls.Result, 0, len(cfg.Surveys))
