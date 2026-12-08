@@ -7,12 +7,6 @@ import (
 	"github.com/leahgarrett/golang-melbourne/internal/polls"
 )
 
-// Point is one poll's answer to "Are you using Go at work?".
-type Point struct {
-	Year    int
-	Percent int
-}
-
 // Bar is one answer with its percentage.
 type Bar struct {
 	Label   string
@@ -56,23 +50,6 @@ func percent(a polls.AnswerResult) int {
 		return 0
 	}
 	return *a.Percent
-}
-
-// goAtWork returns the share answering "Yes, currently", for every poll that asked.
-func goAtWork(ps []polls.Result) []Point {
-	var pts []Point
-	for _, r := range ps {
-		q, ok := find(r, "go-at-work")
-		if !ok || r.Style != "percent" {
-			continue
-		}
-		for _, a := range q.Answers {
-			if a.Answer == "Yes, currently" {
-				pts = append(pts, Point{Year: pollYear(r), Percent: percent(a)})
-			}
-		}
-	}
-	return pts
 }
 
 // newCompanies returns, poll by poll, the companies not named in an earlier poll,
@@ -120,35 +97,9 @@ func latestBars(ps []polls.Result, id string) (bars []Bar, from polls.Result) {
 	return nil, polls.Result{}
 }
 
-// LevelRow is one poll's answers to "What level of content would you like?".
-type LevelRow struct {
-	Year int
-	Bars []Bar // in the question's option order
-}
-
 // levelOrder is the order content-level answers are shown in. Anything not
 // listed (index -1) would sort first, so the summariser's fixed options matter.
 var levelOrder = []string{"Introductory", "A mix", "Advanced", "Something else"}
-
-func contentLevels(ps []polls.Result) []LevelRow {
-	var rows []LevelRow
-	for _, r := range ps {
-		q, ok := find(r, "content-level")
-		if !ok || r.Style != "percent" {
-			continue
-		}
-		row := LevelRow{Year: pollYear(r)}
-		for _, a := range q.Answers {
-			row.Bars = append(row.Bars, Bar{Label: a.Answer, Percent: percent(a)})
-		}
-		// Light to dark, introductory to advanced, so the colours read in order.
-		slices.SortStableFunc(row.Bars, func(a, b Bar) int {
-			return slices.Index(levelOrder, a.Label) - slices.Index(levelOrder, b.Label)
-		})
-		rows = append(rows, row)
-	}
-	return rows
-}
 
 // shareOrder ranks the words a small poll uses, largest first.
 var shareOrder = []string{"everyone", "most", "about half", "some", "a few", "none"}

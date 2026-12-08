@@ -59,3 +59,46 @@ func TestBuildRealSite(t *testing.T) {
 		check("site.css", m[1])
 	}
 }
+
+// TestPollsPageSteppers checks the polls page's year-by-year charts as the
+// real data builds them: three of them, the latest year drawn without
+// JavaScript, the year buttons hidden until the script shows them, and every
+// year's numbers on its button and in the table for screen readers.
+func TestPollsPageSteppers(t *testing.T) {
+	d, err := site.Load(filepath.Join("..", ".."))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := t.TempDir()
+	if err := site.Build(d, out, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(out, "polls.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(b)
+	for _, want := range []string{
+		`aria-labelledby="go-at-work"`, `aria-labelledby="content-level"`, `aria-labelledby="experience"`,
+		`data-p="22,17,22,39"`, // 2016, Go at work
+		`aria-pressed="true">2025</button>`,
+		`<span class="stepper-year">2025</span>`,
+		`class="visually-hidden stepper-live" aria-live="polite"`,
+		`<th>2016</th><td>22%</td>`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("polls.html is missing %s", want)
+		}
+	}
+	if got := strings.Count(html, `class="stepper measure"`); got != 3 {
+		t.Errorf("%d steppers, want 3", got)
+	}
+	if got := strings.Count(html, `role="group" aria-label="Show the poll from" hidden`); got != 3 {
+		t.Errorf("%d year button groups hidden until the script runs, want 3", got)
+	}
+	// The groups set display: flex, which beats the browser's own [hidden] rule.
+	css, _ := os.ReadFile(filepath.Join(out, "site.css"))
+	if !strings.Contains(string(css), ".stepper-controls[hidden] { display: none; }") {
+		t.Error("site.css doesn't keep the hidden year buttons hidden")
+	}
+}

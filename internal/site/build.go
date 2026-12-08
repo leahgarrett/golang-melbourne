@@ -34,14 +34,13 @@ type page struct {
 }
 
 var funcs = template.FuncMap{
-	"longDate":   longDate,
-	"shortDate":  shortDate,
-	"clock":      clock,
-	"venue":      shortVenue,
-	"repo":       func() string { return RepoURL },
-	"issueForm":  func(name string) string { return RepoURL + "/issues/new?template=" + name + ".yml" },
-	"methodURL":  func() string { return MethodURL },
-	"levelClass": levelClass,
+	"longDate":  longDate,
+	"shortDate": shortDate,
+	"clock":     clock,
+	"venue":     shortVenue,
+	"repo":      func() string { return RepoURL },
+	"issueForm": func(name string) string { return RepoURL + "/issues/new?template=" + name + ".yml" },
+	"methodURL": func() string { return MethodURL },
 	"plural": func(n int, one, many string) string {
 		if n == 1 {
 			return fmt.Sprintf("%d %s", n, one)
