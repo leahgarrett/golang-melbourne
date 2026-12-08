@@ -1,0 +1,95 @@
+{{define "main"}}
+<header class="measure polls-intro">
+  <h1>What our polls say</h1>
+  <p>Every year or so we ask meetup regulars a few questions. Here's how the answers have changed since 2016. <a href="{{methodURL}}">How we make these numbers</a></p>
+</header>
+
+{{with .WorkLine}}
+<section class="fact" aria-labelledby="work">
+  <h2 id="work" class="measure">{{.}}</h2>
+  <div class="chart">{{$.Work}}</div>
+  <p class="measure caption">Share answering “Yes, currently” to “Are you using Go at work?”. Polls asked this in {{$.WorkYears}}.</p>
+</section>
+{{end}}
+
+{{with .Companies}}
+<section class="fact measure" aria-labelledby="companies">
+  <h2 id="companies">Where Melbourne Gophers write Go</h2>
+  <dl class="companies">
+    {{range .}}<div><dt>{{.Year}}</dt><dd>{{range $i, $c := .New}}{{if $i}}, {{end}}{{$c}}{{end}}</dd></div>
+    {{end}}
+  </dl>
+  <p class="caption">Each company appears in the year it was first named in a poll. We only list companies named at least twice, with 10 or more staff.</p>
+</section>
+{{end}}
+
+{{with .Topics}}
+<section class="fact measure" aria-labelledby="topics">
+  <h2 id="topics">What we want to hear about</h2>
+  {{template "bars" .}}
+  <p class="caption">From the {{$.BarsFrom}}. People could pick as many as they liked.</p>
+</section>
+{{end}}
+
+{{with .Activities}}
+<section class="fact measure" aria-labelledby="activities">
+  <h2 id="activities">And how we like to spend the night</h2>
+  {{template "bars" .}}
+  <p class="caption">From the {{$.BarsFrom}}. People could pick as many as they liked.</p>
+</section>
+{{end}}
+
+{{with .Levels}}
+<section class="fact measure" aria-labelledby="levels">
+  <h2 id="levels">Introductory or advanced talks?</h2>
+  <ul class="legend" aria-hidden="true">
+    {{range (index . 0).Bars}}<li><span class="swatch {{levelClass .Label}}"></span>{{.Label}}</li>{{end}}
+  </ul>
+  {{range .}}
+  <div class="level-row">
+    <span class="level-year">{{.Year}}</span>
+    <ul class="stack" aria-label="{{.Year}}">
+      {{range .Bars}}{{if .Percent}}<li class="{{levelClass .Label}}" style="flex-basis: {{.Percent}}%"><span class="visually-hidden">{{.Label}}: </span>{{if ge .Percent 8}}{{.Percent}}%{{else}}<span class="visually-hidden">{{.Percent}}%</span>{{end}}</li>{{end}}{{end}}
+    </ul>
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{with .Words}}
+<section class="fact measure" aria-labelledby="latest">
+  <h2 id="latest">Our latest poll, in words</h2>
+  <p>From the {{$.WordsFrom}}. This poll was small, so we describe the answers in words instead of numbers.</p>
+  {{range .}}
+  <h3>{{.Text}}</h3>
+  <dl class="words">
+    {{range .Answers}}<div><dt>{{.Share}}</dt><dd>{{.Answer}}</dd></div>
+    {{end}}
+  </dl>
+  {{end}}
+</section>
+{{end}}
+
+<script>
+// Draw the "Go at work" line once, when it scrolls into view. Without
+// JavaScript, or with reduced motion on, the chart is simply shown.
+(() => {
+  const chart = document.querySelector('.line-chart');
+  if (!chart || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  chart.classList.add('will-draw');
+  new IntersectionObserver((entries, observer) => {
+    if (entries[0].isIntersecting) {
+      chart.classList.add('drawn');
+      observer.disconnect();
+    }
+  }, { threshold: 0.6 }).observe(chart);
+})();
+</script>
+{{end}}
+
+{{define "bars"}}
+<ol class="bars">
+  {{range .}}<li><span class="label">{{.Label}}</span><span class="track"><span class="fill" style="width: {{.Percent}}%"></span><span class="value">{{.Percent}}%</span></span></li>
+  {{end}}
+</ol>
+{{end}}
