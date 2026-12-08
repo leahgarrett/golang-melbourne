@@ -21,7 +21,12 @@ You need Go (version in [`go.mod`](go.mod)).
 ```bash
 go test ./...                  # run the tests
 go run ./cmd/sync-meetup       # refresh data/meetups/events.json from Meetup
+go run ./cmd/site              # build the website into _site/
 ```
+
+To see the site, open `_site/index.html` in your browser after building it. The pages come from [`internal/site/templates`](internal/site/templates/), the styles from [`internal/site/static/site.css`](internal/site/static/site.css), and the charts are drawn as SVG by Go code in [`internal/site`](internal/site/). When main changes, GitHub Actions builds the site and publishes it.
+
+If you change a chart on purpose, its test will fail because the SVG changed. Run `go test ./internal/site -update`, open the new file in `internal/site/testdata/` to check it, and commit it.
 
 - Keep changes small and focused, one idea per PR.
 - Add or update tests for code changes; CI runs `gofmt`, `go vet` and `go test`.

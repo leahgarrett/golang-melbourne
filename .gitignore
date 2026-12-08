@@ -1,7 +1,7 @@
 # Survey exports must never be committed (see data/polls/METHOD.md)
 *.csv
-# Build output
-/public/
+# The built site (go run ./cmd/site)
+/_site/
 # Throwaway check scripts (dot folders are skipped by ./...)
 /.scratch/
 # Compiled binaries

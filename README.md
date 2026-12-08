@@ -2,6 +2,8 @@
 
 Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and sometimes online) for talks, news and pizza. All levels welcome.
 
+**Website:** [leahgarrett.github.io/golang-melbourne](https://leahgarrett.github.io/golang-melbourne/): every meetup since 2013, talks, and what our polls say.
+
 **Next event and RSVPs:** [meetup.com/golang-mel](https://www.meetup.com/golang-mel/)
 
 ## Get involved
@@ -21,7 +23,8 @@ Melbourne's Go meetup, running since April 2013. We meet monthly in the CBD (and
 | [`talks/`](talks/) | Slides and links from talks, one file per year |
 | [`workshops/`](workshops/) | Quizzes, coding challenges and links to workshop repos |
 | [`organisers/`](organisers/) | How we run the meetup, and message templates |
-| [`cmd/`](cmd/) | The Go programs that keep the data up to date |
+| [`cmd/`](cmd/) | The Go programs that keep the data up to date and build the website |
+| [`internal/site/`](internal/site/) | The website: templates, styles and SVG charts |
 
 ## Thanks
 
