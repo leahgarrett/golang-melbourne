@@ -2,14 +2,13 @@ package site
 
 import (
 	"fmt"
-	"html/template"
 	"strings"
 
 	"github.com/leahgarrett/golang-melbourne/internal/polls"
 )
 
 type pollsBody struct {
-	Work           template.HTML
+	Work           YearSteps
 	WorkLine       string // the headline sentence
 	WorkYears      string // "2016, 2017, 2018, 2023 and 2025"
 	Companies      []CompanyYear
@@ -28,7 +27,7 @@ func pollsPage(d *Data) pollsBody {
 	if len(pts) > 0 {
 		first, last := pts[0], pts[len(pts)-1]
 		b.WorkLine = fmt.Sprintf("In %d, %d%% of us used Go at work. By %d, it was %d%%.", first.Year, first.Percent, last.Year, last.Percent)
-		b.Work = LineChart(pts, "Share of people using Go at work, by poll: "+describe(pts))
+		b.Work, _ = yearSteps(d.Polls, "go-at-work")
 		years := make([]string, len(pts))
 		for i, p := range pts {
 			years[i] = fmt.Sprint(p.Year)
@@ -46,14 +45,6 @@ func pollsPage(d *Data) pollsBody {
 		b.Words, b.WordsFrom = qs, r.Title
 	}
 	return b
-}
-
-func describe(pts []Point) string {
-	parts := make([]string, len(pts))
-	for i, p := range pts {
-		parts[i] = fmt.Sprintf("%d%% in %d", p.Percent, p.Year)
-	}
-	return strings.Join(parts, ", ")
 }
 
 // joinAnd joins words as English does: "a, b and c".

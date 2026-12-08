@@ -7,8 +7,29 @@
 {{with .WorkLine}}
 <section class="fact" aria-labelledby="work">
   <h2 id="work" class="measure">{{.}}</h2>
-  <div class="chart">{{$.Work}}</div>
-  <p class="measure caption">Share answering “Yes, currently” to “Are you using Go at work?”. Polls asked this in {{$.WorkYears}}.</p>
+  {{with $.Work.Years}}{{with $.Work}}
+  <figure class="stepper measure" aria-labelledby="work-q">
+    <figcaption class="stepper-head">
+      <span id="work-q">Are you using Go at work?</span>
+      <span class="stepper-year" aria-live="polite">{{.Latest}}</span>
+    </figcaption>
+    <ol class="bars steps">
+      {{range .Rows}}<li><span class="label">{{.Label}}</span><span class="lane"><span class="fill" style="width: {{.Percent}}%"></span>{{if .HasWas}}<span class="was" style="left: {{.Was}}%" title="{{.Was}}% the poll before"></span>{{end}}<span class="value">{{.Percent}}%</span></span></li>
+      {{end}}
+    </ol>
+    <div class="stepper-controls" role="group" aria-label="Show the poll from" hidden>
+      {{range .Years}}<button type="button" class="pick{{if .Gap}} gap{{end}}" data-p="{{.Data}}" aria-pressed="{{if eq .Year $.Work.Latest}}true{{else}}false{{end}}">{{.Year}}</button>{{end}}
+      <button type="button" class="play">Play</button>
+    </div>
+  </figure>
+  {{end}}{{end}}
+  <p class="measure caption">Polls asked this in {{$.WorkYears}}. The thin line on each bar shows where it was in the poll before.</p>
+  <table class="visually-hidden">
+    <caption>Are you using Go at work? Share of each answer, by poll</caption>
+    <tr><th>Poll</th>{{range $.Work.Labels}}<th>{{.}}</th>{{end}}</tr>
+    {{range $.Work.Years}}<tr><th>{{.Year}}</th>{{range .Percents}}<td>{{.}}%</td>{{end}}</tr>
+    {{end}}
+  </table>
 </section>
 {{end}}
 
@@ -71,18 +92,80 @@
 {{end}}
 
 <script>
-// Draw the "Go at work" line once, when it scrolls into view. Without
-// JavaScript, or with reduced motion on, the chart is simply shown.
+// Step the "Go at work" bars through the years. It plays once when the chart
+// scrolls into view, then readers pick a year. Without JavaScript the latest
+// year is shown; with reduced motion the bars jump instead of sliding.
 (() => {
-  const chart = document.querySelector('.line-chart');
-  if (!chart || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  chart.classList.add('will-draw');
+  const fig = document.querySelector('.stepper');
+  if (!fig) return;
+  const controls = fig.querySelector('.stepper-controls');
+  const buttons = [...controls.querySelectorAll('.pick')];
+  const rows = [...fig.querySelectorAll('.steps li')];
+  const now = fig.querySelector('.stepper-year');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pct = i => buttons[i].dataset.p.split(',').map(Number);
+  let current = buttons.length - 1, timer = null, touched = false;
+  controls.hidden = false;
+
+  function count(el, from, to) {
+    const run = el.run = (el.run || 0) + 1; // a newer count stops this one
+    if (still || from === to) { el.textContent = to + '%'; return; }
+    const ms = 700;
+    let t0;
+    const tick = t => {
+      if (el.run !== run) return;
+      t0 ??= t;
+      const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e) + '%';
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function show(i) {
+    const from = pct(current), to = pct(i), before = i > 0 ? pct(i - 1) : null;
+    rows.forEach((li, k) => {
+      li.querySelector('.fill').style.width = to[k] + '%';
+      const value = li.querySelector('.value');
+      count(value, from[k], to[k]);
+      let was = li.querySelector('.was');
+      if (!was) { was = document.createElement('span'); was.className = 'was'; li.querySelector('.lane').append(was); }
+      was.hidden = !before;
+      if (before) { was.style.left = before[k] + '%'; was.title = before[k] + '% the poll before'; }
+    });
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    now.textContent = buttons[i].textContent;
+    current = i;
+  }
+
+  function stop() { clearTimeout(timer); timer = null; }
+  function play() {
+    stop();
+    fig.classList.add('jump');           // go back to the first poll without sliding
+    show(0);
+    fig.offsetWidth;                     // apply it before sliding again
+    fig.classList.remove('jump');
+    const next = () => {
+      if (current >= buttons.length - 1) { stop(); return; }
+      timer = setTimeout(() => { show(current + 1); next(); }, 1600);
+    };
+    next();
+  }
+
+  controls.addEventListener('click', () => { touched = true; }, true); // the reader's choice beats autoplay
+  buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i); }));
+  controls.querySelector('.play').addEventListener('click', play);
+  controls.addEventListener('keydown', e => {
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const j = Math.max(0, Math.min(buttons.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+    touched = true; buttons[j].focus(); stop(); show(j); e.preventDefault();
+  });
+
+  if (still || !('IntersectionObserver' in window)) return;
   new IntersectionObserver((entries, observer) => {
-    if (entries[0].isIntersecting) {
-      chart.classList.add('drawn');
-      observer.disconnect();
-    }
-  }, { threshold: 0.6 }).observe(chart);
+    if (entries[0].isIntersecting) { observer.disconnect(); if (!touched) play(); }
+  }, { threshold: 0.7 }).observe(fig);
 })();
 </script>
 {{end}}
