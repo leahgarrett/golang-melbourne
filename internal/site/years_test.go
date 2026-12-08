@@ -45,3 +45,33 @@ func TestYearSteps(t *testing.T) {
 		t.Error("one poll is nothing to step through")
 	}
 }
+
+func TestYearStepsLaterAnswersAndMissingHighlight(t *testing.T) {
+	q := func(names []string, pcts ...int) []polls.QuestionResult {
+		var as []polls.AnswerResult
+		for i, p := range pcts {
+			as = append(as, polls.AnswerResult{Answer: names[i], Percent: &p})
+		}
+		return []polls.QuestionResult{{ID: "work", Text: "At work?", Answers: as}}
+	}
+	ps := []polls.Result{
+		{ID: "2024-01", Style: "percent", Questions: q([]string{"Yes", "No"}, 40, 60)},
+		{ID: "2025-01", Style: "percent", Questions: q([]string{"Yes", "Part-time", "No"}, 50, 15, 35)},
+	}
+	s, ok := yearSteps(ps, "work", nil, "Always", "%d %d %d %d")
+	if !ok {
+		t.Fatal("want ok")
+	}
+	if want := []string{"Yes", "No", "Part-time"}; !reflect.DeepEqual(s.Labels, want) {
+		t.Errorf("labels = %v, want %v (an answer added later is kept)", s.Labels, want)
+	}
+	if !reflect.DeepEqual(s.Years[0].Percents, []int{40, 60, 0}) || !reflect.DeepEqual(s.Years[1].Percents, []int{50, 35, 15}) {
+		t.Errorf("years = %+v", s.Years)
+	}
+	if s.Headline != "At work?" {
+		t.Errorf("without the highlighted answer the headline should be the question, got %q", s.Headline)
+	}
+	if s.Years[0].Latest || !s.Years[1].Latest {
+		t.Errorf("only the last year is the latest: %+v", s.Years)
+	}
+}

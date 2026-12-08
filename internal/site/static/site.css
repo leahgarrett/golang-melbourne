@@ -128,10 +128,12 @@ td { padding: 0.45em 0.75em 0.45em 0; border-bottom: 1px solid var(--faint); ver
 .steps li { margin-bottom: 1.1rem; }
 .lane { display: block; position: relative; height: 1.25rem; margin-right: 3.5rem; margin-top: 0.25rem; }
 .steps .fill { position: absolute; inset-block: 0.25rem; left: 0; height: auto; background: #868b8f; } /* 3.4:1 on white */
-.steps .highlight .fill { background: var(--gopher-blue); }
+.steps .highlight .fill { background: var(--link-blue); } /* 4.8:1; Gopher Blue is too faint for the bar that matters */
+.steps .highlight .label { font-weight: 700; }
 .steps .value { position: absolute; top: 0; left: 100%; width: 3.5rem; text-align: right; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
 .steps .fill { transition: width 0.7s cubic-bezier(.2,.7,.2,1); }
 .jump .fill { transition: none; }
+.stepper-controls[hidden] { display: none; } /* shown by the script */
 .stepper-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
 .stepper-controls button { font: inherit; padding: 0.35rem 0.7rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; }
 @media (min-width: 40rem) { .stepper-controls .gap { margin-left: 1.25rem; } }

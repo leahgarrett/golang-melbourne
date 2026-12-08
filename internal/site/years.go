@@ -26,6 +26,7 @@ type StepYear struct {
 	Year     int
 	Percents []int
 	Gap      bool // years were skipped before this one
+	Latest   bool // the year the page shows first
 }
 
 // Data is the percentages as the year button's data-p attribute: "22,17,22,39".
@@ -66,46 +67,56 @@ func (s YearSteps) Joined() string {
 	return joinAnd(ys)
 }
 
-// yearSteps collects question id from every "percent" style poll. Answers are
-// shown in order (any not in it come after, as the first poll listed them);
-// an answer a poll didn't offer counts as 0%. headline is a Sprintf format
-// given the first year, its highlighted percent, the last year and its
-// percent. It returns false if fewer than two polls asked: there is nothing
-// to step through.
+// yearSteps collects question id from every "percent" style poll. Answers
+// are every answer any of those polls offered, in order (any not in it come
+// after, in the order they first appeared); an answer a poll didn't offer
+// counts as 0%. headline is a Sprintf format given the first year, its
+// highlighted percent, the last year and its percent; if no poll offered the
+// highlighted answer, the question is the headline instead. It returns false
+// if fewer than two polls asked: there is nothing to step through.
 func yearSteps(ps []polls.Result, id string, order []string, highlight, headline string) (YearSteps, bool) {
 	s := YearSteps{ID: id, Highlight: highlight}
+	var asked []polls.Result
+	var qs []polls.QuestionResult
 	for _, r := range ps {
 		q, ok := find(r, id)
 		if !ok || r.Style != "percent" {
 			continue
 		}
-		if s.Labels == nil {
+		asked, qs = append(asked, r), append(qs, q)
+		if s.Question == "" {
 			s.Question = q.Text
-			for _, a := range q.Answers {
+		}
+		for _, a := range q.Answers {
+			if !slices.Contains(s.Labels, a.Answer) {
 				s.Labels = append(s.Labels, a.Answer)
 			}
-			rank := func(l string) int {
-				if i := slices.Index(order, l); i >= 0 {
-					return i
-				}
-				return len(order)
-			}
-			slices.SortStableFunc(s.Labels, func(a, b string) int { return rank(a) - rank(b) })
 		}
+	}
+	if len(asked) < 2 {
+		return YearSteps{}, false
+	}
+	rank := func(l string) int {
+		if i := slices.Index(order, l); i >= 0 {
+			return i
+		}
+		return len(order)
+	}
+	slices.SortStableFunc(s.Labels, func(a, b string) int { return rank(a) - rank(b) })
+
+	for i, r := range asked {
 		y := StepYear{Year: pollYear(r), Percents: make([]int, len(s.Labels))}
-		for _, a := range q.Answers {
-			if i := slices.Index(s.Labels, a.Answer); i >= 0 {
-				y.Percents[i] = percent(a)
-			}
+		for _, a := range qs[i].Answers {
+			y.Percents[slices.Index(s.Labels, a.Answer)] = percent(a)
 		}
 		if n := len(s.Years); n > 0 && y.Year-s.Years[n-1].Year > 1 {
 			y.Gap = true
 		}
 		s.Years = append(s.Years, y)
 	}
-	if len(s.Years) < 2 {
-		return YearSteps{}, false
-	}
+	s.Years[len(s.Years)-1].Latest = true
+
+	s.Headline = s.Question
 	if h := slices.Index(s.Labels, highlight); h >= 0 {
 		first, last := s.Years[0], s.Years[len(s.Years)-1]
 		s.Headline = fmt.Sprintf(headline, first.Year, first.Percents[h], last.Year, last.Percents[h])

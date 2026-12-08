@@ -60,14 +60,17 @@ document.querySelectorAll('.stepper').forEach(fig => {
   const buttons = [...controls.querySelectorAll('.pick')];
   const rows = [...fig.querySelectorAll('.steps li')];
   const now = fig.querySelector('.stepper-year');
+  const live = fig.querySelector('.stepper-live');
+  const playButton = controls.querySelector('.play');
+  const labels = fig.querySelector('.steps').dataset.labels.split('|');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pct = i => buttons[i].dataset.p.split(',').map(Number);
   let current = buttons.length - 1, timer = null, touched = false;
   controls.hidden = false;
 
-  function count(el, from, to) {
+  function count(el, from, to, instant) {
     const run = el.run = (el.run || 0) + 1; // a newer count stops this one
-    if (still || from === to) { el.textContent = to + '%'; return; }
+    if (still || instant || from === to) { el.textContent = to + '%'; return; }
     let t0;
     const tick = t => {
       if (el.run !== run) return;
@@ -79,22 +82,29 @@ document.querySelectorAll('.stepper').forEach(fig => {
     requestAnimationFrame(tick);
   }
 
-  function show(i) {
+  // show moves the bars to poll i. instant skips the counting; announce
+  // tells screen readers, which only happens when the reader chose the year.
+  function show(i, { instant = false, announce = false } = {}) {
     const from = pct(current), to = pct(i);
     rows.forEach((li, k) => {
       li.querySelector('.fill').style.width = to[k] + '%';
-      count(li.querySelector('.value'), from[k], to[k]);
+      count(li.querySelector('.value'), from[k], to[k], instant);
     });
+    if (announce) live.textContent = buttons[i].textContent + ': ' + labels.map((l, k) => l + ' ' + to[k] + '%').join(', ');
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     now.textContent = buttons[i].textContent;
     current = i;
   }
 
-  function stop() { clearTimeout(timer); timer = null; }
+  function stop() {
+    clearTimeout(timer); timer = null;
+    playButton.textContent = 'Play'; playButton.setAttribute('aria-pressed', 'false');
+  }
   function play() {
     stop();
+    playButton.textContent = 'Pause'; playButton.setAttribute('aria-pressed', 'true');
     fig.classList.add('jump');           // back to the first poll without sliding
-    show(0);
+    show(0, { instant: true });
     fig.offsetWidth;                     // apply it before sliding again
     fig.classList.remove('jump');
     const next = () => {
@@ -105,13 +115,13 @@ document.querySelectorAll('.stepper').forEach(fig => {
   }
 
   controls.addEventListener('click', () => { touched = true; }, true); // the reader's choice beats autoplay
-  buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i); }));
-  controls.querySelector('.play').addEventListener('click', play);
+  buttons.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i, { announce: true }); }));
+  playButton.addEventListener('click', () => timer ? stop() : play());
   controls.addEventListener('keydown', e => {
     const i = buttons.indexOf(document.activeElement);
     if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
     const j = Math.max(0, Math.min(buttons.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
-    touched = true; buttons[j].focus(); stop(); show(j); e.preventDefault();
+    touched = true; buttons[j].focus(); stop(); show(j, { announce: true }); e.preventDefault();
   });
 
   if (still || !('IntersectionObserver' in window)) return;
@@ -135,16 +145,17 @@ document.querySelectorAll('.stepper').forEach(fig => {
   <figure class="stepper measure" aria-labelledby="{{.ID}}-q">
     <figcaption class="stepper-head">
       <span id="{{.ID}}-q">{{.Question}}</span>
-      <span class="stepper-year" aria-live="polite">{{.Latest}}</span>
+      <span class="stepper-year">{{.Latest}}</span>
     </figcaption>
-    <ol class="bars steps">
+    <ol class="bars steps" data-labels="{{range $i, $l := .Labels}}{{if $i}}|{{end}}{{$l}}{{end}}">
       {{range .Rows}}<li{{if .Highlight}} class="highlight"{{end}}><span class="label">{{.Label}}</span><span class="lane"><span class="fill" style="width: {{.Percent}}%"></span><span class="value">{{.Percent}}%</span></span></li>
       {{end}}
     </ol>
     <div class="stepper-controls" role="group" aria-label="Show the poll from" hidden>
-      {{$latest := .Latest}}{{range .Years}}<button type="button" class="pick{{if .Gap}} gap{{end}}" data-p="{{.Data}}" aria-pressed="{{if eq .Year $latest}}true{{else}}false{{end}}">{{.Year}}</button>{{end}}
-      <button type="button" class="play">Play</button>
+      {{range .Years}}<button type="button" class="pick{{if .Gap}} gap{{end}}" data-p="{{.Data}}" aria-pressed="{{.Latest}}">{{.Year}}</button>{{end}}
+      <button type="button" class="play" aria-pressed="false">Play</button>
     </div>
+    <p class="visually-hidden stepper-live" aria-live="polite"></p>
   </figure>
   <p class="measure caption">Polls asked this in {{.Joined}}.</p>
   <table class="visually-hidden">
