@@ -35,14 +35,6 @@ func testPolls() []polls.Result {
 	}
 }
 
-func TestGoAtWorkSkipsWordsPolls(t *testing.T) {
-	got := goAtWork(testPolls())
-	want := []Point{{2016, 20}, {2017, 40}, {2018, 55}}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("goAtWork = %v, want %v", got, want)
-	}
-}
-
 func TestNewCompaniesGrowOverTime(t *testing.T) {
 	got := newCompanies(testPolls())
 	want := []CompanyYear{{2017, []string{"LIFX", "Zendesk"}}, {2018, []string{"SEEK"}}}
@@ -59,14 +51,6 @@ func TestLatestBarsBiggestFirstSomethingElseLast(t *testing.T) {
 	}
 	if bars, _ := latestBars(testPolls(), "missing"); bars != nil {
 		t.Errorf("latestBars(missing) = %v, want nil", bars)
-	}
-}
-
-func TestContentLevelsInOrder(t *testing.T) {
-	got := contentLevels(testPolls())
-	want := []LevelRow{{2017, []Bar{{"Introductory", 30}, {"A mix", 10}, {"Advanced", 50}, {"Something else", 10}}}}
-	if !reflect.DeepEqual(got, want) {
-		t.Errorf("contentLevels = %v, want %v", got, want)
 	}
 }
 

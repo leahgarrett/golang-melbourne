@@ -1,46 +1,39 @@
 package site
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/leahgarrett/golang-melbourne/internal/polls"
 )
 
 type pollsBody struct {
-	Work           YearSteps
-	WorkLine       string // the headline sentence
-	WorkYears      string // "2016, 2017, 2018, 2023 and 2025"
-	Companies      []CompanyYear
-	Topics         []Bar
-	Activities     []Bar
-	TopicsFrom     string // which poll the topics come from
-	ActivitiesFrom string // which poll the activities come from
-	Levels         []LevelRow
-	Words          []WordsQuestion
-	WordsFrom      string
+	Work, Levels, Experience *YearSteps // questions asked in several polls
+	Companies                []CompanyYear
+	Topics                   []Bar
+	Activities               []Bar
+	TopicsFrom               string // which poll the topics come from
+	ActivitiesFrom           string // which poll the activities come from
+	Words                    []WordsQuestion
+	WordsFrom                string
 }
 
 func pollsPage(d *Data) pollsBody {
 	var b pollsBody
-	pts := goAtWork(d.Polls)
-	if len(pts) > 0 {
-		first, last := pts[0], pts[len(pts)-1]
-		b.WorkLine = fmt.Sprintf("In %d, %d%% of us used Go at work. By %d, it was %d%%.", first.Year, first.Percent, last.Year, last.Percent)
-		b.Work, _ = yearSteps(d.Polls, "go-at-work")
-		years := make([]string, len(pts))
-		for i, p := range pts {
-			years[i] = fmt.Sprint(p.Year)
+	steps := func(id string, order []string, highlight, headline string) *YearSteps {
+		if s, ok := yearSteps(d.Polls, id, order, highlight, headline); ok {
+			return &s
 		}
-		b.WorkYears = joinAnd(years)
+		return nil
 	}
+	b.Work = steps("go-at-work", nil, "Yes, currently", "In %d, %d%% of us used Go at work. By %d, it was %d%%.")
+	b.Levels = steps("content-level", levelOrder, "Introductory", "In %d, %d%% of us wanted introductory talks. By %d, it was %d%%.")
+	b.Experience = steps("experience", []string{"Beginner", "Intermediate", "Advanced"}, "Beginner", "In %d, %d%% of us called ourselves Go beginners. In %d, it was %d%%.")
 	b.Companies = newCompanies(d.Polls)
 	var from polls.Result
 	b.Topics, from = latestBars(d.Polls, "topics")
 	b.TopicsFrom = from.Title
 	b.Activities, from = latestBars(d.Polls, "activities")
 	b.ActivitiesFrom = from.Title
-	b.Levels = contentLevels(d.Polls)
 	if r, qs, ok := wordsPoll(d.Polls); ok {
 		b.Words, b.WordsFrom = qs, r.Title
 	}
@@ -53,18 +46,4 @@ func joinAnd(s []string) string {
 		return strings.Join(s, "")
 	}
 	return strings.Join(s[:len(s)-1], ", ") + " and " + s[len(s)-1]
-}
-
-// levelClass gives each content-level answer its colour, light to dark from
-// introductory to advanced, with "Something else" in grey.
-func levelClass(answer string) string {
-	switch answer {
-	case "Introductory":
-		return "level-intro"
-	case "A mix":
-		return "level-mix"
-	case "Advanced":
-		return "level-advanced"
-	}
-	return "level-other"
 }
