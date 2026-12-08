@@ -1,0 +1,30 @@
+{{define "main"}}
+<section class="next measure">
+  <p class="intro">Melbourne's Go meetup. Talks, news and pizza, monthly in the CBD and sometimes online. All levels welcome.</p>
+  {{with .Next}}
+  <h1>{{.Title}}</h1>
+  <p class="when"><span>{{longDate .Start}}, {{clock .Start}}{{with venue .Venue .Online}}, {{.}}{{end}}</span></p>
+  <p><a class="button" href="{{.URL}}">RSVP on Meetup</a></p>
+  {{else}}
+  <h1>The next meetup hasn't been announced yet.</h1>
+  <p><a class="button" href="https://www.meetup.com/golang-mel/">Join the Meetup group</a> to hear about it first.</p>
+  {{end}}
+</section>
+
+<section class="history" aria-labelledby="history">
+  <h2 id="history" class="measure">{{if .Count}}{{.Count}} meetups since {{.Since}}{{else}}Our meetups{{end}}</h2>
+  <div class="ribbon-scroll">{{.Ribbon}}</div>
+  <p class="measure caption">Each bar is one meetup, placed by date. The taller the bar, the more people RSVPed. Hollow bars were online{{if .Next}}, and the yellow one is next{{end}}. <a href="meetups.html">See every meetup</a></p>
+</section>
+
+<section class="involved measure" aria-labelledby="involved">
+  <h2 id="involved">Get involved</h2>
+  <ul>
+    <li><a href="{{issueForm "talk-proposal"}}">Propose a talk</a>. First-timers are welcome, and a five-minute lightning talk counts.</li>
+    <li><a href="{{issueForm "topic-request"}}">Ask for a topic</a>, or vote for <a href="{{repo}}/issues?q=is%3Aopen+label%3Atopic-request">topics others have asked for</a>.</li>
+    <li><a href="{{issueForm "host-offer"}}">Offer a venue or food</a> for a night.</li>
+    <li><a href="https://invite.slack.golangbridge.org/">Chat in #melbourne</a> on the Gophers Slack.</li>
+    <li><a href="{{repo}}/blob/main/CONTRIBUTING.md">Improve this site</a>. It's built in Go, and adding your talk's slides is a good first pull request.</li>
+  </ul>
+</section>
+{{end}}

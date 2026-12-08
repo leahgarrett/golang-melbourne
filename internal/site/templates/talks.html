@@ -1,0 +1,11 @@
+{{define "main"}}
+<article class="prose measure">
+{{.HTML}}
+</article>
+{{if gt (len .Years) 1}}
+<nav class="measure years" aria-label="Talks by year">
+  <h2>Other years</h2>
+  <ul>{{range .Years}}{{if ne .Year $.Year}}<li><a href="{{talksFile .Year}}">{{.Year}}</a></li>{{end}}{{end}}</ul>
+</nav>
+{{end}}
+{{end}}

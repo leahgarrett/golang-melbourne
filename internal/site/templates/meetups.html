@@ -1,0 +1,17 @@
+{{define "main"}}
+<h1 class="measure">Every meetup since 2013</h1>
+<div class="ribbon-scroll">{{.Ribbon}}</div>
+{{range .Years}}
+<section class="year measure" aria-labelledby="y{{.Year}}">
+  <h2 id="y{{.Year}}">{{.Year}}</h2>
+  <p class="caption">{{plural (len .Events) "meetup" "meetups"}}{{if .HasTalks}}. <a href="{{talksFile .Year}}">Talks and slides from {{.Year}}</a>{{end}}</p>
+  <table class="meetup-list">
+    <thead><tr><th scope="col">Date</th><th scope="col">Meetup</th><th scope="col">Venue</th><th scope="col" class="num">RSVPs</th></tr></thead>
+    <tbody>
+    {{range .Events}}<tr><td class="date">{{shortDate .Start}}</td><td><a href="{{.URL}}">{{.Title}}</a></td><td>{{venue .Venue .Online}}</td><td class="num">{{.RSVPs}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}
+{{end}}

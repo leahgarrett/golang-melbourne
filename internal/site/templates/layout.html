@@ -1,0 +1,33 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{with .Title}}{{.}}: {{end}}Golang Melbourne</title>
+<meta name="description" content="Melbourne's Go meetup, running since April 2013. Talks, news and pizza, monthly in the CBD.">
+<link rel="preload" href="fonts/Go-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="wordmark" href="index.html">Golang Melbourne</a>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="meetups.html"{{if eq .Nav "meetups"}} aria-current="page"{{end}}>Meetups</a></li>
+      {{with .TalksHref}}<li><a href="{{.}}"{{if eq $.Nav "talks"}} aria-current="page"{{end}}>Talks</a></li>{{end}}
+      <li><a href="polls.html"{{if eq .Nav "polls"}} aria-current="page"{{end}}>Polls</a></li>
+      <li><a href="{{repo}}">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+{{template "main" .Body}}
+</main>
+<footer class="site">
+  <p>This site is built in Go from the <a href="{{repo}}">golang-melbourne repo</a>. Spotted a mistake? <a href="{{repo}}/issues">Open an issue</a> or send a pull request.</p>
+  <p>Meetup details update weekly. Go fonts by Bigelow &amp; Holmes.</p>
+</footer>
+</body>
+</html>
+{{end}}

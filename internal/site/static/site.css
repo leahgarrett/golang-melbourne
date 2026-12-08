@@ -1,0 +1,167 @@
+/* Golang Melbourne. Colours and fonts from the Go brand: go.dev/brand */
+
+@font-face {
+  font-family: "Go";
+  src: url("fonts/Go-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Go";
+  src: url("fonts/Go-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --slate: #555759;       /* secondary text */
+  --gopher-blue: #00add8; /* data marks */
+  --link-blue: #007d9c;   /* links and lines: 4.8:1 on white */
+  --light-blue: #5dc9e2;
+  --yellow: #fddd00;      /* the next meetup, nothing else */
+  --faint: #e3e4e5;       /* grid lines, "something else" */
+  --gutter: clamp(1.25rem, 7vw, 6rem);
+  --measure: 38rem;
+  font-family: "Go", system-ui, sans-serif;
+  font-size: 112.5%; /* 18px */
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img, svg { display: block; }
+
+a { color: var(--link-blue); text-underline-offset: 0.15em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--link-blue); outline-offset: 2px; }
+
+h1, h2, h3 { font-weight: 700; line-height: 1.15; margin: 0 0 0.5em; }
+h1 { font-size: 2.667rem; letter-spacing: -0.01em; max-width: 24ch; }
+h2 { font-size: 1.333rem; }
+h3 { font-size: 1rem; margin-top: 1.75em; }
+p, ul, ol, dl, table { margin: 0 0 1em; }
+
+.measure { max-width: var(--measure); }
+main > *, header.site, footer.site { margin-inline: var(--gutter); }
+main { padding-block: 2rem 4rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Header and footer */
+header.site {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+}
+.wordmark { font-weight: 700; font-size: 1.167rem; color: var(--ink); text-decoration: none; }
+header.site ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+header.site nav a { color: var(--ink); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+footer.site { padding-block: 2rem 3rem; color: var(--slate); font-size: 0.889rem; }
+footer.site p { margin: 0 0 0.25em; }
+
+/* Home: the next meetup */
+.intro { color: var(--slate); }
+.next { padding-block: 2rem 3rem; }
+.when { font-size: 1.167rem; }
+.when span {
+  /* a highlighter stroke behind the date */
+  background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.button {
+  display: inline-block; padding: 0.6em 1.1em; border-radius: 4px;
+  background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700;
+}
+.button:hover { background: var(--link-blue); color: var(--paper); }
+
+/* The ribbon: every meetup on one timeline */
+/* The ribbon runs the full width of the window; text around it keeps the gutter. */
+main > .history, main > .ribbon-scroll { margin-inline: 0; }
+.history { padding-block: 1rem 2rem; }
+.history > .measure { margin-inline: var(--gutter); }
+.ribbon-scroll { padding-inline: var(--gutter); overflow-x: auto; }
+.ribbon { width: 100%; min-width: 46rem; height: auto; }
+.ribbon .bar { fill: var(--gopher-blue); }
+.ribbon .bar.online { fill: var(--paper); stroke: var(--gopher-blue); stroke-width: 1; }
+.ribbon .bar.next { fill: var(--yellow); stroke: var(--ink); stroke-width: 1; }
+.ribbon a:hover .bar { fill: var(--ink); stroke: var(--ink); }
+.ribbon .base, .ribbon .tick { stroke: var(--slate); stroke-width: 1; }
+.ribbon .year { fill: var(--slate); font-size: 12px; }
+.caption { color: var(--slate); font-size: 0.889rem; margin-top: 0.75rem; }
+
+.involved { padding-block: 2rem; }
+.involved li { margin-bottom: 0.5em; }
+
+/* Meetups archive */
+.year { margin-top: 3rem; }
+.year h2 { font-size: 2rem; margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.889rem; }
+th { text-align: left; font-weight: 700; padding: 0.4em 0.75em 0.4em 0; border-bottom: 2px solid var(--ink); }
+td { padding: 0.45em 0.75em 0.45em 0; border-bottom: 1px solid var(--faint); vertical-align: top; }
+.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.date { white-space: nowrap; }
+
+/* Talks */
+.prose h1 { margin-bottom: 1rem; }
+.prose h2 { margin-top: 2em; }
+.years ul { display: flex; gap: 1rem; list-style: none; padding: 0; }
+
+/* Polls */
+.polls-intro { padding-bottom: 2rem; }
+.fact { padding-block: 3rem 4rem; }
+.fact h2 { font-size: 2rem; max-width: 22ch; }
+.chart { max-width: 44rem; }
+/* "Are you using Go at work?", stepped through the years */
+.stepper { margin: 1.5rem 0 0; }
+.stepper-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.stepper-year { font-size: 2.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.steps li { margin-bottom: 1.1rem; }
+.lane { display: block; position: relative; height: 1.25rem; margin-right: 3.5rem; margin-top: 0.25rem; }
+.steps .fill { position: absolute; inset-block: 0.25rem; left: 0; height: auto; background: #868b8f; } /* 3.4:1 on white */
+.steps .highlight .fill { background: var(--link-blue); } /* 4.8:1; Gopher Blue is too faint for the bar that matters */
+.steps .highlight .label { font-weight: 700; }
+.steps .value { position: absolute; top: 0; left: 100%; width: 3.5rem; text-align: right; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
+.steps .fill { transition: width 0.7s cubic-bezier(.2,.7,.2,1); }
+.jump .fill { transition: none; }
+.stepper-controls[hidden] { display: none; } /* shown by the script */
+.stepper-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
+.stepper-controls button { font: inherit; padding: 0.35rem 0.7rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; }
+@media (min-width: 40rem) { .stepper-controls .gap { margin-left: 1.25rem; } }
+.stepper-controls [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.stepper-controls .play { margin-left: auto; border-color: var(--link-blue); color: var(--link-blue); }
+.stepper-controls button:hover { border-color: var(--link-blue); }
+
+.companies div { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding-block: 0.35rem; }
+.companies dt { color: var(--slate); }
+.companies dd { margin: 0; font-size: 1.333rem; font-weight: 700; line-height: 1.3; }
+
+.bars { list-style: none; padding: 0; }
+.bars li { margin-bottom: 0.9rem; }
+.bars .label { display: block; }
+.track { display: flex; align-items: center; gap: 0.5rem; }
+.fill { height: 0.75rem; background: var(--gopher-blue); border-radius: 0 4px 4px 0; min-width: 2px; }
+.value { font-weight: 700; font-size: 0.889rem; }
+
+
+.words div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 0.2rem; }
+.words dt { font-weight: 700; }
+.words dd { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+@media (max-width: 40rem) {
+  h1 { font-size: 2rem; }
+  .fact h2 { font-size: 1.5rem; }
+  .meetup-list td:nth-child(3), .meetup-list th:nth-child(3) { display: none; } /* venue */
+}
