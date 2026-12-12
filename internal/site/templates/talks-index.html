@@ -1,0 +1,23 @@
+{{define "main"}}
+<h1 class="measure">Talks since {{.Since}}</h1>
+{{with .Topics}}{{if .Topics}}
+<section class="topics measure" aria-labelledby="topics">
+  <h2 id="topics">What we talk about</h2>
+  {{with .Headline}}<p class="when-headline">{{.}}</p>{{end}}
+  <p class="caption">Share of each period’s talks on a topic, grouped by talk title. A talk can be on more than one topic; {{.Unmatched}} of {{.Total}} fit none.</p>
+  <div class="table-scroll">
+  <table class="topic-table">
+    <thead><tr><th scope="col">Topic</th>{{range .Eras}}<th scope="col" class="num">{{.Label}}<span class="era-n">{{.Talks}} talks</span></th>{{end}}</tr></thead>
+    <tbody>
+    {{range .Topics}}<tr><th scope="row">{{.Name}}</th>{{range .Shares}}<td class="num"><span class="share" style="--w: {{.Width}}%">{{.Text}}</span></td>{{end}}</tr>
+    {{end}}
+    </tbody>
+  </table>
+  </div>
+</section>
+{{end}}{{end}}
+<nav class="measure talk-years" aria-labelledby="by-year">
+  <h2 id="by-year">Talks by year</h2>
+  <ul>{{range .Years}}<li><a href="{{talksFile .Year}}">{{.Year}}</a> <span>{{plural .Count "talk" "talks"}}</span></li>{{end}}</ul>
+</nav>
+{{end}}

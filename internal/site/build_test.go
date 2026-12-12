@@ -56,3 +56,55 @@ func TestBuildWithNoData(t *testing.T) {
 		t.Errorf("empty home page is wrong:\n%s", home)
 	}
 }
+
+func TestMeetupsPageShowsWhenWeMeet(t *testing.T) {
+	var d Data
+	for _, day := range []string{"2026-02-05", "2026-03-05", "2026-04-02"} {
+		d.Events.Past = append(d.Events.Past, evening(day, "18:00", 40, "Atlassian"))
+	}
+	out := t.TempDir()
+	if err := Build(&d, out, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	page, err := os.ReadFile(filepath.Join(out, "meetups.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`<h2 id="when">When we meet</h2>`,
+		`<caption>Day of the week</caption>`,
+		`<th scope="row">Thursday</th><td class="num">3</td><td class="num">40</td>`,
+		`<summary>More: start time, month and venue</summary>`,
+		`<caption>Venue</caption>`,
+	} {
+		if !strings.Contains(string(page), want) {
+			t.Errorf("meetups.html is missing %q", want)
+		}
+	}
+}
+
+func TestTalksIndexPage(t *testing.T) {
+	d := Data{Talks: []TalkYear{
+		{Year: 2026, Markdown: []byte("# 2026 talks\n\n- **Building a coding agent** by A\n- **Testing with fuzz** by B\n")},
+		{Year: 2024, Markdown: []byte("# 2024 talks\n\n- **Intro to Testing** by C\n")},
+	}}
+	out := t.TempDir()
+	if err := Build(&d, out, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	page, err := os.ReadFile(filepath.Join(out, "talks.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`<h1 class="measure">Talks since 2024</h1>`,
+		`AI and LLMs: 50% of talks in 2025–2026, up from 0% in 2021–2024.`,
+		`<th scope="row">Testing</th>`,
+		`<a href="talks-2026.html">2026</a> <span>2 talks</span>`,
+		`<a href="talks.html" aria-current="page">Talks</a>`,
+	} {
+		if !strings.Contains(string(page), want) {
+			t.Errorf("talks.html is missing %q", want)
+		}
+	}
+}

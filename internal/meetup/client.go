@@ -38,7 +38,9 @@ const eventsQuery = `query($group: String!, $after: String) {
   groupByUrlname(urlname: $group) {
     events(status: %s, first: 50, after: $after) {
       pageInfo { hasNextPage endCursor }
-      edges { node { id title description dateTime eventUrl eventType venue { name address city } } }
+      edges { node { id title description dateTime endTime eventUrl eventType maxTickets
+        venue { name address city lat lon }
+        photoAlbum { photoCount } comments { totalCount } eventHosts { name } } }
     }
   }
 }`
@@ -48,13 +50,20 @@ type gqlNode struct {
 	Title       string
 	Description string
 	DateTime    string
+	EndTime     string
 	EventURL    string
 	EventType   string
+	MaxTickets  int
 	Venue       *struct {
 		Name    string
 		Address string
 		City    string
+		Lat     float64
+		Lon     float64
 	}
+	EventHosts []struct{ Name string }
+	PhotoAlbum *struct{ PhotoCount int }
+	Comments   *struct{ TotalCount int }
 }
 
 type gqlResponse struct {
@@ -136,7 +145,7 @@ func (n gqlNode) toEvent() (Event, error) {
 	if err != nil {
 		return Event{}, fmt.Errorf("event %s: %w", n.ID, err)
 	}
-	return Event{
+	e := Event{
 		ID:          n.ID,
 		Title:       n.Title,
 		Start:       start,
@@ -144,7 +153,29 @@ func (n gqlNode) toEvent() (Event, error) {
 		Online:      n.EventType == "ONLINE",
 		URL:         n.EventURL,
 		Description: RedactEmails(n.Description),
-	}, nil
+		RSVPLimit:   n.MaxTickets,
+	}
+	if n.EndTime != "" {
+		if e.End, err = time.Parse(time.RFC3339, n.EndTime); err != nil {
+			return Event{}, fmt.Errorf("event %s end: %w", n.ID, err)
+		}
+	}
+	// Meetup gives online events a placeholder venue called "Online event".
+	if v := n.Venue; v != nil && !e.Online && v.Name != "" && v.Name != "Online event" {
+		e.Place = &Place{Name: v.Name, City: v.City, Lat: v.Lat, Lon: v.Lon}
+	}
+	for _, h := range n.EventHosts {
+		if h.Name != "" {
+			e.Hosts = append(e.Hosts, h.Name)
+		}
+	}
+	if n.PhotoAlbum != nil {
+		e.Photos = n.PhotoAlbum.PhotoCount
+	}
+	if n.Comments != nil {
+		e.Comments = n.Comments.TotalCount
+	}
+	return e, nil
 }
 
 // venue formats as "Name, Address · City", skipping empty parts.
@@ -167,6 +198,43 @@ func (n gqlNode) venue() string {
 	default:
 		return place + " · " + n.Venue.City
 	}
+}
+
+const membersQuery = `query($group: String!) { groupByUrlname(urlname: $group) { stats { memberCounts { all } } } }`
+
+// MemberCount returns how many members the group has now.
+func (c *Client) MemberCount(ctx context.Context, group string) (int, error) {
+	payload, err := json.Marshal(map[string]any{"query": membersQuery, "variables": map[string]any{"group": group}})
+	if err != nil {
+		return 0, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.Endpoint, bytes.NewReader(payload))
+	if err != nil {
+		return 0, err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	body, err := c.do(req)
+	if err != nil {
+		return 0, err
+	}
+	var resp struct {
+		Data struct {
+			Group *struct {
+				Stats struct{ MemberCounts struct{ All int } }
+			} `json:"groupByUrlname"`
+		}
+		Errors []struct{ Message string }
+	}
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return 0, fmt.Errorf("meetup api: %w", err)
+	}
+	if len(resp.Errors) > 0 {
+		return 0, fmt.Errorf("meetup api: %s", resp.Errors[0].Message)
+	}
+	if resp.Data.Group == nil {
+		return 0, fmt.Errorf("meetup api: group %q not found", group)
+	}
+	return resp.Data.Group.Stats.MemberCounts.All, nil
 }
 
 // do sends req and returns the body, or an error for any status but 200.

@@ -41,6 +41,12 @@ var funcs = template.FuncMap{
 	"repo":      func() string { return RepoURL },
 	"issueForm": func(name string) string { return RepoURL + "/issues/new?template=" + name + ".yml" },
 	"methodURL": func() string { return MethodURL },
+	"whenArgs": func(b Breakdown, recent string) any {
+		return struct {
+			B      Breakdown
+			Recent string
+		}{b, recent}
+	},
 	"plural": func(n int, one, many string) string {
 		if n == 1 {
 			return fmt.Sprintf("%d %s", n, one)
@@ -75,7 +81,7 @@ func Build(d *Data, out string, now time.Time) error {
 
 	talksHref := ""
 	if len(d.Talks) > 0 {
-		talksHref = talksFile(d.Talks[0].Year)
+		talksHref = "talks.html"
 	}
 	write := func(file, tmpl, title, nav string, body any) error {
 		return render(filepath.Join(out, file), tmpl, page{Title: title, Nav: nav, TalksHref: talksHref, Body: body})
@@ -94,6 +100,11 @@ func Build(d *Data, out string, now time.Time) error {
 		}
 		body := talksPage{Year: ty.Year, HTML: html, Years: d.Talks}
 		if err := write(talksFile(ty.Year), "talks.html", fmt.Sprintf("Talks in %d", ty.Year), "talks", body); err != nil {
+			return err
+		}
+	}
+	if len(d.Talks) > 0 {
+		if err := write("talks.html", "talks-index.html", "Talks", "talks", talksIndexPage(d)); err != nil {
 			return err
 		}
 	}
@@ -142,6 +153,7 @@ type yearOfMeetups struct {
 
 type meetupsBody struct {
 	Ribbon template.HTML
+	When   WhenWeMeet
 	Years  []yearOfMeetups
 }
 
@@ -154,7 +166,7 @@ func meetupsPage(d *Data) meetupsBody {
 	if len(d.Events.Upcoming) > 0 {
 		next = &d.Events.Upcoming[0]
 	}
-	body := meetupsBody{Ribbon: Ribbon(d.Events.Past, next)}
+	body := meetupsBody{Ribbon: Ribbon(d.Events.Past, next), When: whenWeMeet(d.Events.Past)}
 	for _, e := range d.Events.Past { // newest first, so years come out newest first
 		y := e.Start.Year()
 		if n := len(body.Years); n == 0 || body.Years[n-1].Year != y {
@@ -170,4 +182,21 @@ type talksPage struct {
 	Year  int
 	HTML  template.HTML
 	Years []TalkYear
+}
+
+type talksIndex struct {
+	Since  int
+	Topics TopicTable
+	Years  []talkCount
+}
+
+type talkCount struct{ Year, Count int }
+
+func talksIndexPage(d *Data) talksIndex {
+	body := talksIndex{Topics: topicTable(d.Talks)}
+	for _, ty := range d.Talks { // newest first
+		body.Years = append(body.Years, talkCount{Year: ty.Year, Count: len(talkTitles(ty.Markdown))})
+		body.Since = ty.Year
+	}
+	return body
 }

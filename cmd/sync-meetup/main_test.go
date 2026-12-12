@@ -26,6 +26,10 @@ func fakeMeetup(t *testing.T, pastIDs []string, upcomingID string) (*httptest.Se
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/gql" {
 			body, _ := io.ReadAll(r.Body)
+			if strings.Contains(string(body), "memberCounts") {
+				fmt.Fprint(w, `{"data":{"groupByUrlname":{"stats":{"memberCounts":{"all":2300}}}}}`)
+				return
+			}
 			var edges []string
 			if strings.Contains(string(body), "status: PAST") {
 				for i, id := range pastIDs {
@@ -142,5 +146,33 @@ func TestRunLeavesFileAloneWhenAPageFails(t *testing.T) {
 	}
 	if string(before) != string(after) {
 		t.Errorf("file changed:\n%s\n%s", before, after)
+	}
+}
+
+func TestRunRecordsMembersOncePerDay(t *testing.T) {
+	srv, _ := fakeMeetup(t, []string{"1"}, "")
+	path := filepath.Join(t.TempDir(), "events.json")
+	if err := meetup.Save(path, meetup.File{
+		Past:    []meetup.Event{{ID: "1", RSVPs: 41}},
+		Members: []meetup.MemberCount{{Date: "2026-12-05", Count: 2278}, {Date: "2026-12-12", Count: 2290}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	c := meetup.NewClient()
+	c.Endpoint = srv.URL + "/gql"
+
+	for _, day := range []string{"2026-12-12", "2026-12-19"} {
+		today = func() string { return day }
+		if err := run(context.Background(), c, "golang-mel", path, 0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f, err := meetup.Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []meetup.MemberCount{{Date: "2026-12-05", Count: 2278}, {Date: "2026-12-12", Count: 2300}, {Date: "2026-12-19", Count: 2300}}
+	if fmt.Sprint(f.Members) != fmt.Sprint(want) {
+		t.Errorf("members = %v, want %v (same day replaced, new day added)", f.Members, want)
 	}
 }

@@ -157,11 +157,32 @@ td { padding: 0.45em 0.75em 0.45em 0; border-bottom: 1px solid var(--faint); ver
 .words dt { font-weight: 700; }
 .words dd { margin: 0; }
 
+.when { margin-block: 2.5rem; }
+.when-headline { font-size: 1.333rem; font-weight: 700; line-height: 1.3; }
+.when-grid { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.when-table caption { text-align: left; font-weight: 700; padding-bottom: 0.4rem; }
+.when-table tbody th { font-weight: 400; border-bottom: 1px solid var(--faint); }
+.when-table .few { color: var(--slate); }
+.when-more { margin-top: 2rem; }
+.table-scroll { overflow-x: auto; }
+.talk-years { margin-top: 2.5rem; }
+.talk-years ul { list-style: none; padding: 0; columns: 3 10rem; }
+.talk-years li { padding-block: 0.2rem; }
+.talk-years span { color: var(--slate); margin-left: 0.5rem; }
+.topic-table thead th { vertical-align: bottom; }
+.era-n { display: block; font-weight: 400; color: var(--slate); font-size: 0.8rem; }
+.topic-table tbody th { font-weight: 400; border-bottom: 1px solid var(--faint); }
+.topic-table td { width: 18%; }
+.share { display: block; padding: 0.1em 0.3em; background: linear-gradient(to right, color-mix(in srgb, var(--gopher-blue) 35%, transparent) var(--w), transparent var(--w)); }
+.when-more summary { cursor: pointer; color: var(--link-blue); font-weight: 700; }
+.when-table .few::after { content: "*"; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
 @media (max-width: 40rem) {
   h1 { font-size: 2rem; }
   .fact h2 { font-size: 1.5rem; }
+  .when-table th, .when-table td { padding-right: 0.5em; }
   .meetup-list td:nth-child(3), .meetup-list th:nth-child(3) { display: none; } /* venue */
 }
