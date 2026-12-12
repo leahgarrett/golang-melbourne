@@ -1,6 +1,23 @@
 {{define "main"}}
 <h1 class="measure">Every meetup since 2013</h1>
 <div class="ribbon-scroll">{{.Ribbon}}</div>
+{{with .When}}{{if .Breakdowns}}
+<section class="when measure" aria-labelledby="when">
+  <h2 id="when">When we meet</h2>
+  {{with .Headline}}<p class="when-headline">{{.}}</p>{{end}}
+  <p class="caption">{{.Count}} evening meetups with RSVPs, leaving out hackathons. Meetup doesn’t record who came, so RSVPs stand in for turnout. The group moved from Tuesdays to Thursdays, so compare within {{.Recent}} as well as across all years. Numbers marked * come from fewer than 3 meetups.</p>
+  <div class="when-grid">
+  {{$recent := .Recent}}
+  {{range $i, $b := .Breakdowns}}{{if lt $i 2}}{{template "when-table" (whenArgs $b $recent)}}{{end}}{{end}}
+  </div>
+  <details class="when-more">
+    <summary>More: start time, month and venue</summary>
+    <div class="when-grid">
+    {{range $i, $b := .Breakdowns}}{{if ge $i 2}}{{template "when-table" (whenArgs $b $recent)}}{{end}}{{end}}
+    </div>
+  </details>
+</section>
+{{end}}{{end}}
 {{range .Years}}
 <section class="year measure" aria-labelledby="y{{.Year}}">
   <h2 id="y{{.Year}}">{{.Year}}</h2>
@@ -14,4 +31,20 @@
   </table>
 </section>
 {{end}}
+{{end}}
+
+{{define "when-table"}}
+  <div class="table-scroll">
+  <table class="when-table">
+    <caption>{{.B.Title}}</caption>
+    <thead>
+      <tr><td></td><th scope="colgroup" colspan="2" class="num">All years</th><th scope="colgroup" colspan="2" class="num">{{.Recent}}</th></tr>
+      <tr><th scope="col"><span class="visually-hidden">{{.B.Title}}</span></th><th scope="col" class="num">Meetups</th><th scope="col" class="num">Median RSVPs</th><th scope="col" class="num">Meetups</th><th scope="col" class="num">Median RSVPs</th></tr>
+    </thead>
+    <tbody>
+    {{range .B.Rows}}<tr><th scope="row">{{.Label}}</th><td class="num">{{.All.N}}</td><td class="num{{if .All.Few}} few{{end}}">{{.All.MedianText}}</td><td class="num">{{if .Recent.N}}{{.Recent.N}}{{else}}–{{end}}</td><td class="num{{if .Recent.Few}} few{{end}}">{{.Recent.MedianText}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  </div>
 {{end}}

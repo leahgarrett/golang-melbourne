@@ -41,6 +41,12 @@ var funcs = template.FuncMap{
 	"repo":      func() string { return RepoURL },
 	"issueForm": func(name string) string { return RepoURL + "/issues/new?template=" + name + ".yml" },
 	"methodURL": func() string { return MethodURL },
+	"whenArgs": func(b Breakdown, recent string) any {
+		return struct {
+			B      Breakdown
+			Recent string
+		}{b, recent}
+	},
 	"plural": func(n int, one, many string) string {
 		if n == 1 {
 			return fmt.Sprintf("%d %s", n, one)
@@ -142,6 +148,7 @@ type yearOfMeetups struct {
 
 type meetupsBody struct {
 	Ribbon template.HTML
+	When   WhenWeMeet
 	Years  []yearOfMeetups
 }
 
@@ -154,7 +161,7 @@ func meetupsPage(d *Data) meetupsBody {
 	if len(d.Events.Upcoming) > 0 {
 		next = &d.Events.Upcoming[0]
 	}
-	body := meetupsBody{Ribbon: Ribbon(d.Events.Past, next)}
+	body := meetupsBody{Ribbon: Ribbon(d.Events.Past, next), When: whenWeMeet(d.Events.Past)}
 	for _, e := range d.Events.Past { // newest first, so years come out newest first
 		y := e.Start.Year()
 		if n := len(body.Years); n == 0 || body.Years[n-1].Year != y {

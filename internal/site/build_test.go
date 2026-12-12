@@ -56,3 +56,29 @@ func TestBuildWithNoData(t *testing.T) {
 		t.Errorf("empty home page is wrong:\n%s", home)
 	}
 }
+
+func TestMeetupsPageShowsWhenWeMeet(t *testing.T) {
+	var d Data
+	for _, day := range []string{"2026-02-05", "2026-03-05", "2026-04-02"} {
+		d.Events.Past = append(d.Events.Past, evening(day, "18:00", 40, "Atlassian"))
+	}
+	out := t.TempDir()
+	if err := Build(&d, out, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	page, err := os.ReadFile(filepath.Join(out, "meetups.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`<h2 id="when">When we meet</h2>`,
+		`<caption>Day of the week</caption>`,
+		`<th scope="row">Thursday</th><td class="num">3</td><td class="num">40</td>`,
+		`<summary>More: start time, month and venue</summary>`,
+		`<caption>Venue</caption>`,
+	} {
+		if !strings.Contains(string(page), want) {
+			t.Errorf("meetups.html is missing %q", want)
+		}
+	}
+}
