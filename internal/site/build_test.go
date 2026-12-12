@@ -82,3 +82,29 @@ func TestMeetupsPageShowsWhenWeMeet(t *testing.T) {
 		}
 	}
 }
+
+func TestTalksIndexPage(t *testing.T) {
+	d := Data{Talks: []TalkYear{
+		{Year: 2026, Markdown: []byte("# 2026 talks\n\n- **Building a coding agent** by A\n- **Testing with fuzz** by B\n")},
+		{Year: 2024, Markdown: []byte("# 2024 talks\n\n- **Intro to Testing** by C\n")},
+	}}
+	out := t.TempDir()
+	if err := Build(&d, out, time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	page, err := os.ReadFile(filepath.Join(out, "talks.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`<h1 class="measure">Talks since 2024</h1>`,
+		`AI and LLMs: 50% of talks in 2025–2026, up from 0% in 2021–2024.`,
+		`<th scope="row">Testing</th>`,
+		`<a href="talks-2026.html">2026</a> <span>2 talks</span>`,
+		`<a href="talks.html" aria-current="page">Talks</a>`,
+	} {
+		if !strings.Contains(string(page), want) {
+			t.Errorf("talks.html is missing %q", want)
+		}
+	}
+}

@@ -81,7 +81,7 @@ func Build(d *Data, out string, now time.Time) error {
 
 	talksHref := ""
 	if len(d.Talks) > 0 {
-		talksHref = talksFile(d.Talks[0].Year)
+		talksHref = "talks.html"
 	}
 	write := func(file, tmpl, title, nav string, body any) error {
 		return render(filepath.Join(out, file), tmpl, page{Title: title, Nav: nav, TalksHref: talksHref, Body: body})
@@ -100,6 +100,11 @@ func Build(d *Data, out string, now time.Time) error {
 		}
 		body := talksPage{Year: ty.Year, HTML: html, Years: d.Talks}
 		if err := write(talksFile(ty.Year), "talks.html", fmt.Sprintf("Talks in %d", ty.Year), "talks", body); err != nil {
+			return err
+		}
+	}
+	if len(d.Talks) > 0 {
+		if err := write("talks.html", "talks-index.html", "Talks", "talks", talksIndexPage(d)); err != nil {
 			return err
 		}
 	}
@@ -177,4 +182,21 @@ type talksPage struct {
 	Year  int
 	HTML  template.HTML
 	Years []TalkYear
+}
+
+type talksIndex struct {
+	Since  int
+	Topics TopicTable
+	Years  []talkCount
+}
+
+type talkCount struct{ Year, Count int }
+
+func talksIndexPage(d *Data) talksIndex {
+	body := talksIndex{Topics: topicTable(d.Talks)}
+	for _, ty := range d.Talks { // newest first
+		body.Years = append(body.Years, talkCount{Year: ty.Year, Count: len(talkTitles(ty.Markdown))})
+		body.Since = ty.Year
+	}
+	return body
 }
