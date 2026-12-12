@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"slices"
 	"time"
 
 	"github.com/leahgarrett/golang-melbourne/internal/meetup"
@@ -66,7 +67,29 @@ func run(ctx context.Context, c *meetup.Client, group, path string, delay time.D
 		}
 	}
 
-	return meetup.Save(path, meetup.File{Group: group, Past: past, Upcoming: upcoming})
+	members, err := c.MemberCount(ctx, group)
+	if err != nil {
+		return err
+	}
+
+	return meetup.Save(path, meetup.File{
+		Group:    group,
+		Members:  recordMembers(saved.Members, today(), members),
+		Past:     past,
+		Upcoming: upcoming,
+	})
+}
+
+// today is the date stamped on member counts; tests replace it.
+var today = func() string { return time.Now().Format(time.DateOnly) }
+
+// recordMembers adds today's count, replacing an earlier count from the same day.
+func recordMembers(saved []meetup.MemberCount, day string, n int) []meetup.MemberCount {
+	out := slices.Clone(saved)
+	if len(out) > 0 && out[len(out)-1].Date == day {
+		out = out[:len(out)-1]
+	}
+	return append(out, meetup.MemberCount{Date: day, Count: n})
 }
 
 func fillRSVPs(ctx context.Context, c *meetup.Client, e *meetup.Event, delay time.Duration) error {

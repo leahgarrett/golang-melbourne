@@ -1,5 +1,11 @@
 {
   "group": "golang-mel",
+  "members": [
+    {
+      "date": "2026-12-12",
+      "count": 2278
+    }
+  ],
   "past": [
     {
       "id": "317728484",
@@ -10,7 +16,10 @@
       "url": "https://www.meetup.com/golang-mel/events/317728484/",
       "rsvps": 17,
       "description": "**Title:**\nThere’s a lot on the calendar at this time of year, so this month we’re going virtual. Skip the commute, get comfortable at home, and join us online to help save the world—or at the very least, help a few fellow Gophers untangle their dev workflows.\nOur recent Melbourne Gophers survey showed that while everyone who responded is already on Go 1.27 and using AI in some way, we’re using it very differently—ranging from careful snippet assistance (**62.5%**) to full autonomous \"vibe coding\" (**37.5%**).\nInstead of formal slide decks, we’re running a relaxed, practical **online discussion group** to swap real tips, pitfalls, and setups for getting the most out of vibe coding tools with Go.\n**What we’ll unpack together:**\n\n* **Tooling & agent workflows:** What’s actually working day to day? From structured Claude Code loops (brainstorm → plan → build → review) and multi-model verification (like Claude Code + Codex) to CLI tools like OpenCode and MCP servers for up-to-date Go docs.\n* **The PR review bottleneck:** How do you keep up with higher PR volume without taking humans out of the loop—and losing the codebase context you need when production breaks?\n* **Testing & trust:** Where do you draw the line between AI-assisted tests and fully autonomous test suites? What does \"graduated oversight\" look like for critical vs. everyday services?\n* **Stretching your tokens:** Practical ways to ration prompts, track 5-hour/weekly quotas, and navigate workplace cost caps (or employer AI usage targets).\n\nBeing online makes it easy to do quick, informal screen-shares—so if you have a prompt structure, MCP setup, or custom quota tracker you love (or a cautionary tale), feel free to bring it along. Whether you’re shipping 100% agent-written Go, just starting to experiment, or firmly sceptical, come hang out and compare notes.\n**Schedule (AEDT):**\n\n* **6:15 PM** – Call opens (grab a drink, say hi, test your mic)\n* **6:30 PM** – Welcome, quick Go news & 2026 survey snapshot\n* **6:45 PM** – Facilitated community discussion: Getting the most out of vibe coding tools\n* **7:45 PM(ish)** – Wrap up (no commute home!)",
-      "end": "2026-12-10T20:15:00+11:00"
+      "end": "2026-12-10T20:15:00+11:00",
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "317004227",
@@ -29,6 +38,9 @@
         "lon": 144.96169
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 2
     },
     {
@@ -47,7 +59,10 @@
         "lat": -37.816063,
         "lon": 144.96169
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "316205789",
@@ -65,7 +80,10 @@
         "lat": -37.816063,
         "lon": 144.96169
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "315855884",
@@ -84,6 +102,9 @@
         "lon": 144.96169
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 2,
       "comments": 3
     },
@@ -104,6 +125,9 @@
         "lon": 144.97095
       },
       "rsvp_limit": 65,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 1
     },
     {
@@ -122,7 +146,10 @@
         "lat": -37.816063,
         "lon": 144.96169
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "314395298",
@@ -141,6 +168,9 @@
         "lon": 144.96169
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -160,6 +190,9 @@
         "lon": 144.96169
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 4,
       "comments": 1
     },
@@ -172,7 +205,10 @@
       "url": "https://www.meetup.com/golang-mel/events/313521231/",
       "rsvps": 39,
       "description": "H﻿i Gophers! Join us online this March for an event focused on leveraging AI coding assistants to enhance Golang development. We look forward to connecting with you.\n\n*\n\n**Workshop: building a coding agent in Go**\nCode along as we build a coding agent in Go.\nInspired by Geoff Huntley's post\n[https://ghuntley.com/agent](https://ghuntley.com/agent/), this session explores the core primitives behind modern AI agents, including tool calling, loops, and context handling through hands on coding.\nYou will leave with a working foundation and a clearer understanding of how coding agents actually work under the hood.\nFor this workshop you will need\nGo running locally [https://go.dev/](https://go.dev/)\nAnthropic API Key [https://platform.claude.com/login](https://platform.claude.com/login)\n\n*\n\n**Leveraging AI Coding Assistants for Golang Development**\nExplore how AI coding assistants can enhance your development workflow. We’ll demo real-world examples, showcase popular tools, look at using instructions files, and discuss practical ways to integrate them into your work. Share your experiences, ask questions, and learn how to make the most of these powerful tools in your Golang projects.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, share a project, or idea, please reach out to Katie at [email removed]\n\n*",
-      "end": "2026-03-12T20:00:00+11:00"
+      "end": "2026-03-12T20:00:00+11:00",
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "312983141",
@@ -191,6 +227,10 @@
         "lon": 144.97095
       },
       "rsvp_limit": 40,
+      "hosts": [
+        "Leah Garrett",
+        "Katie Fry"
+      ],
       "comments": 2
     },
     {
@@ -209,6 +249,10 @@
         "lat": -37.816063,
         "lon": 144.96169
       },
+      "hosts": [
+        "Katie Fry",
+        "Leah Garrett"
+      ],
       "comments": 4
     },
     {
@@ -226,7 +270,11 @@
         "city": "Melbourne",
         "lat": -37.817066,
         "lon": 144.95973
-      }
+      },
+      "hosts": [
+        "Katie Fry",
+        "Leah Garrett"
+      ]
     },
     {
       "id": "311163877",
@@ -244,6 +292,10 @@
         "lat": -37.82105,
         "lon": 144.96289
       },
+      "hosts": [
+        "Katie Fry",
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -262,6 +314,10 @@
         "lat": -37.81095,
         "lon": 144.96533
       },
+      "hosts": [
+        "Leah Garrett",
+        "Katie Fry"
+      ],
       "comments": 2
     },
     {
@@ -280,6 +336,10 @@
         "lat": -37.81095,
         "lon": 144.96533
       },
+      "hosts": [
+        "Leah Garrett",
+        "Katie Fry"
+      ],
       "comments": 3
     },
     {
@@ -299,6 +359,9 @@
         "lon": 144.96533
       },
       "rsvp_limit": 57,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 5,
       "comments": 4
     },
@@ -318,7 +381,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "306842313",
@@ -337,6 +403,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -348,7 +417,10 @@
       "url": "https://www.meetup.com/golang-mel/events/306042329/",
       "rsvps": 44,
       "description": "H﻿i Gophers! Join us online this March for an event focused on networking, a Q&A session with Katie Fry, and a discussion about leveraging AI coding assistants to enhance Golang development. We look forward to connecting with you.\n\n*\n\n**Q&A with Katie Fry**\nMeet **Katie Fry**, a seasoned Go recruiter and a key figure in the Australian Go community! 🇦🇺\n\nShe’s been working in **Go recruitment** for years, runs the **Golang Sydney Meetup**, and now helps organize the **Melbourne Meetup (again!)**. On top of that, she plays a major role in putting together **Australian GopherCon**.\n\n💬 Got questions about **speaking at conferences or meetups**? Curious about **Go-related recruitment**? This is your chance to ask Katie!\n\nIntroduction to this session on LinkedIn\n[https://bit.ly/41HbpK1](https://bit.ly/41HbpK1)\n\n*\n\n**Leveraging AI Coding Assistants for Golang Development**\nExplore how AI coding assistants can enhance your development workflow. We’ll demo real-world examples, showcase popular tools, and discuss practical ways to integrate them into your work. Share your experiences, ask questions, and learn how to make the most of these powerful tools in your Golang projects.\n\n*\n\n**Interested in speaking at an upcoming event?**\nWe will aim to have a mix of short (\\~10min) and in-depth (20-30min) talks.\nIf you’re keen to give a talk on a topic, please fill out this short form and we'll get back to you.\n[https://bit.ly/GolangMelbourneSpeakersForm](https://bit.ly/GolangMelbourneSpeakersForm)\n\n*",
-      "end": "2025-03-25T20:00:00+11:00"
+      "end": "2025-03-25T20:00:00+11:00",
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "305042625",
@@ -366,7 +438,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "305042620",
@@ -385,6 +460,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 1,
       "comments": 1
     },
@@ -405,6 +483,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 1,
       "comments": 2
     },
@@ -424,7 +505,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "301991465",
@@ -443,6 +527,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -461,7 +548,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "299861482",
@@ -480,6 +570,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 4
     },
     {
@@ -499,6 +592,9 @@
         "lon": 144.94492
       },
       "rsvp_limit": 85,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 6,
       "comments": 1
     },
@@ -519,6 +615,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -537,7 +636,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "296354263",
@@ -556,6 +658,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 6,
       "comments": 1
     },
@@ -576,6 +681,9 @@
         "lon": 145.0581
       },
       "rsvp_limit": 70,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 8,
       "comments": 1
     },
@@ -596,6 +704,9 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 10
     },
     {
@@ -614,6 +725,9 @@
         "lat": -37.820183,
         "lon": 144.9513
       },
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 4,
       "comments": 6
     },
@@ -633,7 +747,10 @@
         "lat": -37.821934,
         "lon": 144.94551
       },
-      "rsvp_limit": 93
+      "rsvp_limit": 93,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "292204325",
@@ -651,6 +768,9 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 2
     },
     {
@@ -670,6 +790,9 @@
         "lon": 144.96884
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 6
     },
     {
@@ -688,6 +811,9 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 3,
       "comments": 5
     },
@@ -707,7 +833,10 @@
         "lat": -37.81943,
         "lon": 144.95853
       },
-      "rsvp_limit": 80
+      "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett"
+      ]
     },
     {
       "id": "276083291",
@@ -720,6 +849,10 @@
       "description": "Using our gopher friend to be nefarious\nStephen Gream\nThe talk would revolve around using go in building pen testing tools. Including running over hiding payloads in PNG files, scanning remote machines with the net package, using the crypto package, and protobuf/gRPC in the context of a command and control application if there's time.\n\nLOCATION\nWe are still running our Meetups online for now.\n\nSPEAKERS\nInterested in speaking at an upcoming Meetup?\nLet us know\nhttp://bit.ly/GolangMelbourneSpeakersForm",
       "end": "2021-04-06T20:00:00+10:00",
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "comments": 1
     },
     {
@@ -733,6 +866,10 @@
       "description": "Two talks: 'Random philosophy when learning Go' and 'Testing HTTP service in Go'.\n\nWe will be using Zoom Meeting for this event.\n\n-\n\nRandom philosophy when learning Go\nDan Tran\nWe have known some go proverbs and solid design for clean architecture. Its simplicity is the ultimate sophistication. This talk will share my personal observation/philosophy with examples when I use Golang in my work.\n\n-\n\nTesting HTTP service in Go\nAnton Klimenko\nA walkthrough golang tools for testing and showcase them (code examples and run tests).\n\nI will share the techniques and tools I use to test services. It will not surprise you if I say that most of the tests I write are unit tests. Second and biggest (by volume) group of my tests - integration tests.\n\nSpeaking about tests it is impossible not to mention stubbing or mocking. I will highlight some of the test doubles generation tools available in the golang ecosystem.\n\nI’ve created a basic service go-calc in Go, including different types of tests.\n\n-\n\nInterested in speaking at an upcoming event?\nhttp://bit.ly/GolangMelbourneSpeakersForm",
       "end": "2021-02-02T20:00:00+11:00",
       "rsvp_limit": 120,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "comments": 1
     },
     {
@@ -746,6 +883,10 @@
       "description": "A topic a lot of us have opinions on, Clean Code. We will be using Zoom Meeting to make discussion easier, so have your questions and comments ready. :)\n\nClean Code in Golang\nWillem van Ketwich\nI will talk about some of the dos and don'ts of clean coding in go and why it's important for your projects.",
       "end": "2020-12-01T20:00:00+11:00",
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "comments": 2
     },
     {
@@ -758,7 +899,11 @@
       "rsvps": 31,
       "description": "A group discussion about the book \"Software Engineering at Google: Lessons Learned from Programming Over Time\".\n\nWe're going to be talking about items from these 3 chapters and we'd like to encourage you to read one or two of whichever of the below chapters interest you, Find something interesting, fun or worth talking about with all of us.\n\nChapter 11: Testing Overview\nThe why and what of testing, How to keep your churn managable and toilets\n\nChapter 12: Unit Testing\nTalks about maintainability, brittleness and why DAMP tests may be optimal\n\nChapter 15 Deprecation\nWe can't talk about google without talking about @KilledByGoogle. :slightly_smiling_face: though in this chapter we go into Designing, Managing and why we should deprecate things\n\nLinks to the book:\nhttps://www.amazon.com/Software-Engineering-Google-Lessons-Programming/dp/1492082791\n\nhttps://books.google.com.au/books?id=V3TTDwAAQBAJ&pg=PR3&source=gbs_selected_pages&cad=2#v=onepage&q&f=false",
       "end": "2020-09-01T20:00:00+10:00",
-      "rsvp_limit": 60
+      "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ]
     },
     {
       "id": "271638593",
@@ -771,6 +916,10 @@
       "description": "Two presentations; Grayson Hardaway on DIY Gosec and Bill Kennedy on Generics Draft Proposal Review. Bill is interested in getting our feedback and opinions. So be prepared to make your case! :)\n\nAGENDA\n\n6.00pm First presentation: DIY Gosec\n6.30pm Second presentation, Generics Draft Proposal Review, and Discussion\n\n-\n\nPRESENTATION DETAILS\n\nDIY Gosec: Detect complex code patterns using semantic grep\nGrayson Hardaway\n\nWe'll discuss an open source static analysis tool we're developing called Semgrep and look at extending Gosec's checks with it. Semgrep is used to write and run security and correctness queries on source code (for Go, Python, Java, JS, and C) with a simple grep-like interface. The original author, Yoann Padioleau, worked on Semgrep's predecessor, Coccinelle, for Linux kernel refactoring, and later developed Semgrep while at Facebook. He's now full time at r2c where we're continuing its development.\n\nSemgrep is open-source and comes with a registry of OWASP Top 10 security checks. It's ideal for security researchers, product security engineers, and developers who want to find complex code patterns without extensive knowledge of ASTs or advanced program analysis concepts.\nSource code: https://github.com/returntocorp/semgrep\n\n.\n\nGenerics Draft Proposal Review\nBill Kennedy\n@goinggodotnet\n\nWith the release of the new draft proposal for generics, Go. inches closer to having a version of generics in the language. It's important that the community as a whole agrees this new language feature feels like Go and will add value to the language and the applications we build.\n\nIn this talk, Bill Kennedy will review the major aspects of the draft proposal with code samples. He will spend time teaching different aspects of the new syntax and show how generics can help make Go programs more readable when it's reasonable and practical to use generics. After the presentation will ask questions to the group to get feedback and opinions.",
       "end": "2020-08-04T20:00:00+10:00",
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "photos": 1
     },
     {
@@ -783,7 +932,11 @@
       "rsvps": 45,
       "description": "We will have a quiz then the presentation 'Godoc: the Good, the Bad and the Ugly' from Ilya Kaznacheev.\n\nThe agenda will be:\n6.00pm Intro.\n6.15pm Quiz - Dave Cheney inspired multiple choice questions.\n6.45pm Presentation and Discussion.\n\nPRESENTATION\n\nGodoc: the Good, the Bad and the Ugly\nIlya Kaznacheev\n@ilya_kaznacheev\n\nGodoc is a very powerful tool, but very few projects utilize its full potential.\n\nIt is often not used at all as a developer tool. Sometimes it is used, but only for short comments to describe what is already obvious. Much less often it is used to fully describe documentation for the code.\n\nI will tell you how to use the full potential of godoc and write informative and related documentation with its help.",
       "end": "2020-07-07T20:00:00+10:00",
-      "rsvp_limit": 100
+      "rsvp_limit": 100,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ]
     },
     {
       "id": "260646933",
@@ -795,7 +948,11 @@
       "rsvps": 16,
       "description": "This month we will be running an online catch-up and quiz.\n\nQuiz\nWe will run a quiz inspired by Dave Cheney (https://twitter.com/davecheney). i.e. what does the following go code print?\n\nWe will use some pop quiz questions from Dave and let us know if you have any you would like to share.\n\n-\n\nIdeas for next meetup\nOur next meetup will be in July and will be an online meetup.\nIf you are interested in presenting let us know.\nhttps://bit.ly/3gCetil",
       "end": "2020-06-02T20:00:00+10:00",
-      "rsvp_limit": 60
+      "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ]
     },
     {
       "id": "260646934",
@@ -807,7 +964,11 @@
       "rsvps": 68,
       "description": "Our May event will be online.\n\nDifferent approaches to mocking in GoLang\nTinh Truong and Armond Ave, Papercut\n\nWe'll explore different ways to implement mocks in GoLang for testing, the pros and cons of each approach, and show some examples. We'll start with a very basic approach then we'll iterate as we find issues with each approach until we find something \"good enough\". This talk will briefly cover the following topics:\n\n1. A unit test vs an integration test\n2. Writing mocks from scratch\n3. Reusing a mocked interface for a different test case\n4. Auto-generating mocks\n5. A comparison of different mocking libraries\n\n-\n\nNote: We will be using zoom for this event. If you would be joining us, it would be useful to download it before. We will share the meeting link on the day of the event.",
       "end": "2020-05-05T20:00:00+10:00",
-      "rsvp_limit": 100
+      "rsvp_limit": 100,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ]
     },
     {
       "id": "260646932",
@@ -820,6 +981,10 @@
       "description": "Our first online meetup will be an Intro to Using Docker for Go Development.\n\nAGENDA\n6.00pm - Webinar open\n6.30pm - Presentation starts\n\n-\n\nPRESENTATION\nUsing Docker for Go Development\nAlec Clews - Papercut\n@alecthegeek\n\nThis talk assumes no knowledge of Docker and only basic Go knowledge\n\n1. What is Docker and why would I use it for development?\n2. Using a Pre-Build image to edit and build Go code\n3. Extending images with additional tools\n4. Use multi-stage builds for testing\n5. Using Docker-Compose for client and server testing\n\nThis is a beginner level talk. This talk will introduce Docker and why it's useful for developers in their daily life.",
       "end": "2020-04-07T20:00:00+10:00",
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "comments": 2
     },
     {
@@ -839,6 +1004,10 @@
         "lon": 144.95853
       },
       "rsvp_limit": 100,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "photos": 7,
       "comments": 1
     },
@@ -858,7 +1027,11 @@
         "lat": -37.812325,
         "lon": 144.95522
       },
-      "rsvp_limit": 50
+      "rsvp_limit": 50,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ]
     },
     {
       "id": "260646928",
@@ -877,6 +1050,10 @@
         "lon": 144.95522
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "photos": 6,
       "comments": 1
     },
@@ -897,6 +1074,11 @@
         "lon": 144.95522
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz",
+        "Gustavo Hoirisch"
+      ],
       "photos": 5,
       "comments": 1
     },
@@ -917,6 +1099,10 @@
         "lon": 144.95522
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Gustavo Hoirisch"
+      ],
       "photos": 9,
       "comments": 4
     },
@@ -937,6 +1123,10 @@
         "lon": 144.95853
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "photos": 4
     },
     {
@@ -956,6 +1146,10 @@
         "lon": 144.95522
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "photos": 2,
       "comments": 1
     },
@@ -976,6 +1170,10 @@
         "lon": 144.95522
       },
       "rsvp_limit": 50,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "comments": 3
     },
     {
@@ -995,6 +1193,10 @@
         "lon": 144.95433
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "comments": 4
     },
     {
@@ -1014,6 +1216,10 @@
         "lon": 144.95853
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "photos": 2,
       "comments": 1
     },
@@ -1034,6 +1240,10 @@
         "lon": 144.95853
       },
       "rsvp_limit": 70,
+      "hosts": [
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "photos": 2,
       "comments": 2
     },
@@ -1054,6 +1264,9 @@
         "lon": 144.99124
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 2,
       "comments": 2
     },
@@ -1074,6 +1287,9 @@
         "lon": 144.991241
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "comments": 1
     },
     {
@@ -1093,6 +1309,10 @@
         "lon": 144.97998
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Leah Garrett",
+        "Jonathan"
+      ],
       "comments": 4
     },
     {
@@ -1112,6 +1332,9 @@
         "lon": 144.991241
       },
       "rsvp_limit": 70,
+      "hosts": [
+        "Leah Garrett"
+      ],
       "photos": 2
     },
     {
@@ -1131,6 +1354,10 @@
         "lon": 144.961533
       },
       "rsvp_limit": 120,
+      "hosts": [
+        "Leah Garrett",
+        "Jonathan"
+      ],
       "photos": 3,
       "comments": 2
     },
@@ -1151,6 +1378,10 @@
         "lon": 144.967987
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Jonathan",
+        "Leah Garrett"
+      ],
       "comments": 3
     },
     {
@@ -1170,6 +1401,10 @@
         "lon": 144.961533
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "comments": 1
     },
     {
@@ -1189,6 +1424,11 @@
         "lon": 144.971603
       },
       "rsvp_limit": 35,
+      "hosts": [
+        "Jonathan",
+        "Leah Garrett",
+        "Arjen Schwarz"
+      ],
       "comments": 3
     },
     {
@@ -1208,6 +1448,10 @@
         "lon": 144.97963
       },
       "rsvp_limit": 70,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "comments": 2
     },
     {
@@ -1227,6 +1471,11 @@
         "lon": 144.961533
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan",
+        "Leah Garrett"
+      ],
       "photos": 3,
       "comments": 3
     },
@@ -1247,6 +1496,11 @@
         "lon": 144.96246
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan",
+        "Leah Garrett"
+      ],
       "comments": 3
     },
     {
@@ -1266,6 +1520,11 @@
         "lon": 144.991241
       },
       "rsvp_limit": 80,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan",
+        "Leah Garrett"
+      ],
       "photos": 4,
       "comments": 4
     },
@@ -1286,6 +1545,10 @@
         "lon": 144.971603
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "comments": 5
     },
     {
@@ -1304,7 +1567,11 @@
         "lat": -37.816765,
         "lon": 144.955179
       },
-      "rsvp_limit": 60
+      "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ]
     },
     {
       "id": "232774816",
@@ -1323,6 +1590,10 @@
         "lon": 144.991241
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "photos": 1,
       "comments": 3
     },
@@ -1343,6 +1614,10 @@
         "lon": 144.991241
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "comments": 2
     },
     {
@@ -1362,6 +1637,10 @@
         "lon": 144.967987
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Arjen Schwarz",
+        "Jonathan"
+      ],
       "photos": 1,
       "comments": 3
     },
@@ -1382,6 +1661,10 @@
         "lon": 144.958435
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Jonathan",
+        "Arjen Schwarz"
+      ],
       "comments": 3
     },
     {
@@ -1401,6 +1684,9 @@
         "lon": 144.958435
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "comments": 4
     },
     {
@@ -1420,6 +1706,9 @@
         "lon": 144.958435
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "comments": 2
     },
     {
@@ -1439,6 +1728,9 @@
         "lon": 144.958435
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "comments": 2
     },
     {
@@ -1458,6 +1750,9 @@
         "lon": 144.958435
       },
       "rsvp_limit": 60,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "comments": 4
     },
     {
@@ -1477,6 +1772,10 @@
         "lon": 144.967987
       },
       "rsvp_limit": 50,
+      "hosts": [
+        "Ryan Djurovich",
+        "Leah Garrett"
+      ],
       "photos": 7,
       "comments": 4
     },
@@ -1497,6 +1796,9 @@
         "lon": 144.991241
       },
       "rsvp_limit": 50,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "photos": 3,
       "comments": 2
     },
@@ -1517,6 +1819,9 @@
         "lon": 144.958435
       },
       "rsvp_limit": 100,
+      "hosts": [
+        "Ryan Djurovich"
+      ],
       "comments": 1
     },
     {
@@ -1534,7 +1839,10 @@
         "city": "Melbourne",
         "lat": -37.681953,
         "lon": 144.601227
-      }
+      },
+      "hosts": [
+        "John Barton"
+      ]
     },
     {
       "id": "225865142",
