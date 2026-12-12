@@ -14,6 +14,21 @@ type Event struct {
 	URL         string    `json:"url"`
 	RSVPs       int       `json:"rsvps"`
 	Description string    `json:"description"`
+
+	End       time.Time `json:"end,omitzero"`
+	Place     *Place    `json:"place,omitempty"`      // nil for online events
+	RSVPLimit int       `json:"rsvp_limit,omitempty"` // 0 means no limit
+	Photos    int       `json:"photos,omitempty"`
+	Comments  int       `json:"comments,omitempty"`
+}
+
+// Place is where an event was held, split into parts for grouping by venue
+// or mapping. Venue keeps the one-line form for display.
+type Place struct {
+	Name string  `json:"name"`
+	City string  `json:"city,omitempty"`
+	Lat  float64 `json:"lat,omitempty"`
+	Lon  float64 `json:"lon,omitempty"`
 }
 
 // File is the layout of events.json.

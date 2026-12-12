@@ -39,14 +39,15 @@ func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
 				"pageInfo":{"hasNextPage":true,"endCursor":"c1"},
 				"edges":[{"node":{"id":"313942561","title":"Golang April @ Atlassian","description":"Talks. Mail organiser@example.com",
 					"dateTime":"2026-04-09T18:00:00+10:00","eventUrl":"https://www.meetup.com/golang-mel/events/313942561/",
-					"eventType":"PHYSICAL","venue":{"name":"Atlassian Melbourne Office","address":"1 Collins St","city":"Melbourne"}}}]}}}}`)
+					"eventType":"PHYSICAL","venue":{"name":"Atlassian Melbourne Office","address":"1 Collins St","city":"Melbourne","lat":-37.81,"lon":144.97},
+					"endTime":"2026-04-09T20:30:00+10:00","maxTickets":80,"photoAlbum":{"photoCount":5},"comments":{"totalCount":2}}}]}}}}`)
 			return
 		}
 		fmt.Fprint(w, `{"data":{"groupByUrlname":{"events":{
 			"pageInfo":{"hasNextPage":false,"endCursor":"c2"},
 			"edges":[{"node":{"id":"313521231","title":"Golang March Online Meetup","description":"",
 				"dateTime":"2026-03-12T18:00:00+11:00","eventUrl":"https://www.meetup.com/golang-mel/events/313521231/",
-				"eventType":"ONLINE","venue":null}}]}}}}`)
+				"eventType":"ONLINE","venue":null,"endTime":"2026-03-12T20:00:00+11:00","maxTickets":0,"photoAlbum":null,"comments":{"totalCount":0}}}]}}}}`)
 	}))
 	defer srv.Close()
 
@@ -72,6 +73,19 @@ func TestEventsFollowsCursorAndMapsFields(t *testing.T) {
 	}
 	if got := a.Start.Format("2006-01-02T15:04:05-07:00"); got != "2026-04-09T18:00:00+10:00" {
 		t.Errorf("start = %s", got)
+	}
+	if got := a.End.Format("15:04"); got != "20:30" {
+		t.Errorf("end = %s, want 20:30", got)
+	}
+	want := Place{Name: "Atlassian Melbourne Office", City: "Melbourne", Lat: -37.81, Lon: 144.97}
+	if a.Place == nil || *a.Place != want {
+		t.Errorf("place = %+v, want %+v", a.Place, want)
+	}
+	if a.RSVPLimit != 80 || a.Photos != 5 || a.Comments != 2 {
+		t.Errorf("limit, photos, comments = %d, %d, %d; want 80, 5, 2", a.RSVPLimit, a.Photos, a.Comments)
+	}
+	if events[1].Place != nil || events[1].Photos != 0 {
+		t.Errorf("online event should have no place or photos: %+v", events[1])
 	}
 	if !events[1].Online || events[1].Venue != "" {
 		t.Errorf("online event mapped wrongly: %+v", events[1])
